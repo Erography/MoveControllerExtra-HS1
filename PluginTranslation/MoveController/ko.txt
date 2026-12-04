@@ -1,0 +1,162 @@
+﻿# Move Controller Extra - Korean translation of the window labels (plugin version 2.0)
+#
+# Put this file in Plugins\PluginTranslation\MoveController and restart the game. It is used automatically
+# when Windows is set to this language, or when modprefs.ini [MoveController] has language = ko.
+# Each line is "English = translation". Change only the text after the = sign; keep \n and {0}.
+#
+# Translated by: Claude (AI translation). Corrections from native speakers are welcome.
+
+# Main window
+Move = 이동
+Move to\nCamera = 카메라로\n이동
+Anim = 애니
+Reset\nXYZ = 리셋\nXYZ
+Rotate = 회전
+Free\nRotate = 자유\n회전
+FK = FK
+IK = IK
+Move\nXZ = 이동\nXZ
+Scale\nXYZ = 스케일\nXYZ
+Orbit = 공전
+Tilt = 기울기
+FOV = 시야각
+Look\nWalk = 둘러보기\n걷기
+Copy\nCam = 카메라\n복사
+Paste\nCam = 카메라\n붙이기
+Counter = 역방향
+Select\nOpp. = 반대쪽\n선택
+Add\nOpp. = 반대쪽\n추가
+
+# Orbit menu
+Local = 로컬
+Global = 글로벌
+Crosshair = 주시점
+
+# Pop-up messages
+Camera copied = 카메라 복사됨
+Counterrotate/Countermove ON = 역방향 연동 켜짐
+Counterrotate/Countermove OFF = 역방향 연동 꺼짐
+Orbit pivot released = 공전 중심 해제됨
+Orbit pivot: = 공전 중심:
+Opposite side selected = 반대쪽 선택됨
+Opposite side added = 반대쪽 추가됨
+Opposite side removed = 반대쪽 제외됨
+
+# Settings
+Legacy controls style = 기존 조작 방식
+Joint hinge = 관절 힌지
+Joint rotation limits = 관절 회전 제한
+Move crosshair on look around or walk = 둘러보기/걷기 때 주시점도 이동
+Size = 크기
+Speed = 속도
+
+# Tools menu (wrench)
+Copy/Paste = 복사/붙여넣기
+FK & IK = FK & IK
+
+# Copy/Paste tab
+Clipboard Slots = 클립보드 슬롯
+Slot {0} = 슬롯 {0}
+empty = 비어 있음
+Bones = 본
+Copy Selection = 선택 복사
+Paste Selection = 선택 붙여넣기
+Character = 캐릭터
+Pose = 포즈
+State = 상태
+Position = 위치
+Dynamics = 흔들림
+Blendshapes = 블렌드셰이프
+Object = 오브젝트
+Rotation = 회전
+Scale = 스케일
+Copy = 복사
+Paste = 붙여넣기
+All = 전체
+Global Alignment = 글로벌 정렬
+Copy Global = 글로벌 복사
+Paste Global = 글로벌 붙여넣기
+Reset Transform = 트랜스폼 초기화
+Copied to slot {0} = 슬롯 {0}에 복사됨
+Pasted from slot {0} = 슬롯 {0}에서 붙여넣음
+Slot {0} emptied = 슬롯 {0} 비움
+Nothing selected to paste on = 붙여넣을 대상이 선택되지 않음
+Nothing is checked = 체크된 항목 없음
+Transform reset = 트랜스폼 초기화됨
+Pasted to the other sex: FK by bone name = 다른 성별에 붙여넣음: FK는 본 이름으로 대응
+animation not copied (other sex) = 애니메이션은 복사되지 않음 (다른 성별)
+animation not copied (the copied character is gone) = 애니메이션은 복사되지 않음 (복사한 캐릭터가 없음)
+animation followed through Animation Retarget = 애니메이션은 Animation Retarget으로 따라감
+
+# FK & IK tab
+Animation Ref. = 애니 참조
+IK Mirror = IK에 반영
+FK Mirror = FK에 반영
+on = 켬
+nodes = 노드
+enable: = 사용:
+Hair = 머리카락
+Neck = 목
+Chest = 가슴
+Body = 몸
+Right hand = 오른손
+Left hand = 왼손
+Skirt = 치마
+Collective = 일괄
+Right foot = 오른발
+Left foot = 왼발
+DragDoll = DragDoll
+IK handles moved to the pose = IK 핸들을 포즈에 맞춤
+Pose copied to FK = 포즈를 FK에 복사함
+Animation pose copied to FK = 애니메이션 포즈를 FK에 복사함
+IK handles moved to the animation pose = IK 핸들을 애니메이션 포즈에 맞춤
+Hand pattern copied to FK = 손 패턴을 FK에 복사함
+
+# Info window: mouse buttons and names
+Drag = 드래그
+Left drag = 왼쪽 드래그
+Right drag = 오른쪽 드래그
+Click = 클릭
+Right-click = 오른쪽 클릭
+Double-click = 더블 클릭
+Middle-click = 가운데 클릭
+Scroll = 스크롤
+Wrench = 렌치
+Clipboard slots = 클립보드 슬롯
+Finger spread = 손가락 벌리기
+Look / Walk = 둘러보기 / 걷기
+
+# Info window: texts
+reduces speed (x{0}) = 속도 감소 (x{0})
+increases speed (x{0}) = 속도 증가 (x{0})
+Move XZ: move along the screen plane = 이동 XZ: 화면 평면을 따라 이동
+Free Rotate: roll in the screen plane = 자유 회전: 화면 평면에서 회전
+FK boxes and Free Rotate: roll = FK 상자와 자유 회전: 롤
+turns Counter opposite on/off for that drag = 그 드래그 동안 「반대쪽 역방향」 켜기/끄기
+released inside a box: resets that axis (Free Rotate and Reset XYZ: all axes) = 상자 안에서 놓기: 그 축 재설정 (자유 회전과 XYZ 재설정: 모든 축)
+Rotate X / Y / Z (gray boxes): all selected turn around the first one = 회전 X / Y / Z (회색 상자): 선택한 모든 것이 첫 번째 것을 중심으로 회전
+on Add Opposite: takes the opposite side out of the selection = 「반대쪽 추가」 위: 반대쪽을 선택에서 제외
+Scale boxes: the objects parented to the selected ones scale along (right-drag: only the selected) = 스케일 상자: 선택한 것의 자식 오브젝트도 함께 크기 조절 (오른쪽 드래그: 선택한 것만)
+Scale boxes: resets only the selected objects, not the ones parented to them = 스케일 상자: 선택한 오브젝트만 초기화하고 자식 오브젝트는 그대로
+left-drag: the selected objects travel around the pivot and turn along; right-drag: they keep facing the same way = 왼쪽 드래그: 선택한 것이 중심 주위를 돌며 방향도 함께 바뀜; 오른쪽 드래그: 같은 방향을 유지
+on Orbit: pins the selected bone, node or object as the pivot (again: releases it); without a pin the first selected object is the pivot = 공전 위: 선택한 본, 노드 또는 오브젝트를 중심으로 고정 (다시: 해제); 고정하지 않으면 처음 선택한 오브젝트가 중심
+on Orbit (left or right): menu: Local = the pivot's axes, Global = the world's, Crosshair = around the camera's focus point (X and Z follow the camera, level with the ground); X / Y / Z = 공전(왼쪽 또는 오른쪽) 위: 메뉴: 로컬 = 중심의 축, 글로벌 = 월드의 축, 주시점 = 카메라 주시점 주위 (X와 Z는 카메라를 따르고 지면과 수평); X / Y / Z
+on a box with a value: type a value for all selected (Enter or a click outside: apply, Esc: cancel, Tab: next line) = 값이 있는 상자 위: 선택한 모든 것에 값 입력 (Enter 또는 바깥 클릭: 적용, Esc: 취소, Tab: 다음 줄)
+Gaze point selected: the coloured Move row moves it on the world's axes = 시선 목표 선택 시: 색이 있는 이동 줄이 월드 축으로 움직임
+left-click: the tools menu on the left of the window; right-click: on the right (again on the same side: closes it) = 왼쪽 클릭: 창 왼쪽에 도구 메뉴; 오른쪽 클릭: 오른쪽에 (같은 쪽으로 다시: 닫기)
+on the gear: opens the settings under the window (again: closes them) = 톱니바퀴 위: 창 아래에 설정 열기 (다시: 닫기)
+left box: part on / off; right box: its nodes shown / hidden. Hands: < > or a click on the number (type it) pick a hand pattern; with the FK hand off it shows at once, with the FK hand on the arrow puts it into the FK hand. Animation Ref.: the animation's pose into FK (IK part: the IK handles onto it). IK Mirror / FK Mirror: the pose on screen into the IK handles / into FK. FK & IK: both on at once. Works on all selected characters. = 왼쪽 상자: 파츠 켜기/끄기; 오른쪽 상자: 그 노드 표시/숨김. 손: < > 또는 숫자 클릭(입력)으로 손 패턴 선택; FK 손이 꺼져 있으면 바로 보이고, 켜져 있으면 화살표로 FK 손에 넣음. 애니 참조: 애니메이션 포즈를 FK로 (IK 부분: IK 핸들을 그 포즈로). IK에 반영 / FK에 반영: 화면의 포즈를 IK 핸들로 / FK로. FK & IK: 둘 다 동시에 켬. 선택한 모든 캐릭터에 적용.
+click: picks the slot that the copy and paste buttons use (yellow frame); right-click: picks a filled slot and pastes it at once; middle-click: empties it. B = bones / IK nodes, C = character, O = object, G = global. Copy takes everything; paste sets only the checked parts, on everything selected, as one undo step. = 클릭: 복사·붙여넣기 버튼이 쓰는 슬롯 선택 (노란 테두리); 오른쪽 클릭: 채워진 슬롯을 선택하고 바로 붙여넣기; 가운데 클릭: 비우기. B = 본 / IK 노드, C = 캐릭터, O = 오브젝트, G = 글로벌. 복사는 모든 것을 가져오고, 붙여넣기는 체크한 부분만 선택한 모든 것에 설정 (실행 취소 한 번).
+Pose = animation, FK / IK, DragDoll on / off, hands, expression, look; State = the outfit worn, clothes, accessories, eyes, mouth, tears, blush, fluids; Position = position and rotation; Dynamics = HSPE's dynamic bones (hair, clothes) and breast dynamics; Blendshapes = HSPE's blend shapes (face, body, clothes). Pose onto the other sex: IK as is, FK matched by bone name, the animation through Animation Retarget when it is installed (else not copied). = 포즈 = 애니메이션, FK / IK, DragDoll 켜기/끄기, 손, 표정, 시선; 상태 = 입고 있는 코디, 옷, 액세서리, 눈, 입, 눈물, 홍조, 체액; 위치 = 위치와 회전; 흔들림 = HSPE의 다이내믹 본(머리카락, 옷)과 가슴 흔들림; 블렌드셰이프 = HSPE의 블렌드셰이프(얼굴, 몸, 옷). 다른 성별로 포즈: IK는 그대로, FK는 본 이름으로 대응, 애니메이션은 Animation Retarget이 설치되어 있으면 그것으로 따라감 (없으면 복사되지 않음).
+Copy Global takes the world position and rotation of the driving bone, the first IK node, the gaze point or the first object; Paste Global puts the selected ones there (FK bones: rotation only). = 글로벌 복사: 주도 본, 첫 IK 노드, 시선 목표 또는 첫 오브젝트의 월드 위치와 회전을 가져옴; 글로벌 붙여넣기: 선택한 것을 그 자리에 놓음 (FK 본: 회전만).
+like HSUS: everything selected (objects, bones, IK nodes) goes back to position 0, rotation 0 and scale 1, where it has them = HSUS와 같음: 선택한 모든 것(오브젝트, 본, IK 노드)의 위치 0, 회전 0, 스케일 1로 되돌림 (해당하는 것만)
+Counter opposite on, two or more fingers of a hand selected: FK X / Y / Z spread them (thumb and little finger turn opposite ways, the fingers between them less; selected fingers of the other hand do the same) = 「반대쪽 역방향」이 켜져 있고 한 손의 손가락을 두 개 이상 선택: FK X / Y / Z로 손가락을 벌림 (엄지와 새끼손가락은 반대로 돌고 그 사이 손가락은 덜; 다른 손의 선택한 손가락도 같음)
+left-drag: play the animation back and forth; right-drag: animation speed (all selected characters, 0 to 3); middle-click: restart the animation; double-click: type a speed = 왼쪽 드래그: 애니메이션을 앞뒤로 재생; 오른쪽 드래그: 애니메이션 속도 (선택한 모든 캐릭터, 0~3); 가운데 클릭: 애니메이션 다시 시작; 더블 클릭: 속도 입력
+drag: rolls the camera / widens (right) or narrows (left) the view; middle-click: level again / the game's default view angle = 드래그: 카메라를 기울임 / 시야를 넓힘(오른쪽)·좁힘(왼쪽); 가운데 클릭: 다시 수평 / 게임 기본 시야각
+left-drag: look around from where the camera stands; right-drag: walk (up / down = forward / back, left / right = sideways); Alt+right-drag: fly where the camera looks. The focus point stays where it is (F still centres the selected object), or comes along with "Move crosshair on look around or walk" in the settings. = 왼쪽 드래그: 카메라 위치에서 둘러보기; 오른쪽 드래그: 걷기 (위/아래 = 앞/뒤, 왼쪽/오른쪽 = 옆); Alt+오른쪽 드래그: 카메라가 보는 방향으로 날기. 주시점은 그 자리에 남거나 (F는 여전히 선택한 오브젝트를 가운데로), 설정의 「둘러보기/걷기 때 주시점도 이동」으로 함께 움직임.
+on Look / Walk: turns the camera, where it stands, to face its focus point again = 둘러보기 / 걷기 위: 카메라를 그 자리에서 다시 주시점 쪽으로 돌림
+near another selected node: makes it the driving node (yellow ring) = 선택된 다른 노드 근처: 그것을 주도 노드로 만듦 (노란 링)
+on a node: adds it to the selection or takes it out = 노드 위: 선택에 추가하거나 선택에서 제외
+over the window: moves the selected bones along their chains = 창 위: 선택한 본을 체인을 따라 이동
+over the window: grows or shrinks each chain = 창 위: 각 체인을 늘리거나 줄임
+opens and closes this window = 이 창 열기/닫기

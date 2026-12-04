@@ -1,0 +1,162 @@
+﻿# Move Controller Extra - Chinese (Simplified) translation of the window labels (plugin version 2.0)
+#
+# Put this file in Plugins\PluginTranslation\MoveController and restart the game. It is used automatically
+# when Windows is set to this language, or when modprefs.ini [MoveController] has language = zh-CN.
+# Each line is "English = translation". Change only the text after the = sign; keep \n and {0}.
+#
+# Translated by: Claude (AI translation). Corrections from native speakers are welcome.
+
+# Main window
+Move = 移动
+Move to\nCamera = 移到\n相机
+Anim = 动画
+Reset\nXYZ = 重置\nXYZ
+Rotate = 旋转
+Free\nRotate = 自由\n旋转
+FK = FK
+IK = IK
+Move\nXZ = 移动\nXZ
+Scale\nXYZ = 缩放\nXYZ
+Orbit = 环绕
+Tilt = 倾斜
+FOV = 视角
+Look\nWalk = 环顾\n行走
+Copy\nCam = 复制\n相机
+Paste\nCam = 粘贴\n相机
+Counter = 反向
+Select\nOpp. = 选择\n对侧
+Add\nOpp. = 添加\n对侧
+
+# Orbit menu
+Local = 局部
+Global = 全局
+Crosshair = 注视点
+
+# Pop-up messages
+Camera copied = 已复制相机
+Counterrotate/Countermove ON = 对侧反向 开
+Counterrotate/Countermove OFF = 对侧反向 关
+Orbit pivot released = 已解除环绕中心
+Orbit pivot: = 环绕中心:
+Opposite side selected = 已选择对侧
+Opposite side added = 已添加对侧
+Opposite side removed = 已移除对侧
+
+# Settings
+Legacy controls style = 旧版操作方式
+Joint hinge = 关节铰链
+Joint rotation limits = 关节旋转限制
+Move crosshair on look around or walk = 环顾/行走时注视点一起移动
+Size = 大小
+Speed = 速度
+
+# Tools menu (wrench)
+Copy/Paste = 复制/粘贴
+FK & IK = FK & IK
+
+# Copy/Paste tab
+Clipboard Slots = 剪贴板槽位
+Slot {0} = 槽位 {0}
+empty = 空
+Bones = 骨骼
+Copy Selection = 复制选择
+Paste Selection = 粘贴选择
+Character = 角色
+Pose = 姿势
+State = 状态
+Position = 位置
+Dynamics = 动态
+Blendshapes = 混合形状
+Object = 物体
+Rotation = 旋转
+Scale = 缩放
+Copy = 复制
+Paste = 粘贴
+All = 全部
+Global Alignment = 全局对齐
+Copy Global = 复制全局
+Paste Global = 粘贴全局
+Reset Transform = 重置变换
+Copied to slot {0} = 已复制到槽位 {0}
+Pasted from slot {0} = 已从槽位 {0} 粘贴
+Slot {0} emptied = 已清空槽位 {0}
+Nothing selected to paste on = 未选择粘贴目标
+Nothing is checked = 未勾选任何项
+Transform reset = 已重置变换
+Pasted to the other sex: FK by bone name = 已粘贴到异性：FK 按骨骼名称对应
+animation not copied (other sex) = 未复制动画（异性）
+animation not copied (the copied character is gone) = 未复制动画（复制来源角色已不存在）
+animation followed through Animation Retarget = 动画通过 Animation Retarget 跟随
+
+# FK & IK tab
+Animation Ref. = 参照动画
+IK Mirror = 反映到 IK
+FK Mirror = 反映到 FK
+on = 开
+nodes = 节点
+enable: = 启用:
+Hair = 头发
+Neck = 脖子
+Chest = 胸部
+Body = 身体
+Right hand = 右手
+Left hand = 左手
+Skirt = 裙子
+Collective = 整体
+Right foot = 右脚
+Left foot = 左脚
+DragDoll = DragDoll
+IK handles moved to the pose = 已将 IK 控制点移到姿势上
+Pose copied to FK = 已将姿势复制到 FK
+Animation pose copied to FK = 已将动画姿势复制到 FK
+IK handles moved to the animation pose = 已将 IK 控制点移到动画姿势上
+Hand pattern copied to FK = 已将手势复制到 FK
+
+# Info window: mouse buttons and names
+Drag = 拖动
+Left drag = 左键拖动
+Right drag = 右键拖动
+Click = 单击
+Right-click = 右键单击
+Double-click = 双击
+Middle-click = 中键单击
+Scroll = 滚轮
+Wrench = 扳手
+Clipboard slots = 剪贴板槽位
+Finger spread = 手指张开
+Look / Walk = 环顾 / 行走
+
+# Info window: texts
+reduces speed (x{0}) = 降低速度 (x{0})
+increases speed (x{0}) = 提高速度 (x{0})
+Move XZ: move along the screen plane = 移动 XZ：沿屏幕平面移动
+Free Rotate: roll in the screen plane = 自由旋转：在屏幕平面内旋转
+FK boxes and Free Rotate: roll = FK 方框和自由旋转：滚转
+turns Counter opposite on/off for that drag = 仅在这次拖动中开/关“对侧反向”
+released inside a box: resets that axis (Free Rotate and Reset XYZ: all axes) = 在方框内松开：重置该轴（自由旋转和 XYZ 重置：所有轴）
+Rotate X / Y / Z (gray boxes): all selected turn around the first one = 旋转 X / Y / Z（灰色方框）：所有选中对象围绕第一个旋转
+on Add Opposite: takes the opposite side out of the selection = 在“添加对侧”上：将对侧从选择中移除
+Scale boxes: the objects parented to the selected ones scale along (right-drag: only the selected) = 缩放方框：所选对象的子对象一起缩放（右键拖动：仅所选对象）
+Scale boxes: resets only the selected objects, not the ones parented to them = 缩放方框：只重置所选对象，不重置其子对象
+left-drag: the selected objects travel around the pivot and turn along; right-drag: they keep facing the same way = 左键拖动：所选对象绕中心移动并随之转向；右键拖动：保持朝向不变
+on Orbit: pins the selected bone, node or object as the pivot (again: releases it); without a pin the first selected object is the pivot = 在“环绕”上：将所选骨骼、节点或对象固定为中心（再次：解除）；未固定时以第一个所选对象为中心
+on Orbit (left or right): menu: Local = the pivot's axes, Global = the world's, Crosshair = around the camera's focus point (X and Z follow the camera, level with the ground); X / Y / Z = 在“环绕”（左或右）上：菜单：局部 = 中心的轴，全局 = 世界的轴，注视点 = 围绕相机注视点（X 和 Z 跟随相机，与地面平行）；X / Y / Z
+on a box with a value: type a value for all selected (Enter or a click outside: apply, Esc: cancel, Tab: next line) = 在有数值的方框上：为所有所选对象输入数值（Enter 或点击外部：应用，Esc：取消，Tab：下一行）
+Gaze point selected: the coloured Move row moves it on the world's axes = 选中视线目标时：彩色的移动行沿世界轴移动它
+left-click: the tools menu on the left of the window; right-click: on the right (again on the same side: closes it) = 左键单击：在窗口左侧打开工具菜单；右键单击：在右侧（同侧再次单击：关闭）
+on the gear: opens the settings under the window (again: closes them) = 在齿轮上：在窗口下方打开设置（再次：关闭）
+left box: part on / off; right box: its nodes shown / hidden. Hands: < > or a click on the number (type it) pick a hand pattern; with the FK hand off it shows at once, with the FK hand on the arrow puts it into the FK hand. Animation Ref.: the animation's pose into FK (IK part: the IK handles onto it). IK Mirror / FK Mirror: the pose on screen into the IK handles / into FK. FK & IK: both on at once. Works on all selected characters. = 左框：部位开/关；右框：显示/隐藏其节点。手：< > 或点击数字（输入）选择手势；FK 手关闭时立即显示，开启时用箭头放入 FK 手。参照动画：将动画姿势放入 FK（IK 部分：将 IK 控制点移到该姿势）。反映到 IK / 反映到 FK：将屏幕上的姿势放入 IK 控制点 / FK。FK & IK：两者同时开启。作用于所有选中的角色。
+click: picks the slot that the copy and paste buttons use (yellow frame); right-click: picks a filled slot and pastes it at once; middle-click: empties it. B = bones / IK nodes, C = character, O = object, G = global. Copy takes everything; paste sets only the checked parts, on everything selected, as one undo step. = 单击：选择复制和粘贴按钮使用的槽位（黄色边框）；右键单击：选择已有内容的槽位并立即粘贴；中键单击：清空。B = 骨骼 / IK 节点，C = 角色，O = 物体，G = 全局。复制会取得全部内容；粘贴只把勾选的部分应用到所有所选对象，作为一次撤销步骤。
+Pose = animation, FK / IK, DragDoll on / off, hands, expression, look; State = the outfit worn, clothes, accessories, eyes, mouth, tears, blush, fluids; Position = position and rotation; Dynamics = HSPE's dynamic bones (hair, clothes) and breast dynamics; Blendshapes = HSPE's blend shapes (face, body, clothes). Pose onto the other sex: IK as is, FK matched by bone name, the animation through Animation Retarget when it is installed (else not copied). = 姿势 = 动画、FK / IK、DragDoll 开/关、手、表情、视线；状态 = 所穿的服装组合、衣服、饰品、眼睛、嘴、眼泪、脸红、体液；位置 = 位置和旋转；动态 = HSPE 的动态骨骼（头发、衣服）和胸部动态；混合形状 = HSPE 的混合形状（脸、身体、衣服）。姿势粘贴到异性：IK 保持不变，FK 按骨骼名称对应，动画在安装了 Animation Retarget 时通过它跟随（否则不复制）。
+Copy Global takes the world position and rotation of the driving bone, the first IK node, the gaze point or the first object; Paste Global puts the selected ones there (FK bones: rotation only). = 复制全局：取得主导骨骼、第一个 IK 节点、视线目标或第一个物体的世界位置和旋转；粘贴全局：把所选对象放到那里（FK 骨骼：仅旋转）。
+like HSUS: everything selected (objects, bones, IK nodes) goes back to position 0, rotation 0 and scale 1, where it has them = 与 HSUS 相同：所有选中的对象（物体、骨骼、IK 节点）恢复为位置 0、旋转 0、缩放 1（仅限其具有的项）
+Counter opposite on, two or more fingers of a hand selected: FK X / Y / Z spread them (thumb and little finger turn opposite ways, the fingers between them less; selected fingers of the other hand do the same) = “对侧反向”开启且选中一只手的两根以上手指：FK X / Y / Z 将其张开（拇指和小指朝相反方向转动，中间的手指转得少些；另一只手中选中的手指也一样）
+left-drag: play the animation back and forth; right-drag: animation speed (all selected characters, 0 to 3); middle-click: restart the animation; double-click: type a speed = 左键拖动：前后播放动画；右键拖动：动画速度（所有选中角色，0 到 3）；中键单击：重新开始动画；双击：输入速度
+drag: rolls the camera / widens (right) or narrows (left) the view; middle-click: level again / the game's default view angle = 拖动：倾斜相机 / 扩大（右）或缩小（左）视野；中键单击：恢复水平 / 游戏默认视角
+left-drag: look around from where the camera stands; right-drag: walk (up / down = forward / back, left / right = sideways); Alt+right-drag: fly where the camera looks. The focus point stays where it is (F still centres the selected object), or comes along with "Move crosshair on look around or walk" in the settings. = 左键拖动：从相机所在位置环顾；右键拖动：行走（上/下 = 前进/后退，左/右 = 横移）；Alt+右键拖动：朝相机所看方向飞行。注视点保持不动（F 仍会居中所选对象），或在设置中开启“环顾/行走时注视点一起移动”后随之移动。
+on Look / Walk: turns the camera, where it stands, to face its focus point again = 在“环顾 / 行走”上：相机在原地重新转向注视点
+near another selected node: makes it the driving node (yellow ring) = 在另一个已选节点附近：将其设为主导节点（黄色圆环）
+on a node: adds it to the selection or takes it out = 在节点上：加入选择或从选择中移除
+over the window: moves the selected bones along their chains = 在窗口上：沿骨骼链移动所选骨骼
+over the window: grows or shrinks each chain = 在窗口上：扩大或缩小每条骨骼链
+opens and closes this window = 打开/关闭此窗口

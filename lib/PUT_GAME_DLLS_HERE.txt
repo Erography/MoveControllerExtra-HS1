@@ -1,0 +1,13 @@
+Only needed if GameDir in MoveControllerExtra.csproj does not point to your game.
+Copy these files here from your Honey Select folder:
+
+From StudioNEO_64_Data\Managed:
+  Assembly-CSharp.dll
+  Assembly-CSharp-firstpass.dll
+  UnityEngine.dll
+  UnityEngine.UI.dll
+  IllusionPlugin.dll
+  UnityEngine.UI.Translation.dll   (only if it exists)
+
+From Plugins:
+  0Harmony.dll

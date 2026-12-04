@@ -1,0 +1,162 @@
+﻿# Move Controller Extra - Russian translation of the window labels (plugin version 2.0)
+#
+# Put this file in Plugins\PluginTranslation\MoveController and restart the game. It is used automatically
+# when Windows is set to this language, or when modprefs.ini [MoveController] has language = ru.
+# Each line is "English = translation". Change only the text after the = sign; keep \n and {0}.
+#
+# Translated by: Claude (AI translation). Corrections from native speakers are welcome.
+
+# Main window
+Move = Сдвиг
+Move to\nCamera = К\nкамере
+Anim = Аним.
+Reset\nXYZ = Сброс\nXYZ
+Rotate = Поворот
+Free\nRotate = Свободный\nповорот
+FK = FK
+IK = IK
+Move\nXZ = Сдвиг\nXZ
+Scale\nXYZ = Масштаб\nXYZ
+Orbit = Орбита
+Tilt = Наклон
+FOV = FOV
+Look\nWalk = Обзор\nХодьба
+Copy\nCam = Копир.\nкамеру
+Paste\nCam = Вставить\nкамеру
+Counter = Встречно
+Select\nOpp. = Выбрать\nпарные
+Add\nOpp. = Добавить\nпарные
+
+# Orbit menu
+Local = Локально
+Global = Глобально
+Crosshair = Перекрестие
+
+# Pop-up messages
+Camera copied = Камера скопирована
+Counterrotate/Countermove ON = Встречное движение ВКЛ
+Counterrotate/Countermove OFF = Встречное движение ВЫКЛ
+Orbit pivot released = Центр орбиты снят
+Orbit pivot: = Центр орбиты:
+Opposite side selected = Выбраны парные
+Opposite side added = Парные добавлены
+Opposite side removed = Парные убраны
+
+# Settings
+Legacy controls style = Старая схема управления
+Joint hinge = Шарнир сустава
+Joint rotation limits = Пределы вращения суставов
+Move crosshair on look around or walk = Двигать перекрестие при обзоре и ходьбе
+Size = Размер
+Speed = Скорость
+
+# Tools menu (wrench)
+Copy/Paste = Копия/Вставка
+FK & IK = FK & IK
+
+# Copy/Paste tab
+Clipboard Slots = Слоты буфера
+Slot {0} = Слот {0}
+empty = пусто
+Bones = Кости
+Copy Selection = Копировать выбор
+Paste Selection = Вставить выбор
+Character = Персонаж
+Pose = Поза
+State = Состояние
+Position = Позиция
+Dynamics = Динамика
+Blendshapes = Блендшейпы
+Object = Объект
+Rotation = Поворот
+Scale = Масштаб
+Copy = Копировать
+Paste = Вставить
+All = Все
+Global Alignment = Глобальное выравнивание
+Copy Global = Копир. глобально
+Paste Global = Вставить глобально
+Reset Transform = Сброс трансформации
+Copied to slot {0} = Скопировано в слот {0}
+Pasted from slot {0} = Вставлено из слота {0}
+Slot {0} emptied = Слот {0} очищен
+Nothing selected to paste on = Не выбрано, куда вставить
+Nothing is checked = Ничего не отмечено
+Transform reset = Трансформация сброшена
+Pasted to the other sex: FK by bone name = Вставлено на другой пол: FK по именам костей
+animation not copied (other sex) = анимация не скопирована (другой пол)
+animation not copied (the copied character is gone) = анимация не скопирована (скопированного персонажа больше нет)
+animation followed through Animation Retarget = анимация повторяется через Animation Retarget
+
+# FK & IK tab
+Animation Ref. = По анимации
+IK Mirror = Отразить в IK
+FK Mirror = Отразить в FK
+on = вкл
+nodes = узлы
+enable: = вкл.:
+Hair = Волосы
+Neck = Шея
+Chest = Грудь
+Body = Тело
+Right hand = Правая кисть
+Left hand = Левая кисть
+Skirt = Юбка
+Collective = Все сразу
+Right foot = Правая стопа
+Left foot = Левая стопа
+DragDoll = DragDoll
+IK handles moved to the pose = IK-маркеры перенесены на позу
+Pose copied to FK = Поза скопирована в FK
+Animation pose copied to FK = Поза анимации скопирована в FK
+IK handles moved to the animation pose = IK-маркеры перенесены на позу анимации
+Hand pattern copied to FK = Положение кисти скопировано в FK
+
+# Info window: mouse buttons and names
+Drag = Перетаскивание
+Left drag = Перетаскивание ЛКМ
+Right drag = Перетаскивание ПКМ
+Click = Щелчок
+Right-click = Щелчок ПКМ
+Double-click = Двойной щелчок
+Middle-click = Средняя кнопка мыши
+Scroll = Прокрутка
+Wrench = Гаечный ключ
+Clipboard slots = Слоты буфера
+Finger spread = Разведение пальцев
+Look / Walk = Обзор / Ходьба
+
+# Info window: texts
+reduces speed (x{0}) = снижает скорость (x{0})
+increases speed (x{0}) = повышает скорость (x{0})
+Move XZ: move along the screen plane = Сдвиг XZ: перемещение в плоскости экрана
+Free Rotate: roll in the screen plane = Свободный поворот: вращение в плоскости экрана
+FK boxes and Free Rotate: roll = Кнопки FK и свободный поворот: крен
+turns Counter opposite on/off for that drag = включает/выключает «Встречное движение» на время перетаскивания
+released inside a box: resets that axis (Free Rotate and Reset XYZ: all axes) = отпущена внутри кнопки: сбрасывает эту ось (свободный поворот и «Сброс XYZ»: все оси)
+Rotate X / Y / Z (gray boxes): all selected turn around the first one = Поворот X / Y / Z (серые кнопки): все выбранные вращаются вокруг первого
+on Add Opposite: takes the opposite side out of the selection = на «Добавить парные»: убирает парные из выбора
+Scale boxes: the objects parented to the selected ones scale along (right-drag: only the selected) = кнопки масштаба: дочерние объекты выбранных масштабируются вместе с ними (ПКМ: только выбранные)
+Scale boxes: resets only the selected objects, not the ones parented to them = кнопки масштаба: сбрасывает только выбранные объекты, без дочерних
+left-drag: the selected objects travel around the pivot and turn along; right-drag: they keep facing the same way = ЛКМ: выбранные объекты движутся вокруг центра и поворачиваются вместе с ним; ПКМ: сохраняют направление
+on Orbit: pins the selected bone, node or object as the pivot (again: releases it); without a pin the first selected object is the pivot = на «Орбите»: закрепляет выбранную кость, узел или объект как центр (ещё раз: снимает); без закрепления центр — первый выбранный объект
+on Orbit (left or right): menu: Local = the pivot's axes, Global = the world's, Crosshair = around the camera's focus point (X and Z follow the camera, level with the ground); X / Y / Z = на «Орбите» (слева или справа): меню: Локально = оси центра, Глобально = оси мира, Перекрестие = вокруг точки фокуса камеры (X и Z следуют за камерой, параллельно земле); X / Y / Z
+on a box with a value: type a value for all selected (Enter or a click outside: apply, Esc: cancel, Tab: next line) = на кнопке со значением: ввод значения для всех выбранных (Enter или щелчок снаружи: применить, Esc: отмена, Tab: следующая строка)
+Gaze point selected: the coloured Move row moves it on the world's axes = выбрана точка взгляда: цветной ряд «Сдвиг» двигает её по осям мира
+left-click: the tools menu on the left of the window; right-click: on the right (again on the same side: closes it) = ЛКМ: меню инструментов слева от окна; ПКМ: справа (ещё раз с той же стороны: закрыть)
+on the gear: opens the settings under the window (again: closes them) = на шестерёнке: открывает настройки под окном (ещё раз: закрывает)
+left box: part on / off; right box: its nodes shown / hidden. Hands: < > or a click on the number (type it) pick a hand pattern; with the FK hand off it shows at once, with the FK hand on the arrow puts it into the FK hand. Animation Ref.: the animation's pose into FK (IK part: the IK handles onto it). IK Mirror / FK Mirror: the pose on screen into the IK handles / into FK. FK & IK: both on at once. Works on all selected characters. = левый флажок: часть вкл./выкл.; правый: её узлы видны/скрыты. Кисти: < > или щелчок по числу (ввести) выбирают положение кисти; при выключенной FK-кисти оно сразу видно, при включённой стрелка переносит его в FK-кисть. «По анимации»: поза анимации в FK (часть IK: IK-маркеры на неё). «Отразить в IK / в FK»: поза на экране в IK-маркеры / в FK. FK & IK: оба сразу. Действует на всех выбранных персонажей.
+click: picks the slot that the copy and paste buttons use (yellow frame); right-click: picks a filled slot and pastes it at once; middle-click: empties it. B = bones / IK nodes, C = character, O = object, G = global. Copy takes everything; paste sets only the checked parts, on everything selected, as one undo step. = щелчок: выбирает слот для кнопок копирования и вставки (жёлтая рамка); ПКМ: выбирает заполненный слот и сразу вставляет его; средняя кнопка: очищает его. B = кости / IK-узлы, C = персонаж, O = объект, G = глобально. Копирование берёт всё; вставка задаёт только отмеченное, всем выбранным, одним шагом отмены.
+Pose = animation, FK / IK, DragDoll on / off, hands, expression, look; State = the outfit worn, clothes, accessories, eyes, mouth, tears, blush, fluids; Position = position and rotation; Dynamics = HSPE's dynamic bones (hair, clothes) and breast dynamics; Blendshapes = HSPE's blend shapes (face, body, clothes). Pose onto the other sex: IK as is, FK matched by bone name, the animation through Animation Retarget when it is installed (else not copied). = Поза = анимация, FK / IK, DragDoll вкл./выкл., кисти, выражение лица, взгляд; Состояние = надетый наряд, одежда, аксессуары, глаза, рот, слёзы, румянец, жидкости; Позиция = положение и поворот; Динамика = динамические кости HSPE (волосы, одежда) и динамика груди; Блендшейпы = блендшейпы HSPE (лицо, тело, одежда). Поза на другой пол: IK как есть, FK по именам костей, анимация через Animation Retarget, если он установлен (иначе не копируется).
+Copy Global takes the world position and rotation of the driving bone, the first IK node, the gaze point or the first object; Paste Global puts the selected ones there (FK bones: rotation only). = «Копир. глобально» берёт мировые позицию и поворот ведущей кости, первого IK-узла, точки взгляда или первого объекта; «Вставить глобально» ставит туда выбранные (FK-кости: только поворот).
+like HSUS: everything selected (objects, bones, IK nodes) goes back to position 0, rotation 0 and scale 1, where it has them = как в HSUS: всё выбранное (объекты, кости, IK-узлы) возвращается к позиции 0, повороту 0 и масштабу 1, где они есть
+Counter opposite on, two or more fingers of a hand selected: FK X / Y / Z spread them (thumb and little finger turn opposite ways, the fingers between them less; selected fingers of the other hand do the same) = «Встречное движение» вкл., выбраны два и более пальца одной кисти: FK X / Y / Z разводят их (большой палец и мизинец поворачиваются в разные стороны, пальцы между ними меньше; выбранные пальцы другой кисти так же)
+left-drag: play the animation back and forth; right-drag: animation speed (all selected characters, 0 to 3); middle-click: restart the animation; double-click: type a speed = ЛКМ: прокрутка анимации вперёд и назад; ПКМ: скорость анимации (все выбранные персонажи, от 0 до 3); средняя кнопка: перезапуск анимации; двойной щелчок: ввести скорость
+drag: rolls the camera / widens (right) or narrows (left) the view; middle-click: level again / the game's default view angle = перетаскивание: наклон камеры / шире (вправо) или уже (влево) обзор; средняя кнопка: снова ровно / стандартный угол обзора игры
+left-drag: look around from where the camera stands; right-drag: walk (up / down = forward / back, left / right = sideways); Alt+right-drag: fly where the camera looks. The focus point stays where it is (F still centres the selected object), or comes along with "Move crosshair on look around or walk" in the settings. = ЛКМ: осмотреться с места камеры; ПКМ: ходьба (вверх/вниз = вперёд/назад, влево/вправо = вбок); Alt+ПКМ: лететь туда, куда смотрит камера. Точка фокуса остаётся на месте (F по-прежнему центрирует выбранный объект) или движется вместе с камерой, если в настройках включено «Двигать перекрестие при обзоре и ходьбе».
+on Look / Walk: turns the camera, where it stands, to face its focus point again = на «Обзор / Ходьба»: поворачивает камеру на месте снова к точке фокуса
+near another selected node: makes it the driving node (yellow ring) = рядом с другим выбранным узлом: делает его ведущим (жёлтое кольцо)
+on a node: adds it to the selection or takes it out = на узле: добавляет его в выбор или убирает из него
+over the window: moves the selected bones along their chains = над окном: сдвигает выбранные кости по их цепочкам
+over the window: grows or shrinks each chain = над окном: удлиняет или укорачивает каждую цепочку
+opens and closes this window = открывает и закрывает это окно

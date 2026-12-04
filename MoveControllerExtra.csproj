@@ -1,0 +1,64 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Move Controller Extra 2.0 (based on Move Controller 1.4.2). License: MIT (see LICENSE).
+    The DLL keeps the name MoveController.dll so it replaces the old one.
+
+    The game DLLs this project needs are looked for in this order:
+      1. a "lib" folder next to this file (copy the DLLs there), or
+      2. your Honey Select folder: change GameDir below to the folder that
+         contains StudioNEO_64.exe (the same path you used for DragDoll).
+  -->
+  <PropertyGroup>
+    <GameDir Condition="'$(GameDir)' == ''">F:\GAMES\Illusion\HoneySelect</GameDir>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <LibDir>$(MSBuildProjectDirectory)\lib</LibDir>
+    <RefDir Condition="Exists('$(LibDir)\Assembly-CSharp.dll')">$(LibDir)</RefDir>
+    <RefDir Condition="'$(RefDir)' == ''">$(GameDir)\StudioNEO_64_Data\Managed</RefDir>
+    <HarmonyDll Condition="Exists('$(LibDir)\0Harmony.dll')">$(LibDir)\0Harmony.dll</HarmonyDll>
+    <HarmonyDll Condition="'$(HarmonyDll)' == '' And Exists('$(GameDir)\Plugins\0Harmony.dll')">$(GameDir)\Plugins\0Harmony.dll</HarmonyDll>
+    <HarmonyDll Condition="'$(HarmonyDll)' == ''">$(GameDir)\StudioNEO_64_Data\Managed\0Harmony.dll</HarmonyDll>
+  </PropertyGroup>
+  <PropertyGroup>
+    <AssemblyName>MoveController</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <TargetFramework>net35</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <CheckForOverflowUnderflow>False</CheckForOverflowUnderflow>
+    <RootNamespace />
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Remove="Resources\objmoveresources.unity3d" />
+    <EmbeddedResource Include="Resources\objmoveresources.unity3d" LogicalName="HSObjMove.objmoveresources.unity3d" />
+    <!-- 2.0: optional button icons (PNG). A missing icon shows a text label instead; see Resources\Icons\ICONS.txt -->
+    <EmbeddedResource Include="Resources\Icons\*.png" LogicalName="HSObjMove.icons.%(Filename).png" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- copied next to the DLL, in the same folder layout as the game's Plugins folder -->
+    <None Update="PluginTranslation\**\*.txt" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="MoveController_README.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Assembly-CSharp"><HintPath>$(RefDir)\Assembly-CSharp.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="Assembly-CSharp-firstpass" Condition="Exists('$(RefDir)\Assembly-CSharp-firstpass.dll')"><HintPath>$(RefDir)\Assembly-CSharp-firstpass.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="UnityEngine"><HintPath>$(RefDir)\UnityEngine.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="UnityEngine.UI"><HintPath>$(RefDir)\UnityEngine.UI.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="UnityEngine.UI.Translation" Condition="Exists('$(RefDir)\UnityEngine.UI.Translation.dll')"><HintPath>$(RefDir)\UnityEngine.UI.Translation.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="IllusionPlugin"><HintPath>$(RefDir)\IllusionPlugin.dll</HintPath><Private>False</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(HarmonyDll)</HintPath><Private>False</Private></Reference>
+  </ItemGroup>
+  <Target Name="HS1CheckReferences" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(RefDir)\Assembly-CSharp.dll')" Text="Game DLLs not found in '$(RefDir)'. Either copy them into the lib folder next to the .csproj, or set GameDir at the top of MoveControllerExtra.csproj to your Honey Select folder." />
+    <Error Condition="!Exists('$(HarmonyDll)')" Text="0Harmony.dll not found. Copy it from your game's Plugins folder into the lib folder next to the .csproj." />
+  </Target>
+</Project>

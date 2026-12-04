@@ -1,0 +1,162 @@
+﻿# Move Controller Extra - Japanese translation of the window labels (plugin version 2.0)
+#
+# Put this file in Plugins\PluginTranslation\MoveController and restart the game. It is used automatically
+# when Windows is set to this language, or when modprefs.ini [MoveController] has language = ja.
+# Each line is "English = translation". Change only the text after the = sign; keep \n and {0}.
+#
+# Translated by: Claude (AI translation). Corrections from native speakers are welcome.
+
+# Main window
+Move = 移動
+Move to\nCamera = カメラへ\n移動
+Anim = アニメ
+Reset\nXYZ = リセット\nXYZ
+Rotate = 回転
+Free\nRotate = 自由\n回転
+FK = FK
+IK = IK
+Move\nXZ = 移動\nXZ
+Scale\nXYZ = 拡縮\nXYZ
+Orbit = 周回
+Tilt = 傾き
+FOV = 画角
+Look\nWalk = 見回す\n歩く
+Copy\nCam = カメラ\nコピー
+Paste\nCam = カメラ\n貼付
+Counter = 逆方向
+Select\nOpp. = 反対側\n選択
+Add\nOpp. = 反対側\n追加
+
+# Orbit menu
+Local = ローカル
+Global = グローバル
+Crosshair = 注視点
+
+# Pop-up messages
+Camera copied = カメラをコピーしました
+Counterrotate/Countermove ON = 逆方向の連動 オン
+Counterrotate/Countermove OFF = 逆方向の連動 オフ
+Orbit pivot released = 周回の中心を解除しました
+Orbit pivot: = 周回の中心:
+Opposite side selected = 反対側を選択しました
+Opposite side added = 反対側を追加しました
+Opposite side removed = 反対側を外しました
+
+# Settings
+Legacy controls style = 従来の操作方式
+Joint hinge = 関節ヒンジ
+Joint rotation limits = 関節の回転制限
+Move crosshair on look around or walk = 見回し・歩行で注視点も移動
+Size = サイズ
+Speed = 速度
+
+# Tools menu (wrench)
+Copy/Paste = コピー/貼付
+FK & IK = FK & IK
+
+# Copy/Paste tab
+Clipboard Slots = クリップボードスロット
+Slot {0} = スロット {0}
+empty = 空
+Bones = ボーン
+Copy Selection = 選択をコピー
+Paste Selection = 選択を貼り付け
+Character = キャラ
+Pose = ポーズ
+State = 状態
+Position = 位置
+Dynamics = 揺れ物
+Blendshapes = ブレンドシェイプ
+Object = オブジェクト
+Rotation = 回転
+Scale = スケール
+Copy = コピー
+Paste = 貼り付け
+All = 全部
+Global Alignment = グローバル位置合わせ
+Copy Global = グローバルをコピー
+Paste Global = グローバルを貼付
+Reset Transform = トランスフォームをリセット
+Copied to slot {0} = スロット {0} にコピーしました
+Pasted from slot {0} = スロット {0} から貼り付けました
+Slot {0} emptied = スロット {0} を空にしました
+Nothing selected to paste on = 貼り付け先が選択されていません
+Nothing is checked = 何もチェックされていません
+Transform reset = トランスフォームをリセットしました
+Pasted to the other sex: FK by bone name = 異性に貼り付け：FK はボーン名で対応
+animation not copied (other sex) = アニメはコピーされません（異性）
+animation not copied (the copied character is gone) = アニメはコピーされません（コピー元のキャラがいません）
+animation followed through Animation Retarget = アニメは Animation Retarget で追従
+
+# FK & IK tab
+Animation Ref. = アニメ参照
+IK Mirror = IKへ反映
+FK Mirror = FKへ反映
+on = オン
+nodes = ノード
+enable: = 有効:
+Hair = 髪
+Neck = 首
+Chest = 胸
+Body = 体
+Right hand = 右手
+Left hand = 左手
+Skirt = スカート
+Collective = 一括
+Right foot = 右足
+Left foot = 左足
+DragDoll = DragDoll
+IK handles moved to the pose = IK ハンドルをポーズに合わせました
+Pose copied to FK = ポーズを FK にコピーしました
+Animation pose copied to FK = アニメのポーズを FK にコピーしました
+IK handles moved to the animation pose = IK ハンドルをアニメのポーズに合わせました
+Hand pattern copied to FK = 手のパターンを FK にコピーしました
+
+# Info window: mouse buttons and names
+Drag = ドラッグ
+Left drag = 左ドラッグ
+Right drag = 右ドラッグ
+Click = クリック
+Right-click = 右クリック
+Double-click = ダブルクリック
+Middle-click = 中クリック
+Scroll = スクロール
+Wrench = レンチ
+Clipboard slots = クリップボードスロット
+Finger spread = 指を開く
+Look / Walk = 見回す / 歩く
+
+# Info window: texts
+reduces speed (x{0}) = 速度を下げる (x{0})
+increases speed (x{0}) = 速度を上げる (x{0})
+Move XZ: move along the screen plane = 移動 XZ：画面の平面に沿って移動
+Free Rotate: roll in the screen plane = 自由回転：画面の平面で回転
+FK boxes and Free Rotate: roll = FK ボックスと自由回転：ロール
+turns Counter opposite on/off for that drag = そのドラッグの間だけ「反対側を逆方向」をオン/オフ
+released inside a box: resets that axis (Free Rotate and Reset XYZ: all axes) = ボックス内で離す：その軸をリセット（自由回転と XYZ リセット：全軸）
+Rotate X / Y / Z (gray boxes): all selected turn around the first one = 回転 X / Y / Z（灰色のボックス）：選択したものすべてが最初のものを中心に回る
+on Add Opposite: takes the opposite side out of the selection = 「反対側を追加」の上：反対側を選択から外す
+Scale boxes: the objects parented to the selected ones scale along (right-drag: only the selected) = 拡縮ボックス：選択したものの子オブジェクトも一緒に拡縮（右ドラッグ：選択したものだけ）
+Scale boxes: resets only the selected objects, not the ones parented to them = 拡縮ボックス：選択したものだけをリセットし、その子オブジェクトはそのまま
+left-drag: the selected objects travel around the pivot and turn along; right-drag: they keep facing the same way = 左ドラッグ：選択したものが中心の周りを回り、向きも変わる；右ドラッグ：向きはそのまま
+on Orbit: pins the selected bone, node or object as the pivot (again: releases it); without a pin the first selected object is the pivot = 周回の上：選択したボーン・ノード・オブジェクトを中心に固定（もう一度：解除）；固定しない場合は最初に選択したオブジェクトが中心
+on Orbit (left or right): menu: Local = the pivot's axes, Global = the world's, Crosshair = around the camera's focus point (X and Z follow the camera, level with the ground); X / Y / Z = 周回（左または右）の上：メニュー：ローカル＝中心の軸、グローバル＝ワールドの軸、注視点＝カメラの注視点の周り（X と Z はカメラに合わせ、地面と水平）；X / Y / Z
+on a box with a value: type a value for all selected (Enter or a click outside: apply, Esc: cancel, Tab: next line) = 値のあるボックスの上：選択したものすべてに値を入力（Enter または外側をクリック：適用、Esc：キャンセル、Tab：次の行）
+Gaze point selected: the coloured Move row moves it on the world's axes = 視線の目標を選択中：色付きの移動の行でワールドの軸に沿って動かせる
+left-click: the tools menu on the left of the window; right-click: on the right (again on the same side: closes it) = 左クリック：ウィンドウの左にツールメニュー；右クリック：右に（同じ側でもう一度：閉じる）
+on the gear: opens the settings under the window (again: closes them) = 歯車の上：ウィンドウの下に設定を開く（もう一度：閉じる）
+left box: part on / off; right box: its nodes shown / hidden. Hands: < > or a click on the number (type it) pick a hand pattern; with the FK hand off it shows at once, with the FK hand on the arrow puts it into the FK hand. Animation Ref.: the animation's pose into FK (IK part: the IK handles onto it). IK Mirror / FK Mirror: the pose on screen into the IK handles / into FK. FK & IK: both on at once. Works on all selected characters. = 左のボックス：パーツのオン/オフ；右のボックス：そのノードの表示/非表示。手：< > または数字をクリック（入力）で手のパターンを選ぶ；FK の手がオフならすぐに表示され、オンなら矢印で FK の手に入れる。アニメ参照：アニメのポーズを FK へ（IK 部分：IK ハンドルをそのポーズへ）。IKへ反映 / FKへ反映：画面のポーズを IK ハンドルへ / FK へ。FK & IK：両方を同時にオン。選択したすべてのキャラに効く。
+click: picks the slot that the copy and paste buttons use (yellow frame); right-click: picks a filled slot and pastes it at once; middle-click: empties it. B = bones / IK nodes, C = character, O = object, G = global. Copy takes everything; paste sets only the checked parts, on everything selected, as one undo step. = クリック：コピーと貼り付けのボタンが使うスロットを選ぶ（黄色の枠）；右クリック：中身のあるスロットを選んですぐに貼り付ける；中クリック：空にする。B = ボーン / IK ノード、C = キャラ、O = オブジェクト、G = グローバル。コピーはすべてを取り込み、貼り付けはチェックした部分だけを選択したものすべてに設定する（取り消しは 1 回）。
+Pose = animation, FK / IK, DragDoll on / off, hands, expression, look; State = the outfit worn, clothes, accessories, eyes, mouth, tears, blush, fluids; Position = position and rotation; Dynamics = HSPE's dynamic bones (hair, clothes) and breast dynamics; Blendshapes = HSPE's blend shapes (face, body, clothes). Pose onto the other sex: IK as is, FK matched by bone name, the animation through Animation Retarget when it is installed (else not copied). = ポーズ = アニメ、FK / IK、DragDoll のオン/オフ、手、表情、視線；状態 = 着ているコーデ、服、アクセサリー、目、口、涙、頬染め、汁；位置 = 位置と回転；揺れ物 = HSPE のダイナミックボーン（髪、服）と胸の揺れ；ブレンドシェイプ = HSPE のブレンドシェイプ（顔、体、服）。異性へのポーズ：IK はそのまま、FK はボーン名で対応、アニメは Animation Retarget があればそれで追従（なければコピーされない）。
+Copy Global takes the world position and rotation of the driving bone, the first IK node, the gaze point or the first object; Paste Global puts the selected ones there (FK bones: rotation only). = グローバルをコピー：主導ボーン、最初の IK ノード、視線の目標、または最初のオブジェクトのワールド位置と回転を取り込む；グローバルを貼付：選択したものをそこへ置く（FK ボーン：回転のみ）。
+like HSUS: everything selected (objects, bones, IK nodes) goes back to position 0, rotation 0 and scale 1, where it has them = HSUS と同じ：選択したものすべて（オブジェクト、ボーン、IK ノード）の位置を 0、回転を 0、スケールを 1 に戻す（あるものだけ）
+Counter opposite on, two or more fingers of a hand selected: FK X / Y / Z spread them (thumb and little finger turn opposite ways, the fingers between them less; selected fingers of the other hand do the same) = 「反対側を逆方向」がオンで片手の指を 2 本以上選択：FK X / Y / Z で指を開く（親指と小指は逆向きに回り、間の指は少なめ；もう片方の手の選択した指も同じ）
+left-drag: play the animation back and forth; right-drag: animation speed (all selected characters, 0 to 3); middle-click: restart the animation; double-click: type a speed = 左ドラッグ：アニメを前後に再生；右ドラッグ：アニメ速度（選択したキャラすべて、0〜3）；中クリック：アニメを最初から；ダブルクリック：速度を入力
+drag: rolls the camera / widens (right) or narrows (left) the view; middle-click: level again / the game's default view angle = ドラッグ：カメラを傾ける / 視野を広げる（右）・狭める（左）；中クリック：水平に戻す / ゲームの標準の画角
+left-drag: look around from where the camera stands; right-drag: walk (up / down = forward / back, left / right = sideways); Alt+right-drag: fly where the camera looks. The focus point stays where it is (F still centres the selected object), or comes along with "Move crosshair on look around or walk" in the settings. = 左ドラッグ：カメラの位置から見回す；右ドラッグ：歩く（上下 = 前後、左右 = 横）；Alt+右ドラッグ：カメラの向く方へ飛ぶ。注視点はその場に残る（F で選択したオブジェクトを中央に）か、設定の「見回し・歩行で注視点も移動」で一緒に動く。
+on Look / Walk: turns the camera, where it stands, to face its focus point again = 見回す / 歩くの上：カメラをその場で注視点の方へ向け直す
+near another selected node: makes it the driving node (yellow ring) = 選択中の別のノードの近く：それを主導ノードにする（黄色のリング）
+on a node: adds it to the selection or takes it out = ノード上：選択に追加、または選択から外す
+over the window: moves the selected bones along their chains = ウィンドウ上：選択したボーンをチェーンに沿って移動
+over the window: grows or shrinks each chain = ウィンドウ上：各チェーンを広げる/縮める
+opens and closes this window = このウィンドウを開く/閉じる

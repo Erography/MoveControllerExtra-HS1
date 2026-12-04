@@ -1,0 +1,30 @@
+Move Controller Extra: button icons
+====================================
+
+Every PNG in this folder is built into the DLL. A missing file is fine: that button then shows a short
+text label (or the plugin's own simpler drawing) instead.
+
+The icons are white shapes on a transparent background. The plugin shows them in the window's text colour
+(grey when a button can't be used; the title bar wrench and the slider reset buttons follow their button's
+colours). They are drawn at twice the size shown on screen.
+
+They are made by tools\make_icons.py (Python with Pillow: pip install pillow; then python make_icons.py).
+Change a drawing there and run it again, or replace a PNG with your own white-on-transparent picture.
+
+  wrench.png        title bar, opens the tools menu (48 x 48)
+  tilt.png          camera tilt box (80 x 52)
+  fov.png           field of view box (80 x 52)
+  anim.png          Anim box, clapperboard (80 x 52)
+  lookwalk.png      look around / walk box, eye and footprints (88 x 88)
+  scalearrows.png   corner arrows on the Scale X / Y / Z boxes (88 x 60)
+  copycam.png       Copy Camera, bottom row (64 x 64)
+  pastecam.png      Paste Camera, bottom row (64 x 64)
+  counter.png       Counter opposite switch, bottom row (64 x 64)
+  selectopp.png     Select Opposite, bottom row (64 x 64)
+  addopp.png        Add Opposite, bottom row (64 x 64)
+  speed.png         left of the speed slider (48 x 48)
+  size.png          left of the node size slider (48 x 48)
+  reset.png         slider reset buttons, right of the sliders (48 x 48)
+  gizmo_move.png    \
+  gizmo_rotate.png   > for the FK & IK tab (later build): the game's move / rotate / scale handles (64 x 64)
+  gizmo_scale.png   /
