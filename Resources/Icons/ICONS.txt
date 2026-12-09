@@ -19,12 +19,12 @@ Change a drawing there and run it again, or replace a PNG with your own white-on
   scalearrows.png   corner arrows on the Scale X / Y / Z boxes (88 x 60)
   copycam.png       Copy Camera, bottom row (64 x 64)
   pastecam.png      Paste Camera, bottom row (64 x 64)
-  counter.png       Counter opposite switch, bottom row (64 x 64)
+  counter.png       Counter opposite switch, two cells wide: apple and arrows, by the user (104 x 56)
   selectopp.png     Select Opposite, bottom row (64 x 64)
   addopp.png        Add Opposite, bottom row (64 x 64)
   speed.png         left of the speed slider (48 x 48)
   size.png          left of the node size slider (48 x 48)
   reset.png         slider reset buttons, right of the sliders (48 x 48)
   gizmo_move.png    \
-  gizmo_rotate.png   > for the FK & IK tab (later build): the game's move / rotate / scale handles (64 x 64)
+  gizmo_rotate.png   > FK & IK tab and horizontal window: the game's move / rotate / scale handles (64 x 64)
   gizmo_scale.png   /

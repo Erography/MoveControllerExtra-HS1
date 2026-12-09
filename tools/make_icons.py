@@ -344,7 +344,8 @@ def gizmo_scale():
     return p.save('gizmo_scale')
 
 
-ALL = [speed, size, reset, selectopp, addopp, copycam, pastecam, counter, tilt, fov, anim, lookwalk, wrench, scalearrows,
+# 2.1: counter.png is the user's own drawing (counter() above is the old 64 x 64 one, no longer written)
+ALL = [speed, size, reset, selectopp, addopp, copycam, pastecam, tilt, fov, anim, lookwalk, wrench, scalearrows,
        gizmo_move, gizmo_rotate, gizmo_scale]
 
 if __name__ == '__main__':

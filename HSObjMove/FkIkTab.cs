@@ -255,22 +255,49 @@ internal partial class MoveCtrlWindow
 		fkIkBar = NewBar(panel, "FK & IK", 385f, ToggleFkIk);
 		dragDollBar = NewBar(panel, "DragDoll", 408f, ToggleDragDoll);
 		// the game's move / rotate / scale handles
-		string[] array3 = new string[3] { "gizmo_move", "gizmo_rotate", "gizmo_scale" };
-		string[] array4 = new string[3] { "Move", "Rotate", "Scale" };
 		for (int k = 0; k < 3; k++)
 		{
-			int mode = k;
-			Button button = Clone(ResetButton, "Gizmo" + array4[k]);
-			PlaceButton(button, (Transform)panel, ToolsWidth / 2f + 34f * (float)(k - 1), 437f, 30f, 28f, "", delegate
+			gizmoButtons[k] = GizmoButton((Transform)panel, k, ToolsWidth / 2f + 34f * (float)(k - 1), 437f);
+		}
+	}
+
+	// 2.1: also used by the horizontal window (mode 0 = move, 1 = rotate, 2 = scale; centre at x / y from the top left)
+	private Button GizmoButton(Transform panel, int mode, float x, float y)
+	{
+		string icon = ((mode == 0) ? "gizmo_move" : ((mode == 1) ? "gizmo_rotate" : "gizmo_scale"));
+		string label = ((mode == 0) ? "Move" : ((mode == 1) ? "Rotate" : "Scale"));
+		Button button = Clone(ResetButton, "Gizmo" + label);
+		PlaceButton(button, panel, x, y, 30f, 28f, "", delegate
+		{
+			SetGizmoMode(mode);
+		});
+		if (!SetIcon(button, icon, new Vector2(24f, 22f)))
+		{
+			SetLabel(button, Translation.T(label));
+		}
+		SetEnabled(button, true);
+		return button;
+	}
+
+	// The button of the handles in use is light (from Update).
+	private void UpdateGizmoButtons()
+	{
+		if (!IsVisible)
+		{
+			return;
+		}
+		int num = (Singleton<GuideObjectManager>.IsInstance() ? Singleton<GuideObjectManager>.Instance.mode : (-1));
+		for (int i = 0; i < 3; i++)
+		{
+			Color color = ((i == num) ? Color.white : new Color(0.72f, 0.72f, 0.72f, 1f));
+			if (toolsOpen && toolsTab == 1)
 			{
-				SetGizmoMode(mode);
-			});
-			if (!SetIcon(button, array3[k], new Vector2(24f, 22f)))
-			{
-				SetLabel(button, Translation.T(array4[k]));
+				Tint(gizmoButtons[i], color);
 			}
-			SetEnabled(button, true);
-			gizmoButtons[k] = button;
+			if (horizontal)
+			{
+				Tint(mainGizmoButtons[i], color);
+			}
 		}
 	}
 
@@ -562,11 +589,6 @@ internal partial class MoveCtrlWindow
 		SetBar(fkIkBar, flag, flag && oICharInfo.enableFK && oICharInfo.enableIK);
 		bool available = DragDollBridge.Available;
 		SetBar(dragDollBar, flag && available, flag && available && DragDollBridge.IsActive(oCIChar));
-		int num = (Singleton<GuideObjectManager>.IsInstance() ? Singleton<GuideObjectManager>.Instance.mode : (-1));
-		for (int m = 0; m < 3; m++)
-		{
-			Tint(gizmoButtons[m], (m == num) ? Color.white : new Color(0.72f, 0.72f, 0.72f, 1f));
-		}
 	}
 
 	private static bool NodesShown(OCIChar c, BoneGroup group)

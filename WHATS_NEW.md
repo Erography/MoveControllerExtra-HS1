@@ -1,7 +1,61 @@
-# Move Controller Extra 2.0: what's new
+# Move Controller Extra: what's new
 
 Move Controller Extra continues the HS1 fix build of Move Controller (1.4.2-hs1.9, below). The DLL keeps its
 name, `MoveController.dll`, and all settings carry over.
+
+## 2.1 (release)
+Move Controller Extra 2.1 by EroGraphy: the test builds 2.1-b1 to 2.1-b3 below, released.
+- **Horizontal window** (settings): the main window in two rows with the same boxes; the game's move / rotate /
+  scale handle buttons sit under the sliders. Each layout keeps its own place on the screen.
+- **What does this button do?** Left-click the i button, then any button: a pop-up explains it. Right-click on i
+  opens the full info window, which can now be dragged anywhere (it opens in its usual place again next time).
+- **Tools menu** (wrench) can be dragged and docks to any side of the window; a left-click and a right-click on the
+  wrench each remember their own place (middle-click: back to the defaults).
+- **Counter button** twice as wide, with a new icon. **Ctrl+click on Counter** mirrors the pose of the selected
+  characters (HSPE's Swap Pose; needs HSPE).
+- **Ctrl+click on Reset XYZ** = Reset Transform.
+- **Copy/Paste tab:** Breasts is its own checkbox, apart from Dynamics.
+- The settings are drawn over the tools menu; messages at the top of the screen show under their button.
+- Translations (Japanese, Korean, Chinese Simplified and Traditional, Russian) for everything new.
+
+## 2.1-b3 (test build)
+- **Ctrl+click on Reset XYZ** = Reset Transform (position 0, rotation 0 and scale 1 for everything selected).
+- **Horizontal window:** Orbit is back to the left of the grey Rotate X / Y / Z boxes.
+- **Info window** (right-click on i): can be dragged anywhere (the wheel and the scroll bar still scroll it). It is not
+  remembered: closed, with the main window hidden, or after a restart it opens in its usual place again.
+- The hint shown while picking a button has a second line: right-click on i opens the full information window.
+- Button explanations reworded; the Object and Global Position / Rotation checkboxes have their own explanations.
+- **Translations** (ja, ko, ru, zh-CN, zh-TW) for everything new in 2.1 (AI translations).
+
+## 2.1-b2 (test build)
+- **Ctrl+click on Counter** mirrors the pose of the selected characters (left and right swapped): it runs HSPE's own
+  Swap Pose, so the result and the undo step are HSPE's (one undo step per character). Needs HSPE.
+- **Copy/Paste tab, Character:** **Breasts** is its own checkbox (HSPE's breast dynamics); **Dynamics** is now only
+  the dynamic bones (hair, clothes). New modprefs key clipCharBreasts (on by default).
+- **Horizontal window:** the settings open with their left edge at the gear (kept on the screen); the Orbit box is
+  right of the grey Rotate X / Y / Z boxes.
+- The settings are drawn over the tools menu (both layouts).
+
+## 2.1-b1 (test build)
+- **Counter button** (counterrotate / countermove): twice as wide, filling the space between Paste Camera and
+  Select Opposite, with a new icon (an apple between two arrows).
+- **What does this button do?** Left-click the i button, then click any button of the window, the settings or the
+  tools menu: a pop-up explains it and the button does nothing else. While you pick, the buttons have a blue
+  outline, the one under the mouse is filled, a question mark follows the mouse and the i button is lit. Esc,
+  Enter, or a click on anything else cancels. The pop-up stays until the next click, Esc or Enter.
+  Right-click on the i button opens the info window.
+- **Horizontal window** (settings): the main window in two rows, with the same boxes. X and i are at the left end
+  of the title bar, the wrench and the gear at its right end; the sliders are below it, and under them the game's
+  move / rotate / scale handle buttons (also still on the FK & IK tab). The horizontal and the vertical window each
+  keep their own place on the screen. On a screen too narrow for it the window is made just small enough.
+- **Tools menu** (wrench): can be dragged by its empty space, in both layouts. Close to the main window it docks, on
+  any side, and then moves along with it; elsewhere it stays where you put it. Horizontal window: left-click opens
+  it over the right end of the window, right-click under it (vertical window: left / right, as before). Each click
+  remembers its own place, separately for the two layouts, also after a restart of the game. Middle-click on the
+  wrench: back to the default places. Without room on its side a docked menu goes to another side, as before.
+- Pop-up messages at the top of the screen appear under their button instead of off the screen.
+- New settings in modprefs.ini: horizontalWindow, windowLeftHorizontal / windowTopHorizontal, toolsPlaceLeftClick /
+  toolsPlaceRightClick (and ...Horizontal).
 
 ## 2.0 (release)
 Move Controller Extra 2.0 by EroGraphy: the test builds 2.0-b1 to 2.0-b34 below, released.

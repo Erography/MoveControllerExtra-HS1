@@ -1,4 +1,4 @@
-# Move Controller Extra 2.0
+# Move Controller Extra 2.1
 
 A posing window for **Honey Select StudioNEO** by **EroGraphy**. It moves, turns and scales FK bones, IK nodes,
 characters and items with drag boxes, works on many bones at once, and adds camera controls, copy and paste of
@@ -10,20 +10,23 @@ Players: see [MoveController_README.txt](MoveController_README.txt) for installi
 [WHATS_NEW.md](WHATS_NEW.md) for the changes. Download the ready-to-use zip from **Releases**.
 
 ## Features
+- **Two layouts:** the usual vertical window, or a horizontal one in two rows (settings).
+- **Button explanations:** left-click the i button, then any button, to see what it does.
 - **Drag boxes** in a 4 x 7 grid: Move XZ / Y, Move to Camera, Reset XYZ, world Rotate X / Y / Z, coloured
   Move and Rotate rows on the selected node's (or object's) own axes, and a Scale row.
 - **Value lines** under the boxes; double-click a box to type a value for everything selected.
 - **Many bones at once:** Shift+click nodes in the scene, scroll along bone chains, grow chains; a yellow ring
   marks the driving node.
 - **Counter**: the second bone of a left/right pair counterrotates (per-axis tables); finger spread with
-  several fingers selected.
+  several fingers selected. Ctrl+click mirrors the pose of the selected characters (through HSPE).
 - **Orbit**: selected objects travel around a pinned pivot, on local, world or camera axes.
 - **Camera row**: Tilt, FOV, Look / Walk (look around and walk from where the camera stands), Copy / Paste
   Camera.
 - **Anim box**: scrub the animation, change its speed, restart it.
 - **Tools menu, Copy/Paste tab**: six clipboard slots for bone selections, characters (pose, state, position,
-  HSPE dynamics and blend shapes; poses also onto the other sex, with Animation Retarget for the animation),
+  HSPE dynamics, breasts and blend shapes; poses also onto the other sex, with Animation Retarget for the animation),
   objects and world alignment (right-click a slot to paste it at once); HSUS-style Reset Transform.
+- The tools menu can be dragged and docks to any side of the window; it remembers its place.
 - **Tools menu, FK & IK tab**: FK / IK and their parts on and off, node visibility, hand patterns, Animation
   Ref., IK / FK Mirror, FK and IK at once, DragDoll on / off, the game's handle buttons.
 - Joint hinge and natural rotation limits for knees, elbows and fingers; legacy controls style.
@@ -48,7 +51,8 @@ Animation Retarget and NeoUIManager are reached at run time through reflection, 
 Target: .NET Framework 3.5 (Unity 5.3).
 
 ## Source layout
-- `HSObjMove/` the plugin: window (`MoveCtrlWindow.cs`), drag gestures, camera and Anim boxes, value boxes,
+- `HSObjMove/` the plugin: window (`MoveCtrlWindow.cs`), horizontal layout and tools menu docking (`Layout.cs`),
+  button explanations (`HelpPick.cs`), drag gestures, camera and Anim boxes, value boxes,
   Copy/Paste tab (`ClipboardTab.cs`), FK & IK tab (`FkIkTab.cs`), settings and game patches (`Hs1Patches.cs`),
   translations, and the HSPE, DragDoll and Animation Retarget links
 - `UILib/` window dragging

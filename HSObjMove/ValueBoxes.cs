@@ -100,7 +100,7 @@ internal partial class MoveCtrlWindow
 		get
 		{
 			MoveCtrlWindow moveCtrlWindow = self;
-			return (Object)(object)moveCtrlWindow != (Object)null && (moveCtrlWindow.editBox != null || Time.frameCount <= moveCtrlWindow.inputGuardUntil);
+			return (Object)(object)moveCtrlWindow != (Object)null && (moveCtrlWindow.editBox != null || moveCtrlWindow.HelpOpen || Time.frameCount <= moveCtrlWindow.inputGuardUntil);
 		}
 	}
 

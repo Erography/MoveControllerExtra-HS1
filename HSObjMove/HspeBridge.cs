@@ -146,9 +146,42 @@ internal static class HspeBridge
 
 	// HSPE's own scene-save text for those two editors (the bones it changed, found again by their path under the
 	// character, so the same hair or clothes on another character match), or null without HSPE.
+	// 2.1: dynamic bones and breast dynamics apart (the Breasts checkbox)
 	internal static string SaveDynamics(ObjectCtrlInfo owner)
 	{
-		return Save(owner, "_dynamicBonesEditor", "_boobsEditor");
+		return Save(owner, "_dynamicBonesEditor");
+	}
+
+	internal static string SaveBreasts(ObjectCtrlInfo owner)
+	{
+		return Save(owner, "_boobsEditor");
+	}
+
+	internal static bool LoadBreasts(ObjectCtrlInfo owner, string xml)
+	{
+		return Load(owner, xml, "_boobsEditor");
+	}
+
+	// 2.1: HSPE's "Swap Pose" button (mirror left / right): FK and IK of the character mirrored, with HSPE's own undo
+	// step. False without HSPE (or no HSPE on that character yet).
+	internal static bool SwapPose(ObjectCtrlInfo owner)
+	{
+		try
+		{
+			MonoBehaviour monoBehaviour = Controller(owner);
+			MethodInfo methodInfo = (((Object)(object)monoBehaviour == (Object)null) ? null : ((object)monoBehaviour).GetType().GetMethod("SwapPose", Any, null, Type.EmptyTypes, null));
+			if (methodInfo == null)
+			{
+				return false;
+			}
+			methodInfo.Invoke(monoBehaviour, null);
+			return true;
+		}
+		catch (Exception ex)
+		{
+			Warn("could not mirror the pose: " + ex.Message);
+			return false;
+		}
 	}
 
 	// 2.0-b28: HSPE's blend shapes (face, body, clothes; found by their mesh's place under the character)
@@ -196,7 +229,7 @@ internal static class HspeBridge
 	// Puts that text back through HSPE (edits the text doesn't have are reset, like loading a scene).
 	internal static bool LoadDynamics(ObjectCtrlInfo owner, string xml)
 	{
-		return Load(owner, xml, "_dynamicBonesEditor", "_boobsEditor");
+		return Load(owner, xml, "_dynamicBonesEditor");
 	}
 
 	private static bool Load(ObjectCtrlInfo owner, string xml, params string[] names)

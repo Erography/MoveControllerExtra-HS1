@@ -1,15 +1,15 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!--
-    Move Controller Extra 2.0 (based on Move Controller 1.4.2). License: MIT (see LICENSE).
+    Move Controller Extra 2.1 (based on Move Controller 1.4.2). License: MIT (see LICENSE).
     The DLL keeps the name MoveController.dll so it replaces the old one.
 
     The game DLLs this project needs are looked for in this order:
       1. a "lib" folder next to this file (copy the DLLs there), or
       2. your Honey Select folder: change GameDir below to the folder that
-         contains StudioNEO_64.exe (the same path you used for DragDoll).
+         contains StudioNEO_64.exe.
   -->
   <PropertyGroup>
-    <GameDir Condition="'$(GameDir)' == ''">F:\GAMES\Illusion\HoneySelect</GameDir>
+    <GameDir Condition="'$(GameDir)' == ''">C:\Games\HoneySelect</GameDir>
   </PropertyGroup>
 
   <PropertyGroup>

@@ -185,13 +185,16 @@ internal static class UiArt
 	}
 
 	// 2.0-b24: the outline of a rounded square (2 units wide, corner radius 6), sliced: the picked clipboard slot.
-	internal static Sprite RoundFrame => roundFrame ?? (roundFrame = MakeRoundFrame());
+	internal static Sprite RoundFrame => roundFrame ?? (roundFrame = MakeRoundFrame(6f, 2f));
 
-	private static Sprite MakeRoundFrame()
+	// 2.1: thinner, with the boxes' corners: the buttons that can be explained (i button)
+	private static Sprite thinFrame;
+
+	internal static Sprite ThinFrame => thinFrame ?? (thinFrame = MakeRoundFrame(4.5f, 1.4f));
+
+	private static Sprite MakeRoundFrame(float radius, float stroke)
 	{
 		const int size = 24;
-		const float radius = 6f;
-		const float stroke = 2f;
 		Color32[] array = new Color32[size * size];
 		float half = (float)size / 2f;
 		for (int i = 0; i < size; i++)

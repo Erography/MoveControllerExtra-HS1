@@ -1,4 +1,4 @@
-Move Controller Extra 2.0  by EroGraphy
+Move Controller Extra 2.1  by EroGraphy
 =======================================
 
 A posing window for Honey Select StudioNEO. It moves, turns and scales the selected FK bones, IK nodes,
@@ -19,7 +19,8 @@ REQUIREMENTS
 - Honey Select with StudioNEO and IPA (the usual HS plugin loader), 0Harmony.dll in Plugins.
   Also works in the Unity 6 port (HoneySelect StudioNEOModern).
 - Optional, used when installed:
-    HSPE                 moving parts of items; Dynamics and Blendshapes on the Copy/Paste tab
+    HSPE                 moving parts of items; Dynamics, Breasts and Blendshapes on the Copy/Paste tab;
+                         Ctrl+click on Counter (mirror the pose)
     DragDoll             the window works with DragDoll's posing; DragDoll on / off on the FK & IK tab
     Animation Retarget   (Tanko) a pose pasted onto the other sex follows the copied character's animation
     NeoUIManager         the window follows its UI scale
@@ -40,8 +41,8 @@ THE WINDOW
 ----------
 Opens with the toolbar button or the M key. It opens again at game start if it was open when the game was
 closed, and keeps its place on the screen (also when NeoUIManager changes the UI scale).
-Title bar: wrench = tools menu, gear = settings, i = info window (keys and mouse buttons, and the version),
-X = close. Drag the window by its background or the title bar.
+Title bar: wrench = tools menu, gear = settings, i = explanations and the info window (see below), X = close.
+Drag the window by its background or the title bar.
 
   [Move to Cam ] [      Move XZ       ] [Move Y ]
   [Reset XYZ   ] [                    ] [       ]
@@ -50,13 +51,24 @@ X = close. Drag the window by its background or the title bar.
   [Move XZ     ] [X       ] [Y       ] [Z       ]     coloured Move row (own axes)
   [Free Rotate ] [FK X    ] [FK Y    ] [FK Z    ]     coloured Rotate row (own axes)
   [Scale XYZ   ] [Scale X ] [Scale Y ] [Scale Z ]
-  [Copy Cam] [Paste Cam] [Counter] [Select Opp.] [Add Opp.]
+  [Copy Cam] [Paste Cam] [   Counter   ] [Select Opp.] [Add Opp.]
   Speed slider, Size slider (the arrow on the right puts a slider back to its default)
 
 Boxes that have nothing to work on are greyed. Most boxes show a value line (position, rotation, scale,
 animation speed, camera tilt, view angle) of the first selected bone, node or object.
 Double-click a box with a value to type one: Enter or a click outside applies it to everything selected,
 Esc cancels, Tab goes to the next line. One undo step.
+
+Horizontal window (settings): the same boxes in two rows. The title bar is on the top left (X, i, wrench,
+gear), the sliders under it and the game's move / rotate / scale handle buttons under the sliders. Each layout
+keeps its own place on the screen.
+
+i BUTTON
+--------
+Left-click on i, then on any button or box of the window, the tools menu or the settings: a pop-up explains
+it. Esc, Enter or a click elsewhere cancels.
+Right-click on i: the info window (keys and mouse buttons, and the version). It can be dragged anywhere; after
+closing it (or the game) it opens in its usual place again.
 
 SPEED KEYS (all drag boxes)
 ---------------------------
@@ -72,6 +84,7 @@ Reset XYZ        FK node selected: its rotation to 0 (Shift+click: the child bon
                  on the hips the spine and legs stay where they are). On a part of an item its position goes
                  back too. Rotatable IK node: its rotation to 0. No node selected: the rotation of the selected
                  characters / items to 0.
+                 Ctrl+click: Reset Transform (see the tools menu).
 Rotate X / Y / Z (grey)   turn around the world's axes (also objects parented to a bone).
                  Right-drag: all selected turn around the first one.
 Middle-click     (released inside the box) Move XZ = world X and Z back to 0, Move Y = world Y back to 0 (the
@@ -143,6 +156,8 @@ Space+drag uses the opposite of the switch for that drag.
 Finger spread: with Counter on and two or more fingers of one hand selected, FK X / Y / Z spread the fingers
 apart or close them (thumb and little finger turn opposite ways, the fingers between them less; selected
 fingers of the other hand do the same).
+Ctrl+click on Counter: mirrors the pose of the selected characters (left and right swapped, like HSPE's Swap
+Pose; needs HSPE). One undo step in HSPE.
 
 SELECT OPP. / ADD OPP.
 ----------------------
@@ -162,8 +177,12 @@ Alt+scroll over the window      every chain becomes one bone, moved one bone alo
 
 TOOLS MENU (wrench)
 -------------------
-Left-click on the wrench opens it on the left of the window, right-click on the right (again on the same side:
-closes it). Two tabs: Copy/Paste and FK & IK (the menu remembers the open tab).
+Left-click on the wrench opens it on the left of the window, right-click on the right (horizontal window:
+top right and bottom right). The same click again closes it. Two tabs: Copy/Paste and FK & IK (the menu
+remembers the open tab).
+Drag the menu by its empty space. Let go of it close to the main window and it docks there (it then moves with
+the window); anywhere else it stays where you put it. The left-click and the right-click each remember their
+own place, in each layout, also after a restart. Middle-click on the wrench puts both back to the defaults.
 
 Copy/Paste tab
   Clipboard slots   six slots. Click a slot to pick it (yellow frame): the Copy buttons write into it and the
@@ -179,7 +198,8 @@ Copy/Paste tab
                                    off, hands, expression, eye and neck look, gaze point
                       State        the outfit worn, clothes, accessories, eyes, mouth, tears, blush, fluids
                       Position     where the character stands (position and rotation)
-                      Dynamics     HSPE's dynamic bones (hair, clothes) and breast dynamics
+                      Dynamics     HSPE's dynamic bones (hair, clothes)
+                      Breasts      HSPE's breast dynamics
                       Blendshapes  HSPE's blend shapes (face, body, clothes)
                     Pose onto the other sex: IK as is, FK matched by bone name, and the animation through
                     Animation Retarget when it is installed (else not copied). Undo stops the Retarget group.
@@ -206,6 +226,7 @@ FK & IK tab (works on all selected characters; the boxes show the first one)
 
 SETTINGS (gear; right-click opens them under the window)
 --------------------------------------------------------
+Horizontal window       the main window in two rows (see THE WINDOW).
 Legacy controls style   the original Move Controller key and mouse combinations (off by default):
                         FK boxes: right-drag = free turn with the children keeping their direction,
                         Shift+right-drag = roll; Free Rotate: left = free turn, right = the same with the
@@ -250,7 +271,12 @@ reverseDragAxes=default             FK bones that turn the other way in Move Con
                                     The game's rings are not changed. Ignored in the legacy style.
 counterOppositeAxes=default         with Counter on: axes on which the second bone of a pair turns
                                     the other way (either bone of a pair may be listed). Same format.
-windowLeft / windowTop              where the window is (part of the screen; written when you move it)
+horizontalWindow=False              the Horizontal window setting
+windowLeft / windowTop              where the window is (part of the screen; written when you move it);
+                                    windowLeftHorizontal / windowTopHorizontal for the horizontal window
+toolsPlaceLeftClick, toolsPlaceRightClick (and ...Horizontal)
+                                    where the tools menu opens: "left start 0" (docked: side, alignment,
+                                    offset) or "free 0.25 0.9" (part of the screen). Empty = the default.
 clipCharPose, clipCharState, ...    the Copy/Paste tab's check boxes
 
 TRANSLATIONS
@@ -262,7 +288,7 @@ Unity 6 port) has its own UserData\modprefs.ini. See TRANSLATION.md (GitHub page
 
 TROUBLESHOOTING
 ---------------
-output_log.txt (or the Unity 6 port's log) should say "[MoveController] Move Controller Extra 2.0 loaded".
+output_log.txt (or the Unity 6 port's log) should say "[MoveController] Move Controller Extra 2.1 loaded".
 The line "[MoveController] language ..." says which translation was used and which modprefs.ini was read.
 
 CREDITS

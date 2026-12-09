@@ -101,16 +101,11 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 
 	private bool infoOpen;
 
-	private bool infoLeft;
-
 	private bool infoLegacy;
 
-	private bool infoPlaced;
-
-	private float infoExtra;
-
 	// 2.0-b32: as wide as the main window
-	private float InfoWidth => ((Object)(object)movePanel != (Object)null && movePanel.rect.width > 1f) ? movePanel.rect.width : 190f;
+	// 2.1: as wide as the vertical main window, in both layouts
+	private const float InfoWidth = VerticalWidth;
 
 	private ScrollRect infoScroll;
 
@@ -285,9 +280,7 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 
 	private bool toolsOpen;
 
-	private bool toolsLeft;
-
-	// 2.0-b24: the side wanted: true = left (2.0-b29: left-click), false = right (right-click)
+	// 2.0-b24: opened with a left-click (2.1: each click has its own remembered place, see Layout.cs)
 	private bool toolsForceLeft = true;
 
 	private void OpenTools(bool left)
@@ -297,10 +290,9 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 		SetTools(false);
 		SetTools(flag);
 		Remember(ToolsKey, toolsOpen);
+		Remember(ToolsRightKey, !toolsForceLeft);
 		EventSystem.current.SetSelectedGameObject((GameObject)null);
 	}
-
-	private bool toolsPlaced;
 
 	private const float ToolsWidth = 204f;
 
@@ -407,7 +399,7 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 			{
 				return false;
 			}
-			if (moveCtrlWindow.grab || moveCtrlWindow.gesture.Active || moveCtrlWindow.nodeGesture.Active || moveCtrlWindow.objGesture.Active || moveCtrlWindow.orbitGesture.Active || moveCtrlWindow.gazeGesture.Active || moveCtrlWindow.cameraGesture.Active)
+			if (moveCtrlWindow.grab || moveCtrlWindow.HelpTakesMouse || moveCtrlWindow.gesture.Active || moveCtrlWindow.nodeGesture.Active || moveCtrlWindow.objGesture.Active || moveCtrlWindow.orbitGesture.Active || moveCtrlWindow.gazeGesture.Active || moveCtrlWindow.cameraGesture.Active)
 			{
 				return true;
 			}
@@ -535,18 +527,7 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 		{
 			grab = true;
 		}
-		if (flyoutOpen)
-		{
-			PlaceFlyout();
-		}
-		if (toolsOpen)
-		{
-			PlaceTools();
-		}
-		if (infoOpen)
-		{
-			PlaceInfo();
-		}
+		UpdateGizmoButtons();
 		UpdateCount();
 		UpdateToast();
 		UpdateSizeLink();
@@ -559,6 +540,8 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 			current.SetSelectedGameObject((GameObject)null);
 		}
 		UpdateHingeRings();
+		// 2.1: the i button: pick a button to have it explained (last, so this frame's click still counts as ours)
+		UpdateHelp();
 	}
 
 	// Safety net after the UI has handled this frame's mouse release: a drag whose release was missed
@@ -569,6 +552,19 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 		RunPendingCopies();
 		// 2.0-b31: the window keeps its place on the screen when the UI is rescaled
 		UpdatePlacement();
+		// 2.1: after the window has moved (a tools menu that is not docked keeps its place on the screen)
+		if (flyoutOpen)
+		{
+			PlaceFlyout();
+		}
+		if (toolsOpen)
+		{
+			PlaceTools();
+		}
+		if (infoOpen)
+		{
+			PlaceInfo();
+		}
 		// 2.0-b16: F after Look / Walk (runs after every Update, so after whichever plugin moved the focus point)
 		CheckFocusKey();
 		// 2.0-b20: driving node ring, when willRenderCanvases does not place it
@@ -644,6 +640,9 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 			SetFlyout(false);
 			SetTools(false);
 			HideToast();
+			CancelHelp();
+			// 2.1: a dragged info window opens in its place again
+			infoMoved = false;
 			grab = false;
 			middleButton = null;
 		}
@@ -977,6 +976,11 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 		if ((Object)(object)GUI == (Object)null || !((Component)GUI).gameObject.activeInHierarchy)
 		{
 			return false;
+		}
+		// 2.1: while a button to explain is being picked, every click is ours
+		if (HelpTakesMouse)
+		{
+			return true;
 		}
 		Vector2 val = (Vector2)Input.mousePosition;
 		if ((Object)(object)movePanel != (Object)null && Contains(movePanel, val))
@@ -2112,7 +2116,12 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 		{
 			if (((Selectable)button).interactable && !Busy && (int)((PointerEventData)data).button == 0)
 			{
-				if (fkSelected)
+				// 2.1: Ctrl+click = Reset Transform (Copy/Paste tab): position 0, rotation 0, scale 1
+				if (CtrlHeld())
+				{
+					ResetTransform(button);
+				}
+				else if (fkSelected)
 				{
 					List<BoneInfo> list = fkManagerService.getActiveBoneInfos();
 					List<ICommand> list2 = new List<ICommand>();
@@ -2737,6 +2746,11 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 			{
 				OpenTools(false);
 			}
+			else if ((int)((PointerEventData)data).button == 2)
+			{
+				// 2.1: back to where it opens by default
+				ResetToolsPlace();
+			}
 		}));
 		// hs1.4: i and x as light gray rounded tiles, the sign in the title bar's colour
 		Image image0 = (((Object)(object)val6 != (Object)null) ? ((Component)val6).GetComponent<Image>() : null);
@@ -2748,12 +2762,12 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 			SetVisible(false);
 		});
 		InfoButton = TileButton("Info", parent, UiArt.InfoGlyph, new Vector2(-28.5f, 0f), glyph);
+		// 2.1: left-click = pick a button to have it explained (HelpPick.cs), right-click = the info window
 		((UnityEvent)InfoButton.onClick).AddListener((UnityAction)delegate
 		{
-			SetInfo(!infoOpen);
+			StartHelp();
 			EventSystem.current.SetSelectedGameObject((GameObject)null);
 		});
-		// 2.0-b26: right-click works like a left-click
 		TriggerOf(InfoButton).triggers.Add(NewEntry(EventTriggerType.PointerClick, delegate(BaseEventData data)
 		{
 			if ((int)((PointerEventData)data).button == 1)
@@ -2789,6 +2803,9 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 		// colours last, so the boxes cloned from Reset XYZ stay gray
 		Tint(ResetButton, new Color(1f, 0.85f, 0.45f, 1f));
 		Tint(Move2CamButton, new Color(0.7f, 0.83f, 0.97f, 1f));
+		// 2.1: explanations (i button) and the horizontal layout
+		BuildHelp();
+		InitLayout();
 		EventTrigger eventTrigger = ((Component)GUI).gameObject.AddComponent<EventTrigger>();
 		eventTrigger.triggers.Add(getScrollTrigger());
 		// 2.0: the window sticks to the screen edges while it is dragged
@@ -3135,7 +3152,8 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 	{
 		PlaceSmall(CopyCamButton, SmallX(0), "copycam", Translation.T("Copy\nCam"), CopyCamera);
 		PlaceSmall(PasteCamButton, SmallX(1), "pastecam", Translation.T("Paste\nCam"), PasteCamera);
-		PlaceSmall(CounterButton, (GridLeft + 201.6f) / 2f, "counter", Translation.T("Counter"), ToggleCounter);
+		// 2.1: two cells wide (fills the gap between Paste Camera and Select Opposite), with the user's apple icon
+		PlaceSmall(CounterButton, (GridLeft + 201.6f) / 2f, "counter", Translation.T("Counter"), ToggleCounter, 2);
 		PlaceSmall(SelectOppButton, SmallX(4), "selectopp", Translation.T("Select\nOpp."), delegate
 		{
 			OppositeSelection(false);
@@ -3159,6 +3177,7 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 		counterNormal = ((Selectable)CounterButton).colors.normalColor;
 		counterHighlight = ((Selectable)CounterButton).colors.highlightedColor;
 		Image image = NewImage("Line", (Transform)movePanel, null, new Color(0.15f, 0.15f, 0.17f, 0.35f));
+		bottomLine = image;
 		RectTransform rectTransform = ((Graphic)image).rectTransform;
 		rectTransform.anchorMin = new Vector2(0f, 1f);
 		rectTransform.anchorMax = new Vector2(1f, 1f);
@@ -3167,18 +3186,20 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 		rectTransform.anchoredPosition = new Vector2(0f, 0f - (num + 1f));
 		rectTransform.sizeDelta = new Vector2(-12f, 1f);
 		// 2.0-b29: 2 units higher (further from the bottom edge)
-		SliderRow(movePanel, speedSlider, Translation.T("Speed"), num + 2.5f, () => speedDefault, "speed");
-		SliderRow(movePanel, sizeSlider, Translation.T("Size"), num + 24.5f, () => sizeDefault, "size");
+		speedRow = SliderRow(movePanel, speedSlider, Translation.T("Speed"), num + 2.5f, () => speedDefault, "speed");
+		sizeRow = SliderRow(movePanel, sizeSlider, Translation.T("Size"), num + 24.5f, () => sizeDefault, "size");
+		BuildMainGizmoButtons();
 	}
 
 	// A small button of the bottom row: its icon (Resources\Icons\<icon>.png) or, without one, a short text.
-	private void PlaceSmall(Button b, float x, string icon, string label, UnityAction onClick)
+	// 2.1: cells = how many small cells wide it is.
+	private void PlaceSmall(Button b, float x, string icon, string label, UnityAction onClick, int cells = 1)
 	{
 		RectTransform rectTransform = (RectTransform)((Component)b).transform;
 		rectTransform.anchorMin = new Vector2(0f, 1f);
 		rectTransform.anchorMax = new Vector2(0f, 1f);
 		rectTransform.pivot = new Vector2(0.5f, 0.5f);
-		rectTransform.sizeDelta = new Vector2(SmallSize, SmallSize);
+		rectTransform.sizeDelta = new Vector2(SmallSize * (float)cells, SmallSize);
 		rectTransform.anchoredPosition = new Vector2(x, 0f - IconRowY);
 		((Transform)rectTransform).localRotation = Quaternion.identity;
 		((Transform)rectTransform).localScale = Vector3.one;
@@ -3190,7 +3211,7 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 				((Component)item).gameObject.SetActive(false);
 			}
 		}
-		if (!SetIcon(b, icon, new Vector2(SmallSize - 6f, SmallSize - 7f)) && (Object)(object)text != (Object)null)
+		if (!SetIcon(b, icon, (cells > 1) ? new Vector2(SmallSize * (float)cells - 10f, SmallSize - 5f) : new Vector2(SmallSize - 6f, SmallSize - 7f)) && (Object)(object)text != (Object)null)
 		{
 			text.text = label;
 			RectTransform rectTransform2 = ((Graphic)text).rectTransform;
@@ -3274,10 +3295,41 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 
 	private void ToggleCounter()
 	{
+		// 2.1: Ctrl+click = HSPE's Swap Pose (mirror left / right) on the selected characters
+		if (CtrlHeld())
+		{
+			MirrorPose();
+			return;
+		}
 		Hs1Settings.Mirror = !Hs1Settings.Mirror;
 		Hs1Settings.Save("counterOpposite", Hs1Settings.Mirror);
 		UpdateMirrorBox();
 		ShowToast(Translation.T(Hs1Settings.Mirror ? "Counterrotate/Countermove ON" : "Counterrotate/Countermove OFF"), CounterButton);
+	}
+
+	// 2.1: each selected character (or the one being posed) gets HSPE's Swap Pose, one undo step each (HSPE's own).
+	private void MirrorPose()
+	{
+		List<OCIChar> list = CharTargets();
+		if (list.Count == 0)
+		{
+			ShowToast(Translation.T("Select a character to mirror its pose"), CounterButton);
+			return;
+		}
+		if (!HspeBridge.Available)
+		{
+			ShowToast(Translation.T("Mirroring the pose needs HSPE"), CounterButton);
+			return;
+		}
+		int num = 0;
+		foreach (OCIChar item in list)
+		{
+			if (HspeBridge.SwapPose(item))
+			{
+				num++;
+			}
+		}
+		ShowToast((num > 0) ? Translation.T("Pose mirrored") : Translation.T("Mirroring the pose needs HSPE"), CounterButton);
 	}
 
 	// ---- 2.0: Ctrl+click on Add Opposite: the opposite side leaves the selection ----
@@ -3467,19 +3519,21 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 		infoScroll.scrollSensitivity = 20f;
 		infoScroll.verticalScrollbar = component5;
 		infoScroll.verticalScrollbarVisibility = (ScrollRect.ScrollbarVisibility)1;
+		// 2.1: dragged anywhere (the wheel and the scroll bar still scroll it); back in its place when it closes
+		InitInfoDrag();
 		SetInfo(false);
 	}
 
 	private void SetInfo(bool open)
 	{
 		infoOpen = open;
+		infoMoved = false;
 		if ((Object)(object)info != (Object)null)
 		{
 			((Component)info).gameObject.SetActive(open);
 			if (open)
 			{
 				FillInfo();
-				infoPlaced = false;
 				PlaceInfo();
 			}
 		}
@@ -3537,6 +3591,9 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 		// 2.0
 		list.Add("<" + Translation.T("Right drag") + ">\n" + Translation.T("Rotate X / Y / Z (gray boxes): all selected turn around the first one"));
 		list.Add(Key("Ctrl", "Click") + "\n" + Translation.T("on Add Opposite: takes the opposite side out of the selection"));
+		// 2.1
+		list.Add(Key("Ctrl", "Click") + "\n" + Translation.T("on Reset XYZ: Reset Transform (position 0, rotation 0 and scale 1 for everything selected)"));
+		list.Add(Key("Ctrl", "Click") + "\n" + Translation.T("on Counter: mirrors the pose of the selected characters (left and right swapped, like HSPE's Swap Pose; needs HSPE)"));
 		list.Add("<" + Translation.T("Left drag") + ">\n" + Translation.T("Scale boxes: the objects parented to the selected ones scale along (right-drag: only the selected)"));
 		list.Add("<Alt+" + Translation.T("Middle-click") + ">\n" + Translation.T("Scale boxes: resets only the selected objects, not the ones parented to them"));
 		list.Add("<" + Translation.T("Orbit") + ">\n" + Translation.T("left-drag: the selected objects travel around the pivot and turn along; right-drag: they keep facing the same way"));
@@ -3544,13 +3601,15 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 		list.Add("<" + Translation.T("Double-click") + ">\n" + Translation.T("on Orbit (left or right): menu: Local = the pivot's axes, Global = the world's, Crosshair = around the camera's focus point (X and Z follow the camera, level with the ground); X / Y / Z"));
 		list.Add("<" + Translation.T("Double-click") + ">\n" + Translation.T("on a box with a value: type a value for all selected (Enter or a click outside: apply, Esc: cancel, Tab: next line)"));
 		list.Add(Translation.T("Gaze point selected: the coloured Move row moves it on the world's axes"));
-		list.Add("<" + Translation.T("Wrench") + ">\n" + Translation.T("left-click: the tools menu on the left of the window; right-click: on the right (again on the same side: closes it)"));
+		list.Add("<" + Translation.T("Wrench") + ">\n" + Translation.T("left-click: the tools menu on the left of the window, right-click: on the right (horizontal window: above / below); the same click again closes it. Drag it by its empty space; close to the window it docks. Each click remembers its own place; middle-click: back to the default places"));
 		list.Add("<" + Translation.T("Right-click") + ">\n" + Translation.T("on the gear: opens the settings under the window (again: closes them)"));
+		// 2.1
+		list.Insert(0, "<i>\n" + Translation.T("left-click, then click a button: explains that button (Esc, Enter or a click elsewhere: cancel); right-click: this window (drag it anywhere; it opens in its usual place again)"));
 		// 2.0-b25: FK & IK tab
 		list.Add("<" + Translation.T("FK & IK") + ">\n" + Translation.T("left box: part on / off; right box: its nodes shown / hidden. Hands: < > or a click on the number (type it) pick a hand pattern; with the FK hand off it shows at once, with the FK hand on the arrow puts it into the FK hand. Animation Ref.: the animation's pose into FK (IK part: the IK handles onto it). IK Mirror / FK Mirror: the pose on screen into the IK handles / into FK. FK & IK: both on at once. Works on all selected characters."));
 		// 2.0-b23: Copy/Paste tab
 		list.Add("<" + Translation.T("Clipboard slots") + ">\n" + Translation.T("click: picks the slot that the copy and paste buttons use (yellow frame); right-click: picks a filled slot and pastes it at once; middle-click: empties it. B = bones / IK nodes, C = character, O = object, G = global. Copy takes everything; paste sets only the checked parts, on everything selected, as one undo step."));
-		list.Add("<" + Translation.T("Character") + ">\n" + Translation.T("Pose = animation, FK / IK, DragDoll on / off, hands, expression, look; State = the outfit worn, clothes, accessories, eyes, mouth, tears, blush, fluids; Position = position and rotation; Dynamics = HSPE's dynamic bones (hair, clothes) and breast dynamics; Blendshapes = HSPE's blend shapes (face, body, clothes). Pose onto the other sex: IK as is, FK matched by bone name, the animation through Animation Retarget when it is installed (else not copied)."));
+		list.Add("<" + Translation.T("Character") + ">\n" + Translation.T("Pose = animation, FK / IK, DragDoll on / off, hands, expression, look; State = the outfit worn, clothes, accessories, eyes, mouth, tears, blush, fluids; Position = position and rotation; Dynamics = HSPE's dynamic bones (hair, clothes); Breasts = HSPE's breast dynamics; Blendshapes = HSPE's blend shapes (face, body, clothes). Pose onto the other sex: IK as is, FK matched by bone name, the animation through Animation Retarget when it is installed (else not copied)."));
 		list.Add("<" + Translation.T("Global Alignment") + ">\n" + Translation.T("Copy Global takes the world position and rotation of the driving bone, the first IK node, the gaze point or the first object; Paste Global puts the selected ones there (FK bones: rotation only)."));
 		list.Add("<" + Translation.T("Reset Transform") + ">\n" + Translation.T("like HSUS: everything selected (objects, bones, IK nodes) goes back to position 0, rotation 0 and scale 1, where it has them"));
 		// 2.0-b19: finger spread
@@ -3573,8 +3632,7 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 		// hs1.8: plugin name and version at the top
 		list.Insert(0, MoveCtrlPlugin.PLUGIN_NAME + " " + MoveCtrlPlugin.PLUGIN_VERSION);
 		infoText.text = string.Join("\n\n", list.ToArray());
-		// the window is as tall as the main window; the text scrolls inside it
-		info.sizeDelta = new Vector2(InfoWidth, movePanel.rect.height);
+		// the window is as tall as the vertical main window (2.1: PlaceInfo sets its size); the text scrolls inside it
 		float num = InfoWidth - 24f;
 		TextGenerationSettings generationSettings = infoText.GetGenerationSettings(new Vector2(num, 0f));
 		float num2 = infoText.cachedTextGeneratorForLayout.GetPreferredHeight(infoText.text, generationSettings) / infoText.pixelsPerUnit;
@@ -3582,35 +3640,6 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 		if ((Object)(object)infoScroll != (Object)null)
 		{
 			infoScroll.verticalNormalizedPosition = 1f;
-		}
-	}
-
-	// Right of the window, top edges level; left of it when there is no room on the right of the screen.
-	private void PlaceInfo()
-	{
-		if ((Object)(object)info == (Object)null)
-		{
-			return;
-		}
-		if (infoLegacy != Hs1Settings.LegacyControls)
-		{
-			FillInfo();
-		}
-		Vector3[] array = new Vector3[4];
-		movePanel.GetWorldCorners(array);
-		// 2.0: with the tools menu open, the info window goes on the same side, beyond it
-		float num2 = (toolsOpen ? (ToolsWidth + 3f) : 0f);
-		float num = (InfoWidth + 4f + num2) * ((Transform)movePanel).lossyScale.x;
-		bool flag = (toolsOpen ? toolsLeft : (array[2].x + num > (float)Screen.width && array[0].x - num >= 0f));
-		if (flag != infoLeft || !infoPlaced || num2 != infoExtra)
-		{
-			infoLeft = flag;
-			infoPlaced = true;
-			infoExtra = num2;
-			info.anchorMin = new Vector2(flag ? 0f : 1f, 1f);
-			info.anchorMax = info.anchorMin;
-			info.pivot = new Vector2(flag ? 1f : 0f, 1f);
-			info.anchoredPosition = new Vector2(flag ? (-3f - num2) : (3f + num2), 0f);
 		}
 	}
 
@@ -3699,6 +3728,14 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 		RectTransform component3 = ((Component)crosshairRow.button).GetComponent<RectTransform>();
 		component3.sizeDelta = new Vector2(component3.sizeDelta.x, 36f);
 		num += 14f;
+		// 2.1: the main window in two rows (Layout.cs)
+		num += 22f;
+		horizontalRow = CheckBox(val, Translation.T("Horizontal window"), num, Hs1Settings.Horizontal, delegate(bool v)
+		{
+			Hs1Settings.Horizontal = v;
+			Hs1Settings.Save("horizontalWindow", v);
+			SetHorizontal(v);
+		});
 		// 2.0: the Size and Speed sliders moved to the bottom of the window
 		num += 22f + 5f;
 		flyoutHeight = num;
@@ -3804,8 +3841,10 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 	}
 
 	// 2.0: with an icon (Resources\Icons\<icon>.png) the label is a picture and the slider is longer.
-	private void SliderRow(RectTransform parent, Slider slider, string label, float top, Func<float> defaultValue, string icon = null)
+	// 2.1: returns its parts (icon or label, slider, reset button), which the horizontal layout moves.
+	private RectTransform[] SliderRow(RectTransform parent, Slider slider, string label, float top, Func<float> defaultValue, string icon = null)
 	{
+		RectTransform rectTransform0;
 		Sprite sprite = ((icon != null) ? Icons.Get(icon) : null);
 		float num = (((Object)(object)sprite != (Object)null) ? 34f : 56f);
 		if ((Object)(object)sprite != (Object)null)
@@ -3814,6 +3853,7 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 			Image image = NewImage("SliderIcon", (Transform)parent, sprite, TextOn);
 			image.preserveAspect = true;
 			SetRect(((Graphic)image).rectTransform, new Vector2(0f, 1f), new Vector2(17f, 0f - top - 11f), new Vector2(20f, 20f));
+			rectTransform0 = ((Graphic)image).rectTransform;
 		}
 		else
 		{
@@ -3824,6 +3864,7 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 			rectTransform.pivot = new Vector2(0f, 1f);
 			rectTransform.anchoredPosition = new Vector2(4f, 0f - top);
 			rectTransform.sizeDelta = new Vector2(46f, 22f);
+			rectTransform0 = rectTransform;
 		}
 		RectTransform val2 = (RectTransform)((Component)slider).transform;
 		((Transform)val2).SetParent((Transform)parent, false);
@@ -3846,6 +3887,7 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 			slider.value = defaultValue();
 			EventSystem.current.SetSelectedGameObject((GameObject)null);
 		});
+		return new RectTransform[3] { rectTransform0, val2, (RectTransform)((Component)button).transform };
 	}
 
 	private void SetFlyout(bool open)
@@ -3878,25 +3920,9 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 		movePanel.GetWorldCorners(array);
 		float num = flyoutHeight * ((Transform)movePanel).lossyScale.y;
 		bool flag = (flyoutForceBelow ? (array[0].y - num - 4f >= 0f || array[1].y + num + 4f > (float)Screen.height) : (array[1].y + num + 4f > (float)Screen.height && array[0].y - num - 4f >= 0f));
-		if (flag != flyoutBelow || flyout.sizeDelta.y != flyoutHeight)
-		{
-			flyoutBelow = flag;
-			if (flag)
-			{
-				flyout.anchorMin = new Vector2(0f, 0f);
-				flyout.anchorMax = new Vector2(1f, 0f);
-				flyout.pivot = new Vector2(0.5f, 1f);
-				flyout.anchoredPosition = new Vector2(0f, -3f);
-			}
-			else
-			{
-				flyout.anchorMin = new Vector2(0f, 1f);
-				flyout.anchorMax = new Vector2(1f, 1f);
-				flyout.pivot = new Vector2(0.5f, 0f);
-				flyout.anchoredPosition = new Vector2(0f, 3f);
-			}
-			flyout.sizeDelta = new Vector2(0f, flyoutHeight);
-		}
+		// 2.1: as wide as the vertical window in both layouts, level with the window's left edge
+		flyoutBelow = flag;
+		PutBeside(flyout, FlyoutX(array), flag ? (0f - movePanel.rect.height - 3f) : (flyoutHeight + 3f), VerticalWidth, flyoutHeight);
 	}
 
 	// ---- 2.0: box helpers ----
@@ -4011,6 +4037,10 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 		// 2.0-b23: clipboard slots, Bones, Character, Object, Global Alignment, Reset Transform
 		BuildClipboard(clipPage);
 		BuildFkIk(fkPage);
+		// 2.1: dragged by its empty space, docks to the window
+		InitToolsDrag();
+		// 2.1: the settings are drawn over the tools menu (the info window, pop-ups and input boxes come later still)
+		((Transform)flyout).SetAsLastSibling();
 		SetTools(false);
 	}
 
@@ -4022,7 +4052,6 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 			((Component)tools).gameObject.SetActive(open);
 			if (open)
 			{
-				toolsPlaced = false;
 				PlaceTools();
 			}
 		}
@@ -4034,36 +4063,7 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 		}
 		if (infoOpen && (Object)(object)info != (Object)null)
 		{
-			infoPlaced = false;
 			PlaceInfo();
-		}
-	}
-
-	// Right of the window, top edges level, as tall as the window; left of it when the right has no room.
-	private void PlaceTools()
-	{
-		if ((Object)(object)tools == (Object)null)
-		{
-			return;
-		}
-		Vector3[] array = new Vector3[4];
-		movePanel.GetWorldCorners(array);
-		float num = (ToolsWidth + 4f) * ((Transform)movePanel).lossyScale.x;
-		bool flag = (toolsForceLeft ? (array[0].x - num >= 0f || array[2].x + num > (float)Screen.width) : (array[2].x + num > (float)Screen.width && array[0].x - num >= 0f));
-		// (true = left side)
-		if (flag != toolsLeft || !toolsPlaced)
-		{
-			toolsLeft = flag;
-			toolsPlaced = true;
-			tools.anchorMin = new Vector2(flag ? 0f : 1f, 1f);
-			tools.anchorMax = tools.anchorMin;
-			tools.pivot = new Vector2(flag ? 1f : 0f, 1f);
-			tools.anchoredPosition = new Vector2(flag ? (-3f) : 3f, 0f);
-			tools.sizeDelta = new Vector2(ToolsWidth, movePanel.rect.height);
-			if (infoOpen)
-			{
-				infoPlaced = false;
-			}
 		}
 	}
 
@@ -4099,7 +4099,7 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 		((Transform)toast).SetAsLastSibling();
 		float num = Mathf.Ceil(toastText.preferredWidth) + 18f;
 		float width = movePanel.rect.width;
-		Vector2 anchoredPosition = new Vector2(width / 2f, 0f - IconRowY + 17f);
+		Vector2 anchoredPosition = new Vector2(width / 2f, horizontal ? 3f : (0f - IconRowY + 17f));
 		float num2 = 0f;
 		float num3 = width;
 		if ((Object)(object)near != (Object)null)
@@ -4131,8 +4131,18 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 		toast.anchorMax = new Vector2(0f, 1f);
 		toast.pivot = new Vector2(0.5f, 0f);
 		toast.anchoredPosition = anchoredPosition;
-		toast.sizeDelta = new Vector2(num, 22f);
+		// 2.1: one more line, 16 units taller
+		float num4 = 22f + 16f * (float)(message.Split('\n').Length - 1);
+		toast.sizeDelta = new Vector2(num, num4);
 		toastUntil = Time.unscaledTime + 1.35f;
+		// 2.1: at the top of the screen (a button in the title bar or the horizontal window's upper row): under the button
+		Vector3[] array2 = new Vector3[4];
+		toast.GetWorldCorners(array2);
+		if (array2[1].y > (float)Screen.height)
+		{
+			RectTransform rectTransform3 = (((Object)(object)near != (Object)null) ? ((RectTransform)((Component)near).transform) : movePanel);
+			toast.anchoredPosition = anchoredPosition - new Vector2(0f, rectTransform3.rect.height + num4 + 6f);
+		}
 	}
 
 	private void UpdateToast()
@@ -5138,8 +5148,6 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 	// back there whenever its size on the screen changes: when NeoUIManager (or anything else) rescales the UI,
 	// also while the game is starting, or when the screen size changes. It is then kept fully on the screen
 	// (never sent back to its default place). Older builds' windowX / windowY (or PlayerPrefs) are read once.
-	private Vector2 defaultPanelPos;
-
 	private bool hasScreenPlace;
 
 	private Vector2 screenPlace;
@@ -5187,8 +5195,9 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 		hasScreenPlace = true;
 		try
 		{
-			ModPrefs.SetString(Hs1Settings.Section, "windowLeft", InvText(screenPlace.x));
-			ModPrefs.SetString(Hs1Settings.Section, "windowTop", InvText(screenPlace.y));
+			// 2.1: the horizontal window has its own place
+			ModPrefs.SetString(Hs1Settings.Section, LayoutKey("windowLeft"), InvText(screenPlace.x));
+			ModPrefs.SetString(Hs1Settings.Section, LayoutKey("windowTop"), InvText(screenPlace.y));
 		}
 		catch (Exception ex)
 		{
@@ -5198,7 +5207,13 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 
 	private void LoadPanelPosition()
 	{
-		defaultPanelPos = movePanel.anchoredPosition;
+		// 2.1: the horizontal window starts where the vertical one was until it is moved itself
+		if (horizontal && TryPref(LayoutKey("windowLeft"), out var value0) && TryPref(LayoutKey("windowTop"), out var value00))
+		{
+			screenPlace = new Vector2(value0, value00);
+			hasScreenPlace = true;
+			return;
+		}
 		if (TryPref("windowLeft", out var value) && TryPref("windowTop", out var value2))
 		{
 			screenPlace = new Vector2(value, value2);
@@ -5259,6 +5274,7 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 		{
 			return;
 		}
+		FitToScreen();
 		if (hasScreenPlace)
 		{
 			Vector2 val = PanelTopLeft();

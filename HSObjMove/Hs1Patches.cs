@@ -41,6 +41,9 @@ internal static class Hs1Settings
 	// 2.0-b17: Look / Walk carry the crosshair (focus point) along with the camera (off = it stays where it is).
 	internal static bool MoveCrosshair = false;
 
+	// 2.1: the main window in two rows
+	internal static bool Horizontal = false;
+
 	// Speed while Ctrl / Shift is held during a drag (new controls style only).
 	internal static float SlowSpeed = 0.5f;
 
@@ -256,6 +259,7 @@ internal static class Hs1Settings
 			JointLimits = ModPrefs.GetBool(Section, "jointRotationLimits", true, true);
 			LegacyControls = ModPrefs.GetBool(Section, "legacyControlsStyle", false, true);
 			MoveCrosshair = ModPrefs.GetBool(Section, "moveCrosshairOnLookWalk", false, true);
+			Horizontal = ModPrefs.GetBool(Section, "horizontalWindow", false, true);
 			SlowSpeed = Mathf.Clamp(ModPrefs.GetFloat(Section, "ctrlSpeedMultiplier", 0.5f, true), 0.01f, 100f);
 			FastSpeed = Mathf.Clamp(ModPrefs.GetFloat(Section, "shiftSpeedMultiplier", 1.5f, true), 0.01f, 100f);
 			WindowShortcut = ModPrefs.GetString(Section, "windowShortcut", "M", true);

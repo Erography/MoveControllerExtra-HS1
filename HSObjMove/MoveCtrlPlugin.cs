@@ -1,4 +1,4 @@
-// Move Controller Extra 2.0 by EroGraphy. License: MIT (see LICENSE). Copyright (c) 2026 EroGraphy.
+// Move Controller Extra 2.1 by EroGraphy. License: MIT (see LICENSE). Copyright (c) 2026 EroGraphy.
 // Based on Move Controller by Mikke, ExtraMoveAxis by ManlyMarco and ExtraMoveAxisPlus by Freelancer604. Ideas from
 // ExtraMoveAxis Plus, ExtraMoveAxis Pro by asdf (Cerezita's workshop) and VNGE SceneSaveState by Keitaro and CountD360.
 // The DLL keeps its old name, MoveController.dll.
@@ -17,8 +17,9 @@ public class MoveCtrlPlugin : IEnhancedPlugin, IPlugin
 {
 	public const string PLUGIN_NAME = "Move Controller Extra";
 
-	// Release 2.0 (test builds were 2.0-b1 to 2.0-b34; the HS1 fix builds of Move Controller 1.4.2 were 1.4.2-hs1.1 to hs1.9).
-	public const string PLUGIN_VERSION = "2.0";
+	// Release 2.1 (test builds 2.1-b1 to 2.1-b3). Before: release 2.0 (test builds 2.0-b1 to 2.0-b34) and the HS1 fix
+	// builds of Move Controller 1.4.2 (1.4.2-hs1.1 to hs1.9).
+	public const string PLUGIN_VERSION = "2.1";
 
 	public static string[] SceneFilter = new string[1] { "Studio" };
 

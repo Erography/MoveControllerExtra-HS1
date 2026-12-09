@@ -98,6 +98,9 @@ internal partial class MoveCtrlWindow
 	// 2.0-b28: HSPE's blend shapes (face, body, clothes)
 	private CheckRow charBlendRow;
 
+	// 2.1: HSPE's breast dynamics, apart from Dynamics
+	private CheckRow charBreastRow;
+
 	private CheckRow objPosRow;
 
 	private CheckRow objRotRow;
@@ -189,7 +192,7 @@ internal partial class MoveCtrlWindow
 		GroupLetter(panel, 'C', 142f);
 		Header(panel, "Character", 142f, delegate
 		{
-			CheckAll(charPoseRow, charStateRow, charPlaceRow, charHspeRow, charBlendRow);
+			CheckAll(charPoseRow, charStateRow, charPlaceRow, charHspeRow, charBlendRow, charBreastRow);
 		});
 		charPoseRow = ClipCheck(panel, "Pose", 152f, 0, "clipCharPose");
 		charStateRow = ClipCheck(panel, "State", 152f, 1, "clipCharState");
@@ -197,8 +200,10 @@ internal partial class MoveCtrlWindow
 		charPlaceRow = ClipCheck(panel, "Position", 173f, 0, "clipCharPlace");
 		charHspeRow = ClipCheck(panel, "Dynamics", 173f, 1, "clipCharHspe");
 		charBlendRow = ClipCheck(panel, "Blendshapes", 194f, 0, "clipCharBlend");
+		charBreastRow = ClipCheck(panel, "Breasts", 194f, 1, "clipCharBreasts");
 		if (!HspeBridge.Available)
 		{
+			SetRow(charBreastRow, false, false);
 			SetRow(charHspeRow, false, false);
 			SetRow(charBlendRow, false, false);
 		}
@@ -235,7 +240,10 @@ internal partial class MoveCtrlWindow
 		PlaceHalf(PasteGlobalButton, panel, 1, 397f, Translation.T("Paste Global"), PasteGlobal);
 		// Reset Transform (yellow)
 		ResetTransformButton = Clone(ResetButton, "ResetTransform");
-		PlaceButton(ResetTransformButton, (Transform)panel, ToolsWidth / 2f, 434f, 193f, 23f, Translation.T("Reset Transform"), ResetTransform);
+		PlaceButton(ResetTransformButton, (Transform)panel, ToolsWidth / 2f, 434f, 193f, 23f, Translation.T("Reset Transform"), delegate
+		{
+			ResetTransform(ResetTransformButton);
+		});
 		Tint(ResetTransformButton, new Color(1f, 0.88f, 0.42f, 1f));
 		RefreshSlots();
 	}
@@ -572,7 +580,8 @@ internal partial class MoveCtrlWindow
 		bool value3 = charPlaceRow.value;
 		bool value4 = charHspeRow.value && charHspeRow.enabled;
 		bool value5 = charBlendRow.value && charBlendRow.enabled;
-		if (!value && !value2 && !value3 && !value4 && !value5)
+		bool value6 = charBreastRow.value && charBreastRow.enabled;
+		if (!value && !value2 && !value3 && !value4 && !value5 && !value6)
 		{
 			ShowToast(Translation.T("Nothing is checked"), PasteCharButton);
 			return;
@@ -587,7 +596,7 @@ internal partial class MoveCtrlWindow
 			try
 			{
 				CharClip old = CharClip.Of(item);
-				slot.chara.Apply(item, value, value2, value3, value4, value5);
+				slot.chara.Apply(item, value, value2, value3, value4, value5, value6);
 				list2.Add(new CharPasteCommand.Item(item, old, slot.chara));
 				flag |= value && item.oiCharInfo.sex != slot.chara.sex;
 				if (value && item.oiCharInfo.sex != slot.chara.sex)
@@ -612,7 +621,7 @@ internal partial class MoveCtrlWindow
 		}
 		if (list2.Count > 0)
 		{
-			NodeGesture.Push(new CharPasteCommand(list2, value, value2, value3, value4, value5));
+			NodeGesture.Push(new CharPasteCommand(list2, value, value2, value3, value4, value5, value6));
 		}
 		RefreshCharPanels();
 		if (flag)
@@ -743,7 +752,8 @@ internal partial class MoveCtrlWindow
 		return list;
 	}
 
-	private void ResetTransform()
+	// 2.1: also Ctrl+click on Reset XYZ (near = the button the message shows over)
+	private void ResetTransform(Button near)
 	{
 		// DragDoll: start from the pose on screen
 		if (fkSelected)
@@ -775,7 +785,7 @@ internal partial class MoveCtrlWindow
 			}
 		}
 		NodeGesture.Push(AmountCommand.Of(list));
-		ShowToast(Translation.T("Transform reset"), ResetTransformButton);
+		ShowToast(Translation.T("Transform reset"), near);
 	}
 
 	// ---- Global alignment ----
@@ -1003,8 +1013,11 @@ internal sealed class CharClip
 
 	internal Vector3 rot;
 
-	// 2.0-b27: HSPE's dynamic bones and breast dynamics (HSPE's own save text), null without HSPE
+	// 2.0-b27: HSPE's dynamic bones (HSPE's own save text), null without HSPE (2.1: breasts apart)
 	internal string hspe;
+
+	// 2.1: HSPE's breast dynamics
+	internal string breasts;
 
 	// 2.0-b28: HSPE's blend shapes (its own save text), null without HSPE
 	internal string blend;
@@ -1112,6 +1125,7 @@ internal sealed class CharClip
 		clip.pos = ((ObjectCtrlInfo)c).guideObject.changeAmount.pos;
 		clip.rot = ((ObjectCtrlInfo)c).guideObject.changeAmount.rot;
 		clip.hspe = HspeBridge.SaveDynamics(c);
+		clip.breasts = HspeBridge.SaveBreasts(c);
 		clip.blend = HspeBridge.SaveBlendShapes(c);
 		clip.coordinate = (int)charFileInfoStatus.coordinateType;
 		return clip;
@@ -1140,7 +1154,7 @@ internal sealed class CharClip
 		}
 	}
 
-	internal void Apply(OCIChar c, bool pose, bool state, bool place, bool hspeStuff = false, bool blendShapes = false)
+	internal void Apply(OCIChar c, bool pose, bool state, bool place, bool hspeStuff = false, bool blendShapes = false, bool breastStuff = false)
 	{
 		OICharInfo info = c.oiCharInfo;
 		if (pose)
@@ -1395,6 +1409,10 @@ internal sealed class CharClip
 		{
 			HspeBridge.LoadBlendShapes(c, blend);
 		}
+		if (breastStuff && breasts != null)
+		{
+			HspeBridge.LoadBreasts(c, breasts);
+		}
 	}
 
 	// 2.0-b28: for the log
@@ -1448,8 +1466,11 @@ internal sealed class CharPasteCommand : ICommand
 
 	private readonly bool blend;
 
-	internal CharPasteCommand(List<Item> items, bool pose, bool state, bool place, bool hspe, bool blend)
+	private readonly bool breasts;
+
+	internal CharPasteCommand(List<Item> items, bool pose, bool state, bool place, bool hspe, bool blend, bool breasts)
 	{
+		this.breasts = breasts;
 		this.items = items;
 		this.pose = pose;
 		this.state = state;
@@ -1485,7 +1506,7 @@ internal sealed class CharPasteCommand : ICommand
 				if (item.chara != null && (Object)(object)item.chara.charInfo != (Object)null)
 				{
 					CharClip charClip = (newValues ? item.newClip : item.oldClip);
-					charClip.Apply(item.chara, pose, state, place, hspe, blend);
+					charClip.Apply(item.chara, pose, state, place, hspe, blend, breasts);
 					if (pose && CharClip.lastWantsRetarget)
 					{
 						list.Add(item.chara);
