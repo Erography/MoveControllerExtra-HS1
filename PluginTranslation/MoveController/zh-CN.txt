@@ -1,4 +1,4 @@
-﻿# Move Controller Extra - Chinese (Simplified) translation of the window labels (plugin version 2.1)
+﻿# Move Controller Extra - Chinese (Simplified) translation of the window labels (plugin version 2.2)
 #
 # Put this file in Plugins\PluginTranslation\MoveController and restart the game. It is used automatically
 # when Windows is set to this language, or when modprefs.ini [MoveController] has language = zh-CN.
@@ -44,19 +44,24 @@ Opposite side removed = 已移除对侧
 Pose mirrored = 已左右镜像姿势
 Mirroring the pose needs HSPE = 镜像姿势需要 HSPE
 Select a character to mirror its pose = 请选择要镜像姿势的角色
+Opposite limb mirrored = 已镜像到对侧肢体
+Select an FK bone of a hand, arm or leg = 请选择手、手臂或腿的 FK 骨骼
 
 # Settings
 Legacy controls style = 旧版操作方式
 Joint hinge = 关节铰链
 Joint rotation limits = 关节旋转限制
-Move crosshair on look around or walk = 环顾/行走时注视点一起移动
+Closes the options (the gear opens them again). = 关闭选项（点齿轮可再次打开）。
 Horizontal window = 横向窗口
+Single-click to type = 单击即可输入
+Options = 选项
 Size = 大小
 Speed = 速度
 
 # Tools menu (wrench)
 Copy/Paste = 复制/粘贴
 FK & IK = FK & IK
+Kinematics = 运动学
 
 # Copy/Paste tab
 Clipboard Slots = 剪贴板槽位
@@ -116,6 +121,24 @@ Pose copied to FK = 已将姿势复制到 FK
 Animation pose copied to FK = 已将动画姿势复制到 FK
 IK handles moved to the animation pose = 已将 IK 控制点移到动画姿势上
 Hand pattern copied to FK = 已将手势复制到 FK
+Transform copied = 已复制变换
+Transform pasted = 已粘贴变换
+Copy a transform first (left-click) = 请先复制变换（左键单击）
+Hidden buttons = 隐藏的按钮
+Drag buttons here to hide them = 把按钮拖到这里即可隐藏
+Default layout = 默认布局
+Default layout restored = 已恢复默认布局
+Copy\nxform = 复制\nxform
+Paste\nxform = 粘贴\nxform
+Reset\nxform = 重置\nxform
+Add to\nT/L = 加入\nT/L
+Drag the buttons to rearrange them. Pencil, Esc or Enter: done = 拖动按钮重新排列。铅笔、Esc 或 Enter：完成
+Right-click or wheel: upright / side by side = 右键单击或滚轮：竖排 / 横排
+Add to Timeline = 添加到 Timeline
+Needs Timeline 2.1.0 or newer = 需要 Timeline 2.1.0 或更新版本
+Select bones, IK nodes, characters or items first = 请先选择骨骼、IK 节点、角色或物品
+Already in Timeline (or Timeline isn't ready) = 已在 Timeline 中（或 Timeline 尚未就绪）
+Added to Timeline: {0} of {1} = 已添加到 Timeline：{1} 个中的 {0} 个
 
 # Info window: mouse buttons and names
 Drag = 拖动
@@ -140,9 +163,16 @@ FK boxes and Free Rotate: roll = FK 方框和自由旋转：滚转
 turns Counter opposite on/off for that drag = 仅在这次拖动中开/关“对侧反向”
 released inside a box: resets that axis (Free Rotate and Reset XYZ: all axes) = 在方框内松开：重置该轴（自由旋转和 XYZ 重置：所有轴）
 Rotate X / Y / Z (gray boxes): all selected turn around the first one = 旋转 X / Y / Z（灰色方框）：所有选中对象围绕第一个旋转
+Move Y: turns the selected characters / items around the Y axis; Move XZ: around the world X axis (Alt+right-drag: Z axis) = 移动 Y：让所选角色/物品绕 Y 轴旋转；移动 XZ：绕世界 X 轴（Alt+右键拖动：Z 轴）
+Move XZ: along the X axis only (right-drag: the Z axis only) = 移动 XZ：仅沿 X 轴（右键拖动：仅沿 Z 轴）
+Rotate X / Y / Z (gray boxes): all selected turn around the crosshair = 旋转 X / Y / Z（灰色框）：所有所选对象绕注视点旋转
+Rotate X / Y / Z (gray boxes): Orbit around the first one (or the pinned pivot) on that axis = 旋转 X / Y / Z（灰色框）：沿该轴绕第一个对象（或固定的中心）环绕
 on Add Opposite: takes the opposite side out of the selection = 在“添加对侧”上：将对侧从选择中移除
 on Reset XYZ: Reset Transform (position 0, rotation 0 and scale 1 for everything selected) = 在“重置 XYZ”上：重置变换（所有所选对象的位置 0、旋转 0、缩放 1）
 on Counter: mirrors the pose of the selected characters (left and right swapped, like HSPE's Swap Pose; needs HSPE) = 在“反向”上：将所选角色的姿势左右镜像（与 HSPE 的 Swap Pose 相同；需要 HSPE）
+on the pencil: edit mode. Drag the buttons to rearrange them; a button takes the size of the area it is dropped in (small buttons: between two cells = double width); into the tray hides it. Pencil, Esc or Enter: done. Right-click: the hidden buttons tray = 在铅笔上：编辑模式。拖动按钮重新排列；按钮会变成放入区域的大小（小按钮：两格之间 = 双倍宽度）；放入托盘即隐藏。铅笔、Esc 或 Enter：完成。右键单击：隐藏按钮托盘
+on C R P: left-click copies the transform of the driving bone or node (or the first object), right-click pastes it onto everything selected, middle-click resets the transform = 在 C R P 上：左键复制主导骨骼或节点（或第一个物体）的变换，右键粘贴到所有所选对象，中键重置变换
+on Select Opposite or Add Opposite: mirror opposite limb. The driving bone's limb is copied, mirrored, onto the other side: a hand or finger bone = the hand with its fingers (and its hand pattern); a shoulder or arm bone = shoulder, arm, elbow and wrist; a leg bone = leg, knee, ankle, foot and toes = 在“选择对侧”或“添加对侧”上：镜像对侧肢体。主导骨骼所在的肢体会镜像复制到另一侧：手或手指骨骼 = 手和手指（及手势）；肩或手臂骨骼 = 肩、手臂、肘和手腕；腿骨骼 = 腿、膝、脚踝、脚和脚趾
 Scale boxes: the objects parented to the selected ones scale along (right-drag: only the selected) = 缩放方框：所选对象的子对象一起缩放（右键拖动：仅所选对象）
 Scale boxes: resets only the selected objects, not the ones parented to them = 缩放方框：只重置所选对象，不重置其子对象
 left-drag: the selected objects travel around the pivot and turn along; right-drag: they keep facing the same way = 左键拖动：所选对象绕中心移动并随之转向；右键拖动：保持朝向不变
@@ -152,6 +182,7 @@ on a box with a value: type a value for all selected (Enter or a click outside: 
 Gaze point selected: the coloured Move row moves it on the world's axes = 选中视线目标时：彩色的移动行沿世界轴移动它
 left-click: the tools menu on the left of the window, right-click: on the right (horizontal window: above / below); the same click again closes it. Drag it by its empty space; close to the window it docks. Each click remembers its own place; middle-click: back to the default places = 左键单击：在窗口左侧打开工具菜单，右键单击：在右侧（横向窗口：上方 / 下方）；再次同样单击即关闭。拖动空白处可移动，靠近窗口时会吸附。每种单击记住各自的位置；中键单击：恢复默认位置
 left-click, then click a button: explains that button (Esc, Enter or a click elsewhere: cancel); right-click: this window (drag it anywhere; it opens in its usual place again) = 左键单击后再单击按钮：说明该按钮（Esc、Enter 或单击其他地方：取消）；右键单击：本窗口（可拖到任意位置，下次在原位置打开）
+on i: explains one button after another until Esc, Enter or a click elsewhere = 在 i 上：依次说明按钮，直到按 Esc、Enter 或单击别处
 on the gear: opens the settings under the window (again: closes them) = 在齿轮上：在窗口下方打开设置（再次：关闭）
 left box: part on / off; right box: its nodes shown / hidden. Hands: < > or a click on the number (type it) pick a hand pattern; with the FK hand off it shows at once, with the FK hand on the arrow puts it into the FK hand. Animation Ref.: the animation's pose into FK (IK part: the IK handles onto it). IK Mirror / FK Mirror: the pose on screen into the IK handles / into FK. FK & IK: both on at once. Works on all selected characters. = 左框：部位开/关；右框：显示/隐藏其节点。手：< > 或点击数字（输入）选择手势；FK 手关闭时立即显示，开启时用箭头放入 FK 手。参照动画：将动画姿势放入 FK（IK 部分：将 IK 控制点移到该姿势）。反映到 IK / 反映到 FK：将屏幕上的姿势放入 IK 控制点 / FK。FK & IK：两者同时开启。作用于所有选中的角色。
 click: picks the slot that the copy and paste buttons use (yellow frame); right-click: picks a filled slot and pastes it at once; middle-click: empties it. B = bones / IK nodes, C = character, O = object, G = global. Copy takes everything; paste sets only the checked parts, on everything selected, as one undo step. = 单击：选择复制和粘贴按钮使用的槽位（黄色边框）；右键单击：选择已有内容的槽位并立即粘贴；中键单击：清空。B = 骨骼 / IK 节点，C = 角色，O = 物体，G = 全局。复制会取得全部内容；粘贴只把勾选的部分应用到所有所选对象，作为一次撤销步骤。
@@ -161,7 +192,7 @@ like HSUS: everything selected (objects, bones, IK nodes) goes back to position 
 Counter opposite on, two or more fingers of a hand selected: FK X / Y / Z spread them (thumb and little finger turn opposite ways, the fingers between them less; selected fingers of the other hand do the same) = “对侧反向”开启且选中一只手的两根以上手指：FK X / Y / Z 将其张开（拇指和小指朝相反方向转动，中间的手指转得少些；另一只手中选中的手指也一样）
 left-drag: play the animation back and forth; right-drag: animation speed (all selected characters, 0 to 3); middle-click: restart the animation; double-click: type a speed = 左键拖动：前后播放动画；右键拖动：动画速度（所有选中角色，0 到 3）；中键单击：重新开始动画；双击：输入速度
 drag: rolls the camera / widens (right) or narrows (left) the view; middle-click: level again / the game's default view angle = 拖动：倾斜相机 / 扩大（右）或缩小（左）视野；中键单击：恢复水平 / 游戏默认视角
-left-drag: look around from where the camera stands; right-drag: walk (up / down = forward / back, left / right = sideways); Alt+right-drag: fly where the camera looks. The focus point stays where it is (F still centres the selected object), or comes along with "Move crosshair on look around or walk" in the settings. = 左键拖动：从相机所在位置环顾；右键拖动：行走（上/下 = 前进/后退，左/右 = 横移）；Alt+右键拖动：朝相机所看方向飞行。注视点保持不动（F 仍会居中所选对象），或在设置中开启“环顾/行走时注视点一起移动”后随之移动。
+left-drag: look around from where the camera stands; right-drag: walk (up / down = forward / back, left / right = sideways); Alt+right-drag: fly where the camera looks. The focus point stays where it is (F still centres the selected object), or comes along with "Move crosshair" in the box's menu (double-click). = 左键拖动：从相机所在位置环顾；右键拖动：行走（上/下 = 前进/后退，左/右 = 横移）；Alt+右键拖动：朝相机所看方向飞行。注视点保持不动（F 仍会居中所选对象），或在该框的菜单（双击）中开启“移动注视点”后随之移动。
 on Look / Walk: turns the camera, where it stands, to face its focus point again = 在“环顾 / 行走”上：相机在原地重新转向注视点
 near another selected node: makes it the driving node (yellow ring) = 在另一个已选节点附近：将其设为主导节点（黄色圆环）
 on a node: adds it to the selection or takes it out = 在节点上：加入选择或从选择中移除
@@ -171,16 +202,27 @@ opens and closes this window = 打开/关闭此窗口
 
 # Explanations (left-click on i, then on a button)
 Click a button to see what it does (Esc: cancel) = 单击按钮查看其作用（Esc：取消）
+Click one button after another to see what they do (Esc: done) = 依次单击按钮查看其作用（Esc：完成）
 Right-click i: the full information window = 右键单击 i：完整说明窗口
 Close = 关闭
 Closes the window. The toolbar button or the shortcut key opens it again. = 关闭窗口。用工具栏按钮或快捷键可再次打开。
 Tools menu = 工具菜单
-Copy/Paste and FK & IK. = 复制/粘贴和 FK & IK。
+Copy/Paste and Kinematics. = 复制/粘贴和运动学。
 Left-click / right-click: opens it left / right of the window (horizontal window: above / below). Again: closes it. = 左键 / 右键单击：在窗口左侧 / 右侧打开（横向窗口：上方 / 下方）。再次：关闭。
 Drag it by its empty space; close to the window it docks. Each click remembers its own place. = 拖动空白处移动；靠近窗口时吸附。每种单击记住各自的位置。
 Middle-click: back to the default places. = 中键单击：恢复默认位置。
+Edit layout = 编辑布局
+Left-click: edit mode. Drag the buttons in or out of the hidden tray to hide or show them. Esc or Enter: done. = 左键单击：编辑模式。把按钮拖入或拖出隐藏托盘以隐藏或显示。Esc 或 Enter：完成。
+Right-click: opens or closes the hidden buttons tray; the buttons in it work as usual. = 右键单击：打开或关闭隐藏按钮托盘；其中的按钮照常可用。
+Handle buttons: also into the small buttons area (three cells). While dragging them, right-click or the wheel turns them upright or side by side. = 控制柄按钮：也可放入小按钮区域（三格）。拖动时右键单击或滚轮可切换竖排 / 横排。
+Click: puts every button of this window layout back in its first place. = 单击：把此窗口布局的所有按钮放回原位。
+Closes the hidden buttons tray (right-click on the pencil opens it again). = 关闭隐藏按钮托盘（右键单击铅笔可再次打开）。
 Settings = 设置
 Left-click: opens the settings above the window. Right-click: below it. Again: closes them. = 左键单击：在窗口上方打开设置。右键单击：在下方。再次：关闭。
+Copy / Reset / Paste Transform = 复制 / 重置 / 粘贴变换
+Left-click: Copy Transform (position, rotation, scale) of the driving bone or first selected object. = 左键单击：复制主导骨骼或第一个所选物体的变换（位置、旋转、缩放）。
+Middle-click: Reset Transform (position 0, rotation 0, scale 1) for everything selected. = 中键单击：重置所有所选对象的变换（位置 0、旋转 0、缩放 1）。
+Right-click: Paste Transform onto everything selected. = 右键单击：把变换粘贴到所有所选对象。
 Move to Camera = 移到相机
 Click: moves the selected characters / items to the camera's focus point (the crosshair). = 单击：将所选角色 / 物品移到相机注视点。
 Right-click: the same, but they keep their distances to each other. = 右键单击：同上，但保持彼此间的距离。
@@ -189,14 +231,13 @@ Click: sets the rotation of what is selected (bones, IK nodes, characters or ite
 Shift+click: the child bones keep their direction. = Shift+单击：子骨骼保持方向。
 Ctrl+click: Reset Transform (position 0, rotation 0 and scale 1 for everything selected). = Ctrl+单击：重置变换（所有所选对象的位置 0、旋转 0、缩放 1）。
 Move XZ (world) = 移动 XZ（世界）
-Drag: moves the selected characters / items along the ground. = 拖动：沿地面移动所选角色 / 物品。
-Alt+drag: along the screen. = Alt+拖动：沿屏幕平面。
+Left-drag: moves the selected characters / items along the ground. = 左键拖动：沿地面移动所选角色 / 物品。
 Middle-click: X and Z to 0. = 中键单击：X 和 Z 归 0。
 Double-click: type a value. = 双击：输入数值。
+Click: type a value. = 单击：输入数值。
 Move Y (world) = 移动 Y（世界）
-Drag: moves the selected characters / items up and down. = 拖动：上下移动所选角色 / 物品。
+Left-drag: moves the selected characters / items up and down. = 左键拖动：上下移动所选角色 / 物品。
 Middle-click: Y to 0 (the floor). = 中键单击：Y 归 0（地面）。
-Left-drag: the selected objects circle the pivot and turn along. Right-drag: they keep facing the same way. = 左键拖动：所选对象绕中心转动并随之转向。右键拖动：保持朝向不变。
 Middle-click: pins the selected bone, node or object as the pivot, or releases it. = 中键单击：将所选骨骼、节点或对象固定为中心，或解除。
 Double-click: opens the menu. = 双击：打开菜单。
 Rotate {0} (world) = 旋转 {0}（世界）
@@ -249,11 +290,14 @@ With several fingers of a hand selected, they spread. = 选中一只手的多根
 Ctrl+click: mirrors the pose of the selected characters, left and right swapped (HSPE's Swap Pose; needs HSPE). = Ctrl+单击：将所选角色的姿势左右镜像（HSPE 的 Swap Pose；需要 HSPE）。
 Select Opposite = 选择对侧
 Click: selects the same bones or IK nodes on the other side instead. = 单击：改为选择另一侧的相同骨骼或 IK 节点。
+Ctrl+click: mirror opposite limb (the driving bone's hand with its fingers, arm or leg). = Ctrl+单击：镜像对侧肢体（主导骨骼所在的手和手指、手臂或腿）。
+Right-click: takes them out again. = 右键单击：再次移除。
 Add Opposite = 添加对侧
 Click: adds the same bones or IK nodes on the other side. = 单击：添加另一侧的相同骨骼或 IK 节点。
-Ctrl+click: takes them out again. = Ctrl+单击：再次移除。
 How fast all boxes react to dragging. = 所有方框对拖动的反应速度。
 Ctrl+drag on a box: slower. Shift+drag: faster. = 在方框上 Ctrl+拖动：更慢。Shift+拖动：更快。
+Middle-click: back to the default. = 中键单击：恢复默认值。
+Closes the tools menu. = 关闭工具菜单。
 Node size = 节点大小
 Size of the FK nodes of all characters and items. = 所有角色和物品的 FK 节点大小。
 Reset slider = 重置滑块
@@ -264,8 +308,8 @@ Click: the game's scale handles. = 单击：游戏的缩放控制柄。
 Mouse and key combinations as in the original Move Controller and ExtraMoveAxis. = 鼠标和按键组合与原版 Move Controller 及 ExtraMoveAxis 相同。
 Knees, elbows and finger joints turn on one axis only. = 膝盖、手肘和手指关节只绕一个轴转动。
 Those joints also stay in their natural range. Needs Joint hinge. = 这些关节也保持在自然范围内。需要关节铰链。
-The camera's focus point comes along with Look / Walk. = 环顾 / 行走时相机注视点一起移动。
 Shows the main window in two rows. = 以两行显示主窗口。
+One click (instead of a double-click) on a box with a value opens the input box. = 单击一次（而不是双击）有数值的方框即可打开输入框。
 Copies selections, characters, objects and world positions through six slots. = 通过六个槽位复制选择、角色、物体和世界位置。
 FK, IK and DragDoll switches, node visibility, hand patterns. = FK、IK 和 DragDoll 开关，节点显示，手势。
 Click: picks the slot that Copy and Paste use. = 单击：选择复制和粘贴使用的槽位。
@@ -296,7 +340,7 @@ Click: position 0, rotation 0 and scale 1 for everything selected. = 单击：�
 Click: FK on / off for the selected characters. = 单击：所选角色的 FK 开 / 关。
 Click: IK on / off for the selected characters. = 单击：所选角色的 IK 开 / 关。
 Click: FK and IK on at the same time. = 单击：同时开启 FK 和 IK。
-Click: DragDoll on / off for the selected characters. = 单击：所选角色的 DragDoll 开 / 关。
+Click: DragDoll on / off for the selected characters. Requires the DragDoll plugin. = 单击：为所选角色开/关 DragDoll。需要 DragDoll 插件。
 Click: copies the animation's pose into FK. = 单击：将动画姿势复制到 FK。
 Click: moves the IK handles onto the pose on screen. = 单击：将 IK 控制点移到屏幕上的姿势。
 Click: moves the IK handles onto the animation's pose. = 单击：将 IK 控制点移到动画姿势。
@@ -310,3 +354,28 @@ Click: puts the picked pattern into the FK hand. = 单击：将选中的手势�
 Click: picks the previous pattern. = 单击：选择上一个手势。
 Click: picks the next pattern. = 单击：选择下一个手势。
 Click: type the pattern's number. = 单击：输入手势编号。
+Click: adds Timeline tracks for everything selected: rotation for FK bones, position (and rotation for hands and feet) for IK nodes, position and rotation for characters and items. = 单击：为所有所选对象添加 Timeline 轨道：FK 骨骼为旋转，IK 节点为位置（手和脚还有旋转），角色和物品为位置和旋转。
+Shift+click: scale tracks too (characters and items). = Shift+单击：也添加缩放轨道（角色和物品）。
+All of it is one undo step in Timeline. Needs Timeline 2.1.0 or newer. = 全部在 Timeline 中为一步撤销。需要 Timeline 2.1.0 或更新版本。
+Click: resets all transforms (position 0, rotation 0, scale 1) for everything selected. = 单击：重置所有所选对象的变换（位置 0、旋转 0、缩放 1）。
+Space+drag: along the X axis only. = Space+拖动：仅沿 X 轴。
+Space+right-drag: along the Z axis only. = Space+右键拖动：仅沿 Z 轴。
+Alt+drag: moves them along the screen. = Alt+拖动：沿屏幕移动。
+Right-drag: rotates around the world X axis. = 右键拖动：绕世界 X 轴旋转。
+Alt+right-drag: rotates around the world Z axis. = Alt+右键拖动：绕世界 Z 轴旋转。
+Right-drag: rotates them around the Y axis. = 右键拖动：绕 Y 轴旋转。
+Left-drag: the selected objects circle the pivot and turn along. = 左键拖动：所选物体绕中心转圈并随之转向。
+Right-drag: they keep facing the same way. = 右键拖动：保持朝向不变。
+Ctrl+drag: all selected turn around the crosshair. = Ctrl+拖动：所有所选对象绕注视点旋转。
+Alt+drag: Orbit around the first one. = Alt+拖动：绕第一个对象环绕。
+Double-click: opens the menu (Move crosshair). = 双击：打开菜单（移动注视点）。
+Move crosshair = 移动注视点
+Click: the camera's focus point (the crosshair) comes along with Look / Walk, or stays. = 单击：切换相机注视点随环顾/行走一起移动或留在原处。
+Driving node circle = 主导节点圆圈
+A circle around the driving node: the bone, node or object the boxes act on first. = 主导节点周围的圆圈：各框最先作用的骨骼、节点或物体。
+Compact window = 紧凑窗口
+Copy Transform = 复制变换
+Paste Transform = 粘贴变换
+Click: copies the transform (position, rotation, scale) of the first selected object (the same clipboard as C R P). = 单击：复制第一个所选物体的变换（位置、旋转、缩放）（与 C R P 共用剪贴板）。
+Click: pastes the transform onto everything selected. = 单击：把变换粘贴到所有所选对象。
+A smaller main window, horizontal or vertical: short sliders with their icon on the knob (middle-click resets them). = 更小的主窗口（横向或纵向）：图标在滑块按钮上的短滑块（中键单击可重置）。

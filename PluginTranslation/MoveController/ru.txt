@@ -1,4 +1,4 @@
-﻿# Move Controller Extra - Russian translation of the window labels (plugin version 2.1)
+﻿# Move Controller Extra - Russian translation of the window labels (plugin version 2.2)
 #
 # Put this file in Plugins\PluginTranslation\MoveController and restart the game. It is used automatically
 # when Windows is set to this language, or when modprefs.ini [MoveController] has language = ru.
@@ -44,19 +44,24 @@ Opposite side removed = Парные убраны
 Pose mirrored = Поза отражена
 Mirroring the pose needs HSPE = Для отражения позы нужен HSPE
 Select a character to mirror its pose = Выберите персонажа, чтобы отразить позу
+Opposite limb mirrored = Конечность отражена на другую сторону
+Select an FK bone of a hand, arm or leg = Выберите FK-кость кисти, руки или ноги
 
 # Settings
-Legacy controls style = Старая схема управления
+Legacy controls style = Старое управление
 Joint hinge = Шарнир сустава
-Joint rotation limits = Пределы вращения суставов
-Move crosshair on look around or walk = Двигать перекрестие при обзоре и ходьбе
+Joint rotation limits = Пределы суставов
+Closes the options (the gear opens them again). = Закрывает параметры (шестерёнка открывает их снова).
 Horizontal window = Горизонтальное окно
+Single-click to type = Ввод одним щелчком
+Options = Параметры
 Size = Размер
 Speed = Скорость
 
 # Tools menu (wrench)
 Copy/Paste = Копия/Вставка
 FK & IK = FK & IK
+Kinematics = Кинематика
 
 # Copy/Paste tab
 Clipboard Slots = Слоты буфера
@@ -78,7 +83,7 @@ Scale = Масштаб
 Copy = Копировать
 Paste = Вставить
 All = Все
-Global Alignment = Глобальное выравнивание
+Global Alignment = Глобальное
 Copy Global = Копир. глобально
 Paste Global = Вставить глобально
 Reset Transform = Сброс трансформации
@@ -116,6 +121,24 @@ Pose copied to FK = Поза скопирована в FK
 Animation pose copied to FK = Поза анимации скопирована в FK
 IK handles moved to the animation pose = IK-маркеры перенесены на позу анимации
 Hand pattern copied to FK = Положение кисти скопировано в FK
+Transform copied = Трансформация скопирована
+Transform pasted = Трансформация вставлена
+Copy a transform first (left-click) = Сначала скопируйте трансформацию (левый щелчок)
+Hidden buttons = Скрытые кнопки
+Drag buttons here to hide them = Перетащите сюда кнопки, чтобы скрыть их
+Default layout = Сбросить
+Default layout restored = Исходная раскладка восстановлена
+Copy\nxform = Копир.\nxform
+Paste\nxform = Встав.\nxform
+Reset\nxform = Сброс\nxform
+Add to\nT/L = В\nT/L
+Drag the buttons to rearrange them. Pencil, Esc or Enter: done = Перетаскивайте кнопки, чтобы переставить их. Карандаш, Esc или Enter: готово
+Right-click or wheel: upright / side by side = Правый щелчок или колесо: вертикально / горизонтально
+Add to Timeline = Добавить в Timeline
+Needs Timeline 2.1.0 or newer = Нужен Timeline 2.1.0 или новее
+Select bones, IK nodes, characters or items first = Сначала выберите кости, IK-узлы, персонажей или предметы
+Already in Timeline (or Timeline isn't ready) = Уже в Timeline (или Timeline не готов)
+Added to Timeline: {0} of {1} = Добавлено в Timeline: {0} из {1}
 
 # Info window: mouse buttons and names
 Drag = Перетаскивание
@@ -140,9 +163,16 @@ FK boxes and Free Rotate: roll = Кнопки FK и свободный пово�
 turns Counter opposite on/off for that drag = включает/выключает «Встречное движение» на время перетаскивания
 released inside a box: resets that axis (Free Rotate and Reset XYZ: all axes) = отпущена внутри кнопки: сбрасывает эту ось (свободный поворот и «Сброс XYZ»: все оси)
 Rotate X / Y / Z (gray boxes): all selected turn around the first one = Поворот X / Y / Z (серые кнопки): все выбранные вращаются вокруг первого
+Move Y: turns the selected characters / items around the Y axis; Move XZ: around the world X axis (Alt+right-drag: Z axis) = Сдвиг Y: поворачивает выбранных персонажей/предметы вокруг оси Y; Сдвиг XZ: вокруг мировой оси X (Alt+правое перетаскивание: ось Z)
+Move XZ: along the X axis only (right-drag: the Z axis only) = Сдвиг XZ: только по оси X (правое перетаскивание: только по оси Z)
+Rotate X / Y / Z (gray boxes): all selected turn around the crosshair = Поворот X / Y / Z (серые поля): все выбранные поворачиваются вокруг перекрестия
+Rotate X / Y / Z (gray boxes): Orbit around the first one (or the pinned pivot) on that axis = Поворот X / Y / Z (серые поля): орбита вокруг первого (или закреплённого центра) по этой оси
 on Add Opposite: takes the opposite side out of the selection = на «Добавить парные»: убирает парные из выбора
 on Reset XYZ: Reset Transform (position 0, rotation 0 and scale 1 for everything selected) = на «Сброс XYZ»: сброс трансформации (позиция 0, поворот 0 и масштаб 1 для всего выбранного)
 on Counter: mirrors the pose of the selected characters (left and right swapped, like HSPE's Swap Pose; needs HSPE) = на «Встречно»: отражает позу выбранных персонажей (лево и право меняются местами, как Swap Pose в HSPE; нужен HSPE)
+on the pencil: edit mode. Drag the buttons to rearrange them; a button takes the size of the area it is dropped in (small buttons: between two cells = double width); into the tray hides it. Pencil, Esc or Enter: done. Right-click: the hidden buttons tray = на карандаше: режим правки. Перетаскивайте кнопки, чтобы переставить их; кнопка принимает размер области, куда её бросили (малые кнопки: между двумя ячейками = двойная ширина); в лоток — скрыть. Карандаш, Esc или Enter: готово. Правый щелчок: лоток скрытых кнопок
+on C R P: left-click copies the transform of the driving bone or node (or the first object), right-click pastes it onto everything selected, middle-click resets the transform = на C R P: левый щелчок копирует трансформацию ведущей кости или узла (или первого объекта), правый вставляет её во всё выбранное, средний сбрасывает трансформацию
+on Select Opposite or Add Opposite: mirror opposite limb. The driving bone's limb is copied, mirrored, onto the other side: a hand or finger bone = the hand with its fingers (and its hand pattern); a shoulder or arm bone = shoulder, arm, elbow and wrist; a leg bone = leg, knee, ankle, foot and toes = на «Выбрать парные» или «Добавить парные»: отразить конечность. Конечность ведущей кости копируется зеркально на другую сторону: кость кисти или пальца = кисть с пальцами (и её жест); кость плеча или руки = плечо, рука, локоть и запястье; кость ноги = нога, колено, лодыжка, стопа и пальцы ног
 Scale boxes: the objects parented to the selected ones scale along (right-drag: only the selected) = кнопки масштаба: дочерние объекты выбранных масштабируются вместе с ними (ПКМ: только выбранные)
 Scale boxes: resets only the selected objects, not the ones parented to them = кнопки масштаба: сбрасывает только выбранные объекты, без дочерних
 left-drag: the selected objects travel around the pivot and turn along; right-drag: they keep facing the same way = ЛКМ: выбранные объекты движутся вокруг центра и поворачиваются вместе с ним; ПКМ: сохраняют направление
@@ -152,6 +182,7 @@ on a box with a value: type a value for all selected (Enter or a click outside: 
 Gaze point selected: the coloured Move row moves it on the world's axes = выбрана точка взгляда: цветной ряд «Сдвиг» двигает её по осям мира
 left-click: the tools menu on the left of the window, right-click: on the right (horizontal window: above / below); the same click again closes it. Drag it by its empty space; close to the window it docks. Each click remembers its own place; middle-click: back to the default places = ЛКМ: меню инструментов слева от окна, ПКМ: справа (горизонтальное окно: сверху / снизу); тот же щелчок ещё раз закрывает его. Перетаскивается за пустое место; рядом с окном пристыковывается. Каждый щелчок помнит своё место; средняя кнопка: места по умолчанию
 left-click, then click a button: explains that button (Esc, Enter or a click elsewhere: cancel); right-click: this window (drag it anywhere; it opens in its usual place again) = ЛКМ, затем щелчок по кнопке: объясняет эту кнопку (Esc, Enter или щелчок в другом месте: отмена); ПКМ: это окно (его можно перетащить куда угодно; открывается снова на обычном месте)
+on i: explains one button after another until Esc, Enter or a click elsewhere = на i: объясняет кнопки одну за другой до Esc, Enter или щелчка в другом месте
 on the gear: opens the settings under the window (again: closes them) = на шестерёнке: открывает настройки под окном (ещё раз: закрывает)
 left box: part on / off; right box: its nodes shown / hidden. Hands: < > or a click on the number (type it) pick a hand pattern; with the FK hand off it shows at once, with the FK hand on the arrow puts it into the FK hand. Animation Ref.: the animation's pose into FK (IK part: the IK handles onto it). IK Mirror / FK Mirror: the pose on screen into the IK handles / into FK. FK & IK: both on at once. Works on all selected characters. = левый флажок: часть вкл./выкл.; правый: её узлы видны/скрыты. Кисти: < > или щелчок по числу (ввести) выбирают положение кисти; при выключенной FK-кисти оно сразу видно, при включённой стрелка переносит его в FK-кисть. «По анимации»: поза анимации в FK (часть IK: IK-маркеры на неё). «Отразить в IK / в FK»: поза на экране в IK-маркеры / в FK. FK & IK: оба сразу. Действует на всех выбранных персонажей.
 click: picks the slot that the copy and paste buttons use (yellow frame); right-click: picks a filled slot and pastes it at once; middle-click: empties it. B = bones / IK nodes, C = character, O = object, G = global. Copy takes everything; paste sets only the checked parts, on everything selected, as one undo step. = щелчок: выбирает слот для кнопок копирования и вставки (жёлтая рамка); ПКМ: выбирает заполненный слот и сразу вставляет его; средняя кнопка: очищает его. B = кости / IK-узлы, C = персонаж, O = объект, G = глобально. Копирование берёт всё; вставка задаёт только отмеченное, всем выбранным, одним шагом отмены.
@@ -161,7 +192,7 @@ like HSUS: everything selected (objects, bones, IK nodes) goes back to position 
 Counter opposite on, two or more fingers of a hand selected: FK X / Y / Z spread them (thumb and little finger turn opposite ways, the fingers between them less; selected fingers of the other hand do the same) = «Встречное движение» вкл., выбраны два и более пальца одной кисти: FK X / Y / Z разводят их (большой палец и мизинец поворачиваются в разные стороны, пальцы между ними меньше; выбранные пальцы другой кисти так же)
 left-drag: play the animation back and forth; right-drag: animation speed (all selected characters, 0 to 3); middle-click: restart the animation; double-click: type a speed = ЛКМ: прокрутка анимации вперёд и назад; ПКМ: скорость анимации (все выбранные персонажи, от 0 до 3); средняя кнопка: перезапуск анимации; двойной щелчок: ввести скорость
 drag: rolls the camera / widens (right) or narrows (left) the view; middle-click: level again / the game's default view angle = перетаскивание: наклон камеры / шире (вправо) или уже (влево) обзор; средняя кнопка: снова ровно / стандартный угол обзора игры
-left-drag: look around from where the camera stands; right-drag: walk (up / down = forward / back, left / right = sideways); Alt+right-drag: fly where the camera looks. The focus point stays where it is (F still centres the selected object), or comes along with "Move crosshair on look around or walk" in the settings. = ЛКМ: осмотреться с места камеры; ПКМ: ходьба (вверх/вниз = вперёд/назад, влево/вправо = вбок); Alt+ПКМ: лететь туда, куда смотрит камера. Точка фокуса остаётся на месте (F по-прежнему центрирует выбранный объект) или движется вместе с камерой, если в настройках включено «Двигать перекрестие при обзоре и ходьбе».
+left-drag: look around from where the camera stands; right-drag: walk (up / down = forward / back, left / right = sideways); Alt+right-drag: fly where the camera looks. The focus point stays where it is (F still centres the selected object), or comes along with "Move crosshair" in the box's menu (double-click). = ЛКМ: осмотреться с места камеры; ПКМ: ходьба (вверх/вниз = вперёд/назад, влево/вправо = вбок); Alt+ПКМ: лететь туда, куда смотрит камера. Точка фокуса остаётся на месте (F по-прежнему центрирует выбранный объект) или движется вместе с камерой, если в меню поля (двойной щелчок) включено «Двигать перекрестие».
 on Look / Walk: turns the camera, where it stands, to face its focus point again = на «Обзор / Ходьба»: поворачивает камеру на месте снова к точке фокуса
 near another selected node: makes it the driving node (yellow ring) = рядом с другим выбранным узлом: делает его ведущим (жёлтое кольцо)
 on a node: adds it to the selection or takes it out = на узле: добавляет его в выбор или убирает из него
@@ -171,16 +202,27 @@ opens and closes this window = открывает и закрывает это �
 
 # Explanations (left-click on i, then on a button)
 Click a button to see what it does (Esc: cancel) = Щёлкните кнопку, чтобы узнать, что она делает (Esc: отмена)
+Click one button after another to see what they do (Esc: done) = Щёлкайте кнопки одну за другой, чтобы узнать, что они делают (Esc: готово)
 Right-click i: the full information window = ПКМ по i: полное окно справки
 Close = Закрыть
 Closes the window. The toolbar button or the shortcut key opens it again. = Закрывает окно. Снова открывается кнопкой на панели или горячей клавишей.
 Tools menu = Меню инструментов
-Copy/Paste and FK & IK. = Копия/Вставка и FK & IK.
+Copy/Paste and Kinematics. = Копия/Вставка и Кинематика.
 Left-click / right-click: opens it left / right of the window (horizontal window: above / below). Again: closes it. = ЛКМ / ПКМ: открывает его слева / справа от окна (горизонтальное окно: сверху / снизу). Ещё раз: закрывает.
 Drag it by its empty space; close to the window it docks. Each click remembers its own place. = Перетаскивается за пустое место; рядом с окном пристыковывается. Каждый щелчок помнит своё место.
 Middle-click: back to the default places. = Средняя кнопка: места по умолчанию.
+Edit layout = Правка раскладки
+Left-click: edit mode. Drag the buttons in or out of the hidden tray to hide or show them. Esc or Enter: done. = Левый щелчок: режим правки. Перетаскивайте кнопки в лоток или из него, чтобы скрыть или показать их. Esc или Enter: готово.
+Right-click: opens or closes the hidden buttons tray; the buttons in it work as usual. = Правый щелчок: открывает или закрывает лоток скрытых кнопок; кнопки в нём работают как обычно.
+Handle buttons: also into the small buttons area (three cells). While dragging them, right-click or the wheel turns them upright or side by side. = Кнопки маркеров: можно поместить и в область малых кнопок (три ячейки). Во время перетаскивания правый щелчок или колесо ставят их вертикально или горизонтально.
+Click: puts every button of this window layout back in its first place. = Щелчок: возвращает все кнопки этой раскладки окна на исходные места.
+Closes the hidden buttons tray (right-click on the pencil opens it again). = Закрывает лоток скрытых кнопок (правый щелчок по карандашу открывает его снова).
 Settings = Настройки
 Left-click: opens the settings above the window. Right-click: below it. Again: closes them. = ЛКМ: открывает настройки над окном. ПКМ: под ним. Ещё раз: закрывает.
+Copy / Reset / Paste Transform = Копировать / сбросить / вставить трансформацию
+Left-click: Copy Transform (position, rotation, scale) of the driving bone or first selected object. = Левый щелчок: копировать трансформацию (позиция, поворот, масштаб) ведущей кости или первого выбранного объекта.
+Middle-click: Reset Transform (position 0, rotation 0, scale 1) for everything selected. = Средняя кнопка: сброс трансформации (позиция 0, поворот 0, масштаб 1) для всего выбранного.
+Right-click: Paste Transform onto everything selected. = Правый щелчок: вставить трансформацию во всё выбранное.
 Move to Camera = К камере
 Click: moves the selected characters / items to the camera's focus point (the crosshair). = Щелчок: перемещает выбранных персонажей / предметы в точку фокуса камеры (перекрестие).
 Right-click: the same, but they keep their distances to each other. = ПКМ: то же, но расстояния между ними сохраняются.
@@ -189,14 +231,13 @@ Click: sets the rotation of what is selected (bones, IK nodes, characters or ite
 Shift+click: the child bones keep their direction. = Shift+щелчок: дочерние кости сохраняют направление.
 Ctrl+click: Reset Transform (position 0, rotation 0 and scale 1 for everything selected). = Ctrl+щелчок: сброс трансформации (позиция 0, поворот 0 и масштаб 1 для всего выбранного).
 Move XZ (world) = Сдвиг XZ (мир)
-Drag: moves the selected characters / items along the ground. = Перетаскивание: двигает выбранных персонажей / предметы по земле.
-Alt+drag: along the screen. = Alt+перетаскивание: в плоскости экрана.
+Left-drag: moves the selected characters / items along the ground. = ЛКМ: двигает выбранных персонажей / предметы по земле.
 Middle-click: X and Z to 0. = Средняя кнопка: X и Z в 0.
 Double-click: type a value. = Двойной щелчок: ввести значение.
+Click: type a value. = Щелчок: ввести значение.
 Move Y (world) = Сдвиг Y (мир)
-Drag: moves the selected characters / items up and down. = Перетаскивание: двигает выбранных персонажей / предметы вверх и вниз.
+Left-drag: moves the selected characters / items up and down. = ЛКМ: двигает выбранных персонажей / предметы вверх и вниз.
 Middle-click: Y to 0 (the floor). = Средняя кнопка: Y в 0 (пол).
-Left-drag: the selected objects circle the pivot and turn along. Right-drag: they keep facing the same way. = ЛКМ: выбранные объекты движутся вокруг центра и поворачиваются. ПКМ: сохраняют направление.
 Middle-click: pins the selected bone, node or object as the pivot, or releases it. = Средняя кнопка: закрепляет выбранную кость, узел или объект как центр или снимает его.
 Double-click: opens the menu. = Двойной щелчок: открывает меню.
 Rotate {0} (world) = Поворот {0} (мир)
@@ -249,11 +290,14 @@ With several fingers of a hand selected, they spread. = Если выбраны 
 Ctrl+click: mirrors the pose of the selected characters, left and right swapped (HSPE's Swap Pose; needs HSPE). = Ctrl+щелчок: отражает позу выбранных персонажей, лево и право меняются местами (Swap Pose из HSPE; нужен HSPE).
 Select Opposite = Выбрать парные
 Click: selects the same bones or IK nodes on the other side instead. = Щелчок: выбирает вместо них те же кости или IK-узлы с другой стороны.
+Ctrl+click: mirror opposite limb (the driving bone's hand with its fingers, arm or leg). = Ctrl+щелчок: отразить конечность на другую сторону (кисть с пальцами, руку или ногу ведущей кости).
+Right-click: takes them out again. = ПКМ: снова убирает их.
 Add Opposite = Добавить парные
 Click: adds the same bones or IK nodes on the other side. = Щелчок: добавляет те же кости или IK-узлы с другой стороны.
-Ctrl+click: takes them out again. = Ctrl+щелчок: снова убирает их.
 How fast all boxes react to dragging. = Как быстро все кнопки реагируют на перетаскивание.
 Ctrl+drag on a box: slower. Shift+drag: faster. = Ctrl+перетаскивание по кнопке: медленнее. Shift+перетаскивание: быстрее.
+Middle-click: back to the default. = Средняя кнопка: вернуть значение по умолчанию.
+Closes the tools menu. = Закрывает меню инструментов.
 Node size = Размер узлов
 Size of the FK nodes of all characters and items. = Размер FK-узлов всех персонажей и предметов.
 Reset slider = Сброс ползунка
@@ -264,8 +308,8 @@ Click: the game's scale handles. = Щелчок: маркеры масштаба
 Mouse and key combinations as in the original Move Controller and ExtraMoveAxis. = Сочетания мыши и клавиш как в оригинальных Move Controller и ExtraMoveAxis.
 Knees, elbows and finger joints turn on one axis only. = Колени, локти и суставы пальцев вращаются только вокруг одной оси.
 Those joints also stay in their natural range. Needs Joint hinge. = Эти суставы также остаются в естественных пределах. Нужен «Шарнир сустава».
-The camera's focus point comes along with Look / Walk. = Точка фокуса камеры движется вместе с «Обзор / Ходьба».
 Shows the main window in two rows. = Показывает главное окно в два ряда.
+One click (instead of a double-click) on a box with a value opens the input box. = Один щелчок (вместо двойного) по кнопке со значением открывает поле ввода.
 Copies selections, characters, objects and world positions through six slots. = Копирует выбор, персонажей, объекты и мировые позиции через шесть слотов.
 FK, IK and DragDoll switches, node visibility, hand patterns. = Переключатели FK, IK и DragDoll, видимость узлов, положения кистей.
 Click: picks the slot that Copy and Paste use. = Щелчок: выбирает слот для копирования и вставки.
@@ -296,7 +340,7 @@ Click: position 0, rotation 0 and scale 1 for everything selected. = Щелчо�
 Click: FK on / off for the selected characters. = Щелчок: FK вкл. / выкл. для выбранных персонажей.
 Click: IK on / off for the selected characters. = Щелчок: IK вкл. / выкл. для выбранных персонажей.
 Click: FK and IK on at the same time. = Щелчок: FK и IK включены одновременно.
-Click: DragDoll on / off for the selected characters. = Щелчок: DragDoll вкл. / выкл. для выбранных персонажей.
+Click: DragDoll on / off for the selected characters. Requires the DragDoll plugin. = Щелчок: DragDoll вкл./выкл. для выбранных персонажей. Нужен плагин DragDoll.
 Click: copies the animation's pose into FK. = Щелчок: копирует позу анимации в FK.
 Click: moves the IK handles onto the pose on screen. = Щелчок: переносит IK-маркеры на позу на экране.
 Click: moves the IK handles onto the animation's pose. = Щелчок: переносит IK-маркеры на позу анимации.
@@ -310,3 +354,28 @@ Click: puts the picked pattern into the FK hand. = Щелчок: перенос�
 Click: picks the previous pattern. = Щелчок: выбирает предыдущее положение.
 Click: picks the next pattern. = Щелчок: выбирает следующее положение.
 Click: type the pattern's number. = Щелчок: ввести номер положения.
+Click: adds Timeline tracks for everything selected: rotation for FK bones, position (and rotation for hands and feet) for IK nodes, position and rotation for characters and items. = Щелчок: добавляет дорожки Timeline для всего выбранного: поворот для FK-костей, позиция (и поворот для кистей и стоп) для IK-узлов, позиция и поворот для персонажей и предметов.
+Shift+click: scale tracks too (characters and items). = Shift+щелчок: также дорожки масштаба (персонажи и предметы).
+All of it is one undo step in Timeline. Needs Timeline 2.1.0 or newer. = Всё это — один шаг отмены в Timeline. Нужен Timeline 2.1.0 или новее.
+Click: resets all transforms (position 0, rotation 0, scale 1) for everything selected. = Щелчок: сбрасывает всю трансформацию (позиция 0, поворот 0, масштаб 1) для всего выбранного.
+Space+drag: along the X axis only. = Space+перетаскивание: только по оси X.
+Space+right-drag: along the Z axis only. = Space+правое перетаскивание: только по оси Z.
+Alt+drag: moves them along the screen. = Alt+перетаскивание: двигает их вдоль экрана.
+Right-drag: rotates around the world X axis. = Правое перетаскивание: поворот вокруг мировой оси X.
+Alt+right-drag: rotates around the world Z axis. = Alt+правое перетаскивание: поворот вокруг мировой оси Z.
+Right-drag: rotates them around the Y axis. = Правое перетаскивание: поворачивает их вокруг оси Y.
+Left-drag: the selected objects circle the pivot and turn along. = Левое перетаскивание: выбранные объекты ходят вокруг центра и поворачиваются вместе с этим.
+Right-drag: they keep facing the same way. = Правое перетаскивание: они сохраняют направление.
+Ctrl+drag: all selected turn around the crosshair. = Ctrl+перетаскивание: все выбранные поворачиваются вокруг перекрестия.
+Alt+drag: Orbit around the first one. = Alt+перетаскивание: орбита вокруг первого.
+Double-click: opens the menu (Move crosshair). = Двойной щелчок: открывает меню (Двигать перекрестие).
+Move crosshair = Двигать перекрестие
+Click: the camera's focus point (the crosshair) comes along with Look / Walk, or stays. = Щелчок: точка фокуса камеры (перекрестие) движется вместе с Обзором / Ходьбой или остаётся на месте.
+Driving node circle = Круг ведущего узла
+A circle around the driving node: the bone, node or object the boxes act on first. = Круг вокруг ведущего узла: кости, узла или объекта, на который поля действуют в первую очередь.
+Compact window = Компактное окно
+Copy Transform = Копировать трансформацию
+Paste Transform = Вставить трансформацию
+Click: copies the transform (position, rotation, scale) of the first selected object (the same clipboard as C R P). = Щелчок: копирует трансформацию (позиция, поворот, масштаб) первого выбранного объекта (тот же буфер, что у C R P).
+Click: pastes the transform onto everything selected. = Щелчок: вставляет трансформацию во всё выбранное.
+A smaller main window, horizontal or vertical: short sliders with their icon on the knob (middle-click resets them). = Меньшее главное окно, горизонтальное или вертикальное: короткие ползунки со значком на ручке (средняя кнопка сбрасывает их).

@@ -136,11 +136,11 @@ internal partial class MoveCtrlWindow
 	{
 		clipTabButton = Clone(ResetButton, "TabCopyPaste");
 		fkTabButton = Clone(ResetButton, "TabFkIk");
-		PlaceButton(clipTabButton, (Transform)panel, ToolsWidth / 4f + 1.5f, 14f, ToolsWidth / 2f - 5f, 21f, Translation.T("Copy/Paste"), delegate
+		PlaceButton(clipTabButton, (Transform)panel, ToolsWidth / 4f + 1.5f, 13f, ToolsWidth / 2f - 5f, 21f, Translation.T("Copy/Paste"), delegate
 		{
 			SetTab(0);
 		});
-		PlaceButton(fkTabButton, (Transform)panel, ToolsWidth * 3f / 4f - 1.5f, 14f, ToolsWidth / 2f - 5f, 21f, Translation.T("FK & IK"), delegate
+		PlaceButton(fkTabButton, (Transform)panel, ToolsWidth * 3f / 4f - 1.5f, 13f, ToolsWidth / 2f - 5f, 21f, Translation.T("Kinematics"), delegate
 		{
 			SetTab(1);
 		});
@@ -166,8 +166,9 @@ internal partial class MoveCtrlWindow
 		rectTransform.anchorMin = Vector2.zero;
 		rectTransform.anchorMax = Vector2.one;
 		rectTransform.pivot = new Vector2(0.5f, 0.5f);
-		rectTransform.offsetMin = Vector2.zero;
-		rectTransform.offsetMax = Vector2.zero;
+		// 2.2-b4: everything on the tabs 2 px higher
+		rectTransform.offsetMin = new Vector2(0f, 2f);
+		rectTransform.offsetMax = new Vector2(0f, 2f);
 		return rectTransform;
 	}
 
@@ -214,7 +215,8 @@ internal partial class MoveCtrlWindow
 		});
 		PlaceSmallHalf(fkMirrorButton, panel, 1, 62f, Translation.T("IK Mirror"), IkFromPose);
 		ColumnLabel(panel, Translation.T("on"), 15f, 80f);
-		ColumnLabel(panel, Translation.T("nodes"), ToolsWidth - 15f, 80f);
+		// 2.2-b9: 4 to the left
+		ColumnLabel(panel, Translation.T("nodes"), ToolsWidth - 19f, 80f);
 		string[] array = new string[7] { "Hair", "Neck", "Chest", "Body", "Right hand", "Left hand", "Skirt" };
 		for (int i = 0; i < 7; i++)
 		{
@@ -252,13 +254,11 @@ internal partial class MoveCtrlWindow
 				SetIkPart(index2, v);
 			});
 		}
-		fkIkBar = NewBar(panel, "FK & IK", 385f, ToggleFkIk);
-		dragDollBar = NewBar(panel, "DragDoll", 408f, ToggleDragDoll);
-		// the game's move / rotate / scale handles
-		for (int k = 0; k < 3; k++)
-		{
-			gizmoButtons[k] = GizmoButton((Transform)panel, k, ToolsWidth / 2f + 34f * (float)(k - 1), 437f);
-		}
+		// 2.2-b3: bars a little higher; Add to Timeline full width under them; the handle buttons moved to the tools
+		// menu's bottom row (Crp.cs, shared with the Copy/Paste tab)
+		fkIkBar = NewBar(panel, "FK & IK", 380.5f, ToggleFkIk);
+		dragDollBar = NewBar(panel, "DragDoll", 402.5f, ToggleDragDoll);
+		BuildTimelineButton(panel);
 	}
 
 	// 2.1: also used by the horizontal window (mode 0 = move, 1 = rotate, 2 = scale; centre at x / y from the top left)
@@ -290,14 +290,14 @@ internal partial class MoveCtrlWindow
 		for (int i = 0; i < 3; i++)
 		{
 			Color color = ((i == num) ? Color.white : new Color(0.72f, 0.72f, 0.72f, 1f));
-			if (toolsOpen && toolsTab == 1)
+			// 2.2-b3: small dark icons (Crp.cs)
+			color = ((i == num) ? GizmoOn : GizmoOff);
+			if (toolsOpen)
 			{
 				Tint(gizmoButtons[i], color);
 			}
-			if (horizontal)
-			{
-				Tint(mainGizmoButtons[i], color);
-			}
+			// 2.2-b5: in the window or the tray, in both layouts
+			Tint(mainGizmoButtons[i], color);
 		}
 	}
 
@@ -442,7 +442,7 @@ internal partial class MoveCtrlWindow
 			((Selectable)row.button).interactable = enabled;
 			((Graphic)row.label).color = (enabled ? TextOn : TextOff);
 			((Graphic)row.box).color = (enabled ? Color.white : new Color(1f, 1f, 1f, 0.45f));
-			((Graphic)row.tick).color = new Color(0.18f, 0.18f, 0.2f, enabled ? 1f : 0.45f);
+			((Graphic)row.tick).color = new Color(TextOn.r, TextOn.g, TextOn.b, enabled ? 1f : 0.45f);
 		}
 	}
 

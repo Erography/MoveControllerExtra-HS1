@@ -51,6 +51,9 @@ internal partial class MoveCtrlWindow
 
 	private bool helpPicking;
 
+	// 2.2: Alt+click on i: picking goes on after each explanation, until Esc, Enter or a click elsewhere
+	private bool helpSticky;
+
 	// picked or cancelled; the layer stays until the mouse button is let go
 	private bool helpReleasing;
 
@@ -120,7 +123,17 @@ internal partial class MoveCtrlWindow
 	{
 		HelpItem helpItem = new HelpItem();
 		helpItem.title = title;
-		helpItem.lines = () => lines;
+		// 2.2: "Double-click: type a value." reads "Click: type a value." while Single-click to type a number is on
+		helpItem.lines = delegate
+		{
+			if (!Hs1Settings.SingleClickType || Array.IndexOf(lines, TypeValue) < 0)
+			{
+				return lines;
+			}
+			string[] array = (string[])lines.Clone();
+			array[Array.IndexOf(lines, TypeValue)] = TypeValueSingle;
+			return array;
+		};
 		if ((Object)(object)c != (Object)null)
 		{
 			helpItem.rt = (RectTransform)c.transform;
@@ -144,20 +157,28 @@ internal partial class MoveCtrlWindow
 
 	private const string TypeValue = "Double-click: type a value.";
 
+	private const string TypeValueSingle = "Click: type a value.";
+
 	// What every button says. Short: the info window has the details. Each line is a label of its own for the
 	// translations (Translation.cs, "Explanations").
 	private void FillHelp()
 	{
 		// title bar
 		Help((Component)(object)CloseButton, "Close", "Closes the window. The toolbar button or the shortcut key opens it again.");
-		Help((Component)(object)ToolsButton, "Tools menu", "Copy/Paste and FK & IK.", "Left-click / right-click: opens it left / right of the window (horizontal window: above / below). Again: closes it.", "Drag it by its empty space; close to the window it docks. Each click remembers its own place.", "Middle-click: back to the default places.");
+		Help((Component)(object)ToolsButton, "Tools menu", "Copy/Paste and Kinematics.", "Left-click / right-click: opens it left / right of the window (horizontal window: above / below). Again: closes it.", "Drag it by its empty space; close to the window it docks. Each click remembers its own place.", "Middle-click: back to the default places.");
+		Help((Component)(object)PencilButton, "Edit layout", "Left-click: edit mode. Drag the buttons in or out of the hidden tray to hide or show them. Esc or Enter: done.", "Right-click: opens or closes the hidden buttons tray; the buttons in it work as usual.", "Handle buttons: also into the small buttons area (three cells). While dragging them, right-click or the wheel turns them upright or side by side.");
 		Help((Component)(object)GearButton, "Settings", "Left-click: opens the settings above the window. Right-click: below it. Again: closes them.");
 		// world
 		Help((Component)(object)Move2CamButton, "Move to Camera", "Click: moves the selected characters / items to the camera's focus point (the crosshair).", "Right-click: the same, but they keep their distances to each other.");
+		Help((Component)(object)CopyXfButton, "Copy Transform", "Click: copies the transform (position, rotation, scale) of the first selected object (the same clipboard as C R P).");
+		Help((Component)(object)PasteXfButton, "Paste Transform", "Click: pastes the transform onto everything selected.");
+		Help((Component)(object)ResetXfButton, "Reset Transform", "Click: resets all transforms (position 0, rotation 0, scale 1) for everything selected.");
+		Help((Component)(object)AddTlButton, "Add to Timeline", "Click: adds Timeline tracks for everything selected: rotation for FK bones, position (and rotation for hands and feet) for IK nodes, position and rotation for characters and items.", "All of it is one undo step in Timeline. Needs Timeline 2.1.0 or newer.");
+		Help((Component)(object)CrpButton, "Copy / Reset / Paste Transform", "Left-click: Copy Transform (position, rotation, scale) of the driving bone or first selected object.", "Middle-click: Reset Transform (position 0, rotation 0, scale 1) for everything selected.", "Right-click: Paste Transform onto everything selected.");
 		Help((Component)(object)ResetButton, "Reset XYZ", "Click: sets the rotation of what is selected (bones, IK nodes, characters or items) to 0.", "Shift+click: the child bones keep their direction.", "Ctrl+click: Reset Transform (position 0, rotation 0 and scale 1 for everything selected).");
-		Help((Component)(object)XZMoveButton, "Move XZ (world)", "Drag: moves the selected characters / items along the ground.", "Alt+drag: along the screen.", "Middle-click: X and Z to 0.", TypeValue);
-		Help((Component)(object)YMoveButton, "Move Y (world)", "Drag: moves the selected characters / items up and down.", "Middle-click: Y to 0 (the floor).", TypeValue);
-		Help((Component)(object)OrbitButton, "Orbit", "Left-drag: the selected objects circle the pivot and turn along. Right-drag: they keep facing the same way.", "Middle-click: pins the selected bone, node or object as the pivot, or releases it.", "Double-click: opens the menu.");
+		Help((Component)(object)XZMoveButton, "Move XZ (world)", "Left-drag: moves the selected characters / items along the ground.", "Space+drag: along the X axis only.", "Space+right-drag: along the Z axis only.", "Alt+drag: moves them along the screen.", "Right-drag: rotates around the world X axis.", "Alt+right-drag: rotates around the world Z axis.", "Middle-click: X and Z to 0.", TypeValue);
+		Help((Component)(object)YMoveButton, "Move Y (world)", "Left-drag: moves the selected characters / items up and down.", "Right-drag: rotates them around the Y axis.", "Middle-click: Y to 0 (the floor).", TypeValue);
+		Help((Component)(object)OrbitButton, "Orbit", "Left-drag: the selected objects circle the pivot and turn along.", "Right-drag: they keep facing the same way.", "Middle-click: pins the selected bone, node or object as the pivot, or releases it.", "Double-click: opens the menu.");
 		Button[] array = new Button[3] { XRotButton, YRotButton, ZRotButton };
 		Button[] array2 = new Button[3] { FkXButton, FkYButton, FkZButton };
 		Button[] array3 = new Button[3] { IkXButton, IkYButton, IkZButton };
@@ -165,7 +186,7 @@ internal partial class MoveCtrlWindow
 		for (int i = 0; i < 3; i++)
 		{
 			string axis = ((i == 0) ? "X" : ((i == 1) ? "Y" : "Z"));
-			HelpAxis((Component)(object)array[i], axis, "Rotate {0} (world)", "Left-drag: turns the selected characters / items around the world's {0} axis.", "Right-drag: all selected turn around the first one.", "Middle-click: this angle to 0.", TypeValue);
+			HelpAxis((Component)(object)array[i], axis, "Rotate {0} (world)", "Left-drag: turns the selected characters / items around the world's {0} axis.", "Right-drag: all selected turn around the first one.", "Ctrl+drag: all selected turn around the crosshair.", "Alt+drag: Orbit around the first one.", "Middle-click: this angle to 0.", TypeValue);
 			HelpAxis((Component)(object)array3[i], axis, "Move {0} (own axes)", "Drag: moves the selected IK nodes, item parts, characters or items along their own {0} axis.", "Middle-click: resets it (not on IK nodes).", TypeValue);
 			HelpAxis((Component)(object)array4[i], axis, "Scale {0}", "Left-drag: scales the selected characters / items, and all parented objects, along their own {0} axis.", "Right-drag: scales only the selected ones.", "Middle-click: back to 1 (Alt: only the selected ones).", TypeValue);
 			HelpItem helpItem = Help((Component)(object)array2[i], "Rotate {0} (own axes)");
@@ -192,7 +213,7 @@ internal partial class MoveCtrlWindow
 		Help((Component)(object)AnimControlButton, "Animation", "Left-drag: moves the animation back and forth.", "Right-drag: adjusts animation speed.", "Middle-click: restarts the animation.", TypeValue);
 		Help((Component)(object)TiltButton, "Camera tilt", "Drag: rolls the camera.", "Middle-click: level again.", TypeValue);
 		Help((Component)(object)FovButton, "Field of view", "Drag right: wider view. Drag left: narrower.", "Middle-click: the game's default.", TypeValue);
-		Help((Component)(object)LookButton, "Look / Walk", "Left-drag: looks around from where the camera stands.", "Right-drag: walks. Alt+right-drag: flies where the camera looks.", "Middle-click: turns the camera to its focus point again.");
+		Help((Component)(object)LookButton, "Look / Walk", "Left-drag: looks around from where the camera stands.", "Right-drag: walks. Alt+right-drag: flies where the camera looks.", "Middle-click: turns the camera to its focus point again.", "Double-click: opens the menu (Move crosshair).");
 		Help((Component)(object)CopyCamButton, "Copy Camera", "Click: remembers the camera view.");
 		Help((Component)(object)PasteCamButton, "Paste Camera", "Click: goes back to the remembered camera view.");
 		// pairs
@@ -210,11 +231,11 @@ internal partial class MoveCtrlWindow
 			list.Add("Ctrl+click: mirrors the pose of the selected characters, left and right swapped (HSPE's Swap Pose; needs HSPE).");
 			return list.ToArray();
 		};
-		Help((Component)(object)SelectOppButton, "Select Opposite", "Click: selects the same bones or IK nodes on the other side instead.");
-		Help((Component)(object)AddOppButton, "Add Opposite", "Click: adds the same bones or IK nodes on the other side.", "Ctrl+click: takes them out again.");
+		Help((Component)(object)SelectOppButton, "Select Opposite", "Click: selects the same bones or IK nodes on the other side instead.", "Ctrl+click: mirror opposite limb (the driving bone's hand with its fingers, arm or leg).");
+		Help((Component)(object)AddOppButton, "Add Opposite", "Click: adds the same bones or IK nodes on the other side.", "Right-click: takes them out again.", "Ctrl+click: mirror opposite limb (the driving bone's hand with its fingers, arm or leg).");
 		// sliders and the game's handles
-		Help((Component)(object)speedRow[1], "Speed", "How fast all boxes react to dragging.", "Ctrl+drag on a box: slower. Shift+drag: faster.");
-		Help((Component)(object)sizeRow[1], "Node size", "Size of the FK nodes of all characters and items.");
+		Help((Component)(object)speedRow[1], "Speed", "How fast all boxes react to dragging.", "Ctrl+drag on a box: slower. Shift+drag: faster.", "Middle-click: back to the default.");
+		Help((Component)(object)sizeRow[1], "Node size", "Size of the FK nodes of all characters and items.", "Middle-click: back to the default.");
 		Help((Component)(object)speedRow[2], "Reset slider", "Click: back to the default.");
 		Help((Component)(object)sizeRow[2], "Reset slider", "Click: back to the default.");
 		foreach (Button[] item in new Button[2][] { mainGizmoButtons, gizmoButtons })
@@ -223,15 +244,19 @@ internal partial class MoveCtrlWindow
 			Help((Component)(object)item[1], "Rotate", "Click: the game's rotation handles.");
 			Help((Component)(object)item[2], "Scale", "Click: the game's scale handles.");
 		}
+		Help((Component)(object)toolsCloseButton, "Close", "Closes the tools menu.");
 		// settings
 		HelpRow(legacyRow, "Legacy controls style", "Mouse and key combinations as in the original Move Controller and ExtraMoveAxis.");
 		HelpRow(hingeRow, "Joint hinge", "Knees, elbows and finger joints turn on one axis only.");
 		HelpRow(limitsRow, "Joint rotation limits", "Those joints also stay in their natural range. Needs Joint hinge.");
-		HelpRow(crosshairRow, "Move crosshair on look around or walk", "The camera's focus point comes along with Look / Walk.");
+		HelpRow(driverCircleRow, "Driving node circle", "A circle around the driving node: the bone, node or object the boxes act on first.");
 		HelpRow(horizontalRow, "Horizontal window", "Shows the main window in two rows.");
+		HelpRow(compactRow, "Compact window", "A smaller main window, horizontal or vertical: short sliders with their icon on the knob (middle-click resets them).");
+		Help((Component)(object)flyoutCloseButton, "Close", "Closes the options (the gear opens them again).");
+		HelpRow(singleClickRow, "Single-click to type", "One click (instead of a double-click) on a box with a value opens the input box.");
 		// Copy/Paste tab
 		Help((Component)(object)clipTabButton, "Copy/Paste", "Copies selections, characters, objects and world positions through six slots.");
-		Help((Component)(object)fkTabButton, "FK & IK", "FK, IK and DragDoll switches, node visibility, hand patterns.");
+		Help((Component)(object)fkTabButton, "Kinematics", "FK, IK and DragDoll switches, node visibility, hand patterns.");
 		foreach (Button button in slotButtons)
 		{
 			Help((Component)(object)button, "Clipboard Slots", "Click: picks the slot that Copy and Paste use.", "Right-click: picks it and pastes it at once.", "Middle-click: empties it.", "B = bones, C = character, O = object, G = global.");
@@ -264,11 +289,12 @@ internal partial class MoveCtrlWindow
 		HelpBar(fkBar, "FK", "Click: FK on / off for the selected characters.");
 		HelpBar(ikBar, "IK", "Click: IK on / off for the selected characters.");
 		HelpBar(fkIkBar, "FK & IK", "Click: FK and IK on at the same time.");
-		HelpBar(dragDollBar, "DragDoll", "Click: DragDoll on / off for the selected characters.");
+		HelpBar(dragDollBar, "DragDoll", "Click: DragDoll on / off for the selected characters. Requires the DragDoll plugin.");
 		Help((Component)(object)fkAnimButton, "Animation Ref.", "Click: copies the animation's pose into FK.");
 		Help((Component)(object)fkMirrorButton, "IK Mirror", "Click: moves the IK handles onto the pose on screen.");
 		Help((Component)(object)ikAnimButton, "Animation Ref.", "Click: moves the IK handles onto the animation's pose.");
 		Help((Component)(object)ikMirrorButton, "FK Mirror", "Click: copies the pose on screen into FK.");
+		Help((Component)(object)timelineButton, "Add to Timeline", "Click: adds Timeline tracks for everything selected: rotation for FK bones, position (and rotation for hands and feet) for IK nodes, position and rotation for characters and items.", "Shift+click: scale tracks too (characters and items).", "All of it is one undo step in Timeline. Needs Timeline 2.1.0 or newer.");
 		string[] array5 = new string[7] { "Hair", "Neck", "Chest", "Body", "Right hand", "Left hand", "Skirt" };
 		for (int j = 0; j < array5.Length; j++)
 		{
@@ -300,7 +326,7 @@ internal partial class MoveCtrlWindow
 	// ---- picking ----
 
 	// Left-click on the i button.
-	private void StartHelp()
+	private void StartHelp(bool sticky = false)
 	{
 		if ((Object)(object)helpLayer == (Object)null || Busy || helpPicking)
 		{
@@ -310,6 +336,7 @@ internal partial class MoveCtrlWindow
 		CloseEditor(false);
 		CloseOrbitMenu(false);
 		helpPicking = true;
+		helpSticky = sticky;
 		helpReleasing = false;
 		helpStartFrame = Time.frameCount;
 		helpOver = null;
@@ -345,8 +372,10 @@ internal partial class MoveCtrlWindow
 		// the game's shortcuts and its exit dialog stay out of it (as while typing a value)
 		SetInputNow(true);
 		inputNowReleaseFrame = -1;
-		ShowToast(Translation.T("Click a button to see what it does (Esc: cancel)") + "\n" + Translation.T("Right-click i: the full information window"), InfoButton);
-		toastUntil = Time.unscaledTime + 3f;
+		ShowToast(sticky ? Translation.T("Click one button after another to see what they do (Esc: done)") : (Translation.T("Click a button to see what it does (Esc: cancel)") + "\n" + Translation.T("Right-click i: the full information window")), InfoButton, 3f);
+		// 2.2-b8: over the blue outlines (the help layer covers the screen, above the window)
+		((Transform)toast).SetParent((Transform)helpLayer, true);
+		((Transform)toast).SetAsLastSibling();
 	}
 
 	private static bool HelpShown(HelpItem item)
@@ -384,7 +413,8 @@ internal partial class MoveCtrlWindow
 	private HelpItem HelpAt(Vector2 screen)
 	{
 		RectTransform rectTransform = null;
-		foreach (RectTransform item in new RectTransform[4] { info, flyout, tools, movePanel })
+		// 2.2-b5: the tray lies over the window
+		foreach (RectTransform item in new RectTransform[5] { info, flyout, tools, tray, movePanel })
 		{
 			if ((Object)(object)item != (Object)null && ((Component)item).gameObject.activeInHierarchy && Contains(item, screen))
 			{
@@ -446,11 +476,21 @@ internal partial class MoveCtrlWindow
 		}
 		if (flag)
 		{
+			if (helpSticky)
+			{
+				HideHelpPopup();
+			}
 			EndPicking();
 			return;
 		}
 		Vector2 screen = (Vector2)Input.mousePosition;
 		HelpItem helpItem = HelpAt(screen);
+		// 2.2: Alt+click on i: the open pop-up stays on top; over it nothing is picked, and a click on it does nothing
+		bool flag4 = helpSticky && ((Component)helpPopup).gameObject.activeSelf && Contains(helpPopup, screen);
+		if (flag4)
+		{
+			helpItem = null;
+		}
 		if (helpItem != helpOver)
 		{
 			helpOver = helpItem;
@@ -460,13 +500,25 @@ internal partial class MoveCtrlWindow
 				FrameAround(((Graphic)helpHover).rectTransform, helpItem.rt, -2f);
 			}
 		}
-		if (!flag2)
+		if (!flag2 || flag4)
 		{
 			return;
 		}
 		// a click: the button under the mouse is explained, anything else cancels (the i button too; its right-click
 		// opens the info window as usual)
 		bool flag3 = Input.GetMouseButtonDown(1) && Contains((RectTransform)((Component)InfoButton).transform, screen);
+		// 2.2: Alt+click on i: the button is explained and picking goes on (the pop-up over the outlines, so it can
+		// be read)
+		if (helpSticky && helpItem != null)
+		{
+			HideToast();
+			ShowHelpPopup(helpItem);
+			return;
+		}
+		if (helpSticky)
+		{
+			HideHelpPopup();
+		}
 		EndPicking();
 		if (helpItem != null)
 		{
@@ -487,6 +539,7 @@ internal partial class MoveCtrlWindow
 			return;
 		}
 		helpPicking = false;
+		helpSticky = false;
 		helpReleasing = true;
 		helpOver = null;
 		foreach (Image helpFrame in helpFrames)

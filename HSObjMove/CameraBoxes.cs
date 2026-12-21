@@ -25,6 +25,15 @@ internal partial class MoveCtrlWindow
 {
 	private readonly CameraGesture cameraGesture = new CameraGesture();
 
+	// 2.2-b10: Look / Walk starts when the mouse moves (a double-click opens its menu without locking the cursor)
+	private bool lookPending;
+
+	private PointerEventData.InputButton lookPendingInput;
+
+	private RectTransform lookMenu;
+
+	private Text lookMenuText;
+
 	private void InitCameraBox(Button button, CameraGesture.Mode mode)
 	{
 		EventTrigger eventTrigger = TriggerOf(button);
@@ -37,8 +46,13 @@ internal partial class MoveCtrlWindow
 				return;
 			}
 			pointerEventData.useDragThreshold = false;
-			CameraGesture.Mode mode2 = ((mode == CameraGesture.Mode.Look && (int)pointerEventData.button == 1) ? CameraGesture.Mode.Walk : mode);
-			if (cameraGesture.Begin(mode2))
+			if (mode == CameraGesture.Mode.Look)
+			{
+				lookPending = true;
+				lookPendingInput = pointerEventData.button;
+				return;
+			}
+			if (cameraGesture.Begin(mode))
 			{
 				gestureButton = button;
 				gestureInput = pointerEventData.button;
@@ -48,6 +62,18 @@ internal partial class MoveCtrlWindow
 		}));
 		eventTrigger.triggers.Add(NewEntry(EventTriggerType.Drag, delegate(BaseEventData data)
 		{
+			PointerEventData pointerEventData = (PointerEventData)data;
+			if (mode == CameraGesture.Mode.Look && lookPending && pointerEventData.button == lookPendingInput && !Busy)
+			{
+				lookPending = false;
+				if (cameraGesture.Begin(((int)pointerEventData.button == 1) ? CameraGesture.Mode.Walk : CameraGesture.Mode.Look))
+				{
+					gestureButton = button;
+					gestureInput = pointerEventData.button;
+					LockCursor();
+					pressColor(button);
+				}
+			}
 			if (cameraGesture.Active && (Object)(object)gestureButton == (Object)(object)button && ((PointerEventData)data).button == gestureInput)
 			{
 				cameraGesture.Update(ScaledMouse(), CameraSpeed(cameraGesture.CurrentMode), AltHeld());
@@ -59,11 +85,112 @@ internal partial class MoveCtrlWindow
 		});
 		eventTrigger.triggers.Add(NewEntry(EventTriggerType.PointerUp, delegate(BaseEventData data)
 		{
+			lookPending = false;
 			if (cameraGesture.Active && (Object)(object)gestureButton == (Object)(object)button && ((PointerEventData)data).button == gestureInput)
 			{
 				FinishGesture();
 			}
 		}));
+		if (mode == CameraGesture.Mode.Look)
+		{
+			eventTrigger.triggers.Add(NewEntry(EventTriggerType.PointerClick, delegate(BaseEventData data)
+			{
+				PointerEventData pointerEventData = (PointerEventData)data;
+				if ((int)pointerEventData.button != 2 && !Busy && pointerEventData.clickCount >= 2)
+				{
+					SetLookMenu(!((Component)lookMenu).gameObject.activeSelf);
+				}
+				EventSystem.current.SetSelectedGameObject((GameObject)null);
+			}));
+		}
+	}
+
+	// 2.2-b10: the Look / Walk menu (double-click): Move crosshair (was "Move crosshair on look/walk" in the
+	// options). A click on the option switches it at once; a click outside, Enter or Esc closes the menu.
+	private void BuildLookMenu()
+	{
+		lookMenu = NewRect("LookMenu", (Transform)movePanel, typeof(CanvasRenderer), typeof(Image));
+		Image component = ((Component)lookMenu).GetComponent<Image>();
+		component.sprite = UiArt.RoundBox;
+		component.type = (Image.Type)1;
+		((Graphic)component).color = new Color(0.22f, 0.22f, 0.24f, 0.95f);
+		((Graphic)component).raycastTarget = true;
+		lookMenu.anchorMin = new Vector2(0f, 1f);
+		lookMenu.anchorMax = new Vector2(0f, 1f);
+		lookMenu.pivot = new Vector2(0f, 0.5f);
+		lookMenu.sizeDelta = new Vector2(146f, 34f);
+		RectTransform rectTransform = MenuButton(new Vector2(6f, 17f), new Vector2(134f, 22f), delegate
+		{
+			Hs1Settings.MoveCrosshair = !Hs1Settings.MoveCrosshair;
+			Hs1Settings.Save("moveCrosshairOnLookWalk", Hs1Settings.MoveCrosshair);
+			RefreshLookMenu();
+		}, lookMenu);
+		lookMenuText = NewText("Text", (Transform)rectTransform, "", 14, (TextAnchor)3);
+		lookMenuText.resizeTextForBestFit = false;
+		((Graphic)lookMenuText).color = new Color(0.92f, 0.92f, 0.92f, 1f);
+		RectTransform rectTransform2 = ((Graphic)lookMenuText).rectTransform;
+		rectTransform2.anchorMin = Vector2.zero;
+		rectTransform2.anchorMax = Vector2.one;
+		rectTransform2.offsetMin = Vector2.zero;
+		rectTransform2.offsetMax = Vector2.zero;
+		Help((Component)(object)rectTransform, "Move crosshair", "Click: the camera's focus point (the crosshair) comes along with Look / Walk, or stays.");
+		((Component)lookMenu).gameObject.SetActive(false);
+	}
+
+	private void RefreshLookMenu()
+	{
+		if ((Object)(object)lookMenuText != (Object)null)
+		{
+			lookMenuText.text = (Hs1Settings.MoveCrosshair ? "● " : "○ ") + Translation.T("Move crosshair");
+			// as wide as the (translated) text needs
+			float num = Mathf.Max(146f, lookMenuText.preferredWidth + 24f);
+			lookMenu.sizeDelta = new Vector2(num, lookMenu.sizeDelta.y);
+			RectTransform rectTransform = (RectTransform)((Component)lookMenuText).transform.parent;
+			rectTransform.sizeDelta = new Vector2(num - 12f, rectTransform.sizeDelta.y);
+		}
+	}
+
+	private void SetLookMenu(bool open)
+	{
+		if ((Object)(object)lookMenu == (Object)null)
+		{
+			return;
+		}
+		if (open)
+		{
+			CloseOrbitMenu(true);
+		}
+		((Component)lookMenu).gameObject.SetActive(open);
+		if (open)
+		{
+			((Transform)lookMenu).SetAsLastSibling();
+			RefreshLookMenu();
+			PlaceMenuAt(lookMenu, LookButton, movePanel.rect.width, movePanel.rect.height);
+		}
+	}
+
+	private void UpdateLookMenuClose()
+	{
+		if ((Object)(object)lookMenu == (Object)null || !((Component)lookMenu).gameObject.activeSelf)
+		{
+			return;
+		}
+		if (!IsVisible || Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter) || Input.GetKeyDown(KeyCode.Escape))
+		{
+			if (Input.GetKeyDown(KeyCode.Escape))
+			{
+				inputGuardUntil = Time.frameCount + 10;
+			}
+			SetLookMenu(false);
+		}
+		else if (Input.GetMouseButtonDown(0) || Input.GetMouseButtonDown(1) || Input.GetMouseButtonDown(2))
+		{
+			Vector2 screen = (Vector2)Input.mousePosition;
+			if (!Contains(lookMenu, screen) && !Contains((RectTransform)((Component)LookButton).transform, screen))
+			{
+				SetLookMenu(false);
+			}
+		}
 	}
 
 	// Tilt: the rotate boxes' speed; FOV: half of it; Look: the game's own camera turn speed (its options);

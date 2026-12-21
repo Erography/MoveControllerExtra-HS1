@@ -240,7 +240,7 @@ internal partial class MoveCtrlWindow
 		PlaceHalf(PasteGlobalButton, panel, 1, 397f, Translation.T("Paste Global"), PasteGlobal);
 		// Reset Transform (yellow)
 		ResetTransformButton = Clone(ResetButton, "ResetTransform");
-		PlaceButton(ResetTransformButton, (Transform)panel, ToolsWidth / 2f, 434f, 193f, 23f, Translation.T("Reset Transform"), delegate
+		PlaceButton(ResetTransformButton, (Transform)panel, ToolsWidth / 2f, 424f, ToolsWidth - 12f, 21f, Translation.T("Reset Transform"), delegate
 		{
 			ResetTransform(ResetTransformButton);
 		});
@@ -257,10 +257,8 @@ internal partial class MoveCtrlWindow
 		text.fontStyle = (FontStyle)1;
 		// 2.0-b34: bold makes them look darker than the titles in the same colour, so a lighter grey (the text
 		// colour 35 % of the way to the group's background)
-		Color textOn = TextOn;
-		Color val = Color.Lerp(textOn, new Color(0.76f, 0.76f, 0.76f, textOn.a), 0.35f);
-		val.a = textOn.a;
-		((Graphic)text).color = val;
+		// 2.2-b10: the same grey as all text (the user's choice)
+		((Graphic)text).color = TextOn;
 		((Graphic)text).raycastTarget = false;
 		SetRect(((Graphic)text).rectTransform, new Vector2(0f, 1f), new Vector2(15f, 0f - y), new Vector2(20f, 20f));
 	}

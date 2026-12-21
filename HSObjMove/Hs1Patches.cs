@@ -44,6 +44,15 @@ internal static class Hs1Settings
 	// 2.1: the main window in two rows
 	internal static bool Horizontal = false;
 
+	// 2.2: a single click (instead of a double-click) on a box with a value opens the input box
+	internal static bool SingleClickType = false;
+
+	// 2.2-b7
+	internal static bool Compact = false;
+
+	// 2.2-b10: the ring around the driving node
+	internal static bool DriverCircle = true;
+
 	// Speed while Ctrl / Shift is held during a drag (new controls style only).
 	internal static float SlowSpeed = 0.5f;
 
@@ -260,6 +269,14 @@ internal static class Hs1Settings
 			LegacyControls = ModPrefs.GetBool(Section, "legacyControlsStyle", false, true);
 			MoveCrosshair = ModPrefs.GetBool(Section, "moveCrosshairOnLookWalk", false, true);
 			Horizontal = ModPrefs.GetBool(Section, "horizontalWindow", false, true);
+			SingleClickType = ModPrefs.GetBool(Section, "singleClickToType", false, true);
+			Compact = ModPrefs.GetBool(Section, "compactWindow", ModPrefs.GetBool(Section, "compactHorizontalWindow", false, false), true);
+			DriverCircle = ModPrefs.GetBool(Section, "drivingNodeCircle", true, true);
+			// 2.2-b10: the b7-b9 key (horizontal only) became compactWindow
+			if (ModPrefs.HasKey(Section, "compactHorizontalWindow"))
+			{
+				UiStore.DeleteModPref("compactHorizontalWindow");
+			}
 			SlowSpeed = Mathf.Clamp(ModPrefs.GetFloat(Section, "ctrlSpeedMultiplier", 0.5f, true), 0.01f, 100f);
 			FastSpeed = Mathf.Clamp(ModPrefs.GetFloat(Section, "shiftSpeedMultiplier", 1.5f, true), 0.01f, 100f);
 			WindowShortcut = ModPrefs.GetString(Section, "windowShortcut", "M", true);

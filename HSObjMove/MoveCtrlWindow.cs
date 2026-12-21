@@ -42,6 +42,9 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 		public bool value;
 
 		public bool enabled = true;
+
+		// 2.2-b9: a settings row is taller by one text line per extra line of its label
+		public float height = 21f;
 	}
 
 	private MoveObjectService moveObjectService;
@@ -103,6 +106,9 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 
 	private bool infoLegacy;
 
+	// 2.2: the info window says "Click" or "Double-click" for the value boxes
+	private bool infoSingleClick;
+
 	// 2.0-b32: as wide as the main window
 	// 2.1: as wide as the vertical main window, in both layouts
 	private const float InfoWidth = VerticalWidth;
@@ -142,7 +148,8 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 
 	private CheckRow legacyRow;
 
-	private CheckRow crosshairRow;
+	private CheckRow singleClickRow;
+
 
 	private Slider speedSlider;
 
@@ -174,6 +181,18 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 
 	// 2.0: the drag on a global Rotate box started with the right button (all selected turn around the first one)
 	private bool dragRight;
+
+	// 2.2: right-drag on the global Move XZ / Move Y boxes rotates instead of moving (Move Y = like Rotate Y,
+	// Move XZ = like Rotate X; b10: Alt+right-drag on Move XZ = like Rotate Z).
+	private bool moveRotate;
+
+	// 2.2-b10: Move XZ: Space+drag along X only (1), Space+right-drag along Z only (2); Alt+right-drag = Rotate Z
+	private int moveAxisOnly;
+
+	private bool moveRotateZ;
+
+	// 2.2-b10: Ctrl / Alt+drag on a grey Rotate box = Orbit on that world axis (sign of the box's own turn)
+	private float rotOrbitSign = 1f;
 
 	private CameraControl cameraControl;
 
@@ -399,7 +418,7 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 			{
 				return false;
 			}
-			if (moveCtrlWindow.grab || moveCtrlWindow.HelpTakesMouse || moveCtrlWindow.gesture.Active || moveCtrlWindow.nodeGesture.Active || moveCtrlWindow.objGesture.Active || moveCtrlWindow.orbitGesture.Active || moveCtrlWindow.gazeGesture.Active || moveCtrlWindow.cameraGesture.Active)
+			if (moveCtrlWindow.grab || moveCtrlWindow.HelpTakesMouse || moveCtrlWindow.gesture.Active || moveCtrlWindow.nodeGesture.Active || moveCtrlWindow.objGesture.Active || moveCtrlWindow.orbitGesture.Active || moveCtrlWindow.gazeGesture.Active || moveCtrlWindow.cameraGesture.Active || moveCtrlWindow.dragItem != null || moveCtrlWindow.dragMisc != null)
 			{
 				return true;
 			}
@@ -501,6 +520,8 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 		SetEnabled(IkYButton, flag2);
 		SetEnabled(IkZButton, flag2);
 		SetEnabled(ResetButton, fkSelected || rotIk || (!flag && AllSelected.Count > 0));
+		SetEnabled(CrpButton, fkSelected || ikSelected.Count > 0 || AllSelected.Count > 0);
+		UpdateXformButtons();
 		bool flag3 = fkSelected || flag;
 		SetEnabled(SelectOppButton, flag3);
 		SetEnabled(AddOppButton, flag3);
@@ -518,6 +539,7 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 		// 2.0-b14: the camera boxes work whenever there is a Studio camera
 		SetCameraBoxesEnabled();
 		UpdateOrbitMenuClose();
+		UpdateLookMenuClose();
 		UpdateMirrorBox();
 		if (fkSelected)
 		{
@@ -542,6 +564,8 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 		UpdateHingeRings();
 		// 2.1: the i button: pick a button to have it explained (last, so this frame's click still counts as ours)
 		UpdateHelp();
+		// 2.2-b5: edit mode, tray
+		UpdateEditLayout();
 	}
 
 	// Safety net after the UI has handled this frame's mouse release: a drag whose release was missed
@@ -587,6 +611,7 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 			}
 			ActiveButtonName = "";
 			objectDragged = false;
+			moveRotate = false;
 			UnlockCursor();
 		}
 	}
@@ -627,6 +652,14 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 		if ((Object)(object)MoveCtrlButtonImage != (Object)null)
 		{
 			((Graphic)MoveCtrlButtonImage).color = (IsVisible ? Color.green : Color.white);
+		}
+		if (!IsVisible && editMode)
+		{
+			SetEditMode(false);
+		}
+		if ((Object)(object)tray != (Object)null)
+		{
+			UpdateTrayVisible();
 		}
 		if (!IsVisible)
 		{
@@ -1000,6 +1033,10 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 			return true;
 		}
 		if ((Object)(object)orbitMenu != (Object)null && ((Component)orbitMenu).gameObject.activeSelf && Contains(orbitMenu, val))
+		{
+			return true;
+		}
+		if ((Object)(object)lookMenu != (Object)null && ((Component)lookMenu).gameObject.activeSelf && Contains(lookMenu, val))
 		{
 			return true;
 		}
@@ -1458,7 +1495,11 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 	private void moveSelected(bool rightButton)
 	{
 		Vector2 val = ScaledMouse();
-		if (ActiveIsMove())
+		if (moveRotate)
+		{
+			moveObjectService.RotateObj(AllSelected, Vector3.Scale(new Vector3(val.x, val.x, val.x), MoveRotateMask()));
+		}
+		else if (ActiveIsMove())
 		{
 			Vector3 moveAmount;
 			if (ActiveButtonName.Equals(MOVE_XZ) && screenPlaneMove)
@@ -1470,6 +1511,15 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 			else
 			{
 				moveAmount = ((!ActiveButtonName.Equals(MOVE_XZ)) ? mapInputToAxis(new Vector3(val.x, val.y, val.y)) : (getCameraQuaternion() * mapInputToAxis(new Vector3(val.x, val.y, val.y))));
+				// 2.2-b10: Space: only the world X (left-drag) or Z (right-drag) part of the move
+				if (moveAxisOnly == 1)
+				{
+					moveAmount = new Vector3(moveAmount.x, 0f, 0f);
+				}
+				else if (moveAxisOnly == 2)
+				{
+					moveAmount = new Vector3(0f, 0f, moveAmount.z);
+				}
 			}
 			moveObjectService.MoveObj(AllSelected, moveAmount);
 		}
@@ -1481,6 +1531,16 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 		{
 			moveObjectService.RotateObj(AllSelected, mapInputToAxis(new Vector3(val.x, val.x, val.x)));
 		}
+	}
+
+	// 2.2: the Rotate box a right-drag on Move XZ / Move Y works like (the same masks as Rotate X / Y / Z).
+	private Vector3 MoveRotateMask()
+	{
+		if (ActiveButtonName.Equals(MOVE_Y))
+		{
+			return new Vector3(0f, -1f, 0f);
+		}
+		return moveRotateZ ? new Vector3(0f, 0f, -1f) : new Vector3(1f, 0f, 0f);
 	}
 
 	private Vector3 mapInputToAxis(Vector3 input)
@@ -1498,7 +1558,11 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 
 	private void CreateUndo(bool relativeRotation)
 	{
-		if (ActiveIsMove())
+		if (moveRotate)
+		{
+			undoRedoService.createUndoForRotation(AllSelected);
+		}
+		else if (ActiveIsMove())
 		{
 			undoRedoService.CreateUndoForMove(AllSelected);
 		}
@@ -1540,12 +1604,38 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 			if (((Selectable)MoveButton).interactable && !Busy && (int)pointerEventData.button != 2)
 			{
 				pointerEventData.useDragThreshold = false;
-				ActiveButtonName = ((Object)MoveButton).name;
+				string name = ((Object)MoveButton).name;
+				// 2.2-b10: Ctrl+drag on a grey Rotate box: all selected orbit the crosshair; Alt+drag: Orbit (around
+				// the first one, or the pinned pivot) - both on that box's world axis, turning along
+				if (name != MOVE_XZ && name != MOVE_Y && (CtrlHeld() || AltHeld()))
+				{
+					bool flag = CtrlHeld();
+					Vector3 val0 = InputButtonMasks[name];
+					int num0 = ((val0.x != 0f) ? 0 : ((val0.y != 0f) ? 1 : 2));
+					rotOrbitSign = ((val0.x + val0.y + val0.z < 0f) ? (-1f) : 1f);
+					Vector3 val1 = ((num0 == 0) ? Vector3.right : ((num0 == 1) ? Vector3.up : Vector3.forward));
+					if (orbitGesture.Begin(AllSelected, flag ? null : orbitPin, true, num0, false, flag, CrosshairPos(), val1))
+					{
+						gestureButton = MoveButton;
+						gestureInput = pointerEventData.button;
+						LockCursor();
+						pressColor(MoveButton);
+					}
+					return;
+				}
+				ActiveButtonName = name;
 				objectDragged = false;
 				screenPlaneMove = !Hs1Settings.LegacyControls && AltHeld();
 				LockCursor();
 				dragRight = (int)pointerEventData.button == 1;
-				if (!ActiveIsMove())
+				moveAxisOnly = ((name == MOVE_XZ && Input.GetKey(KeyCode.Space)) ? (dragRight ? 2 : 1) : 0);
+				moveRotate = dragRight && ActiveIsMove() && moveAxisOnly == 0;
+				moveRotateZ = moveRotate && name == MOVE_XZ && AltHeld();
+				if (moveRotate)
+				{
+					screenPlaneMove = false;
+				}
+				if (!ActiveIsMove() || moveRotate)
 				{
 					// 2.0: a right-drag also moves the objects (around the first one), so both are kept for undo
 					undoRedoService.StoreOldRotation(AllSelected);
@@ -1560,7 +1650,17 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 		}));
 		eventTrigger.triggers.Add(NewEntry(EventTriggerType.Drag, delegate(BaseEventData data)
 		{
-			if (((Selectable)MoveButton).interactable && ActiveButtonName == ((Object)MoveButton).name)
+			if (orbitGesture.Active && (Object)(object)gestureButton == (Object)(object)MoveButton && ((PointerEventData)data).button == gestureInput)
+			{
+				// Ctrl orbits around the crosshair here, so it doesn't slow the drag down
+				Vector2 val2 = ScaledMouse() * rotOrbitSign;
+				if (CtrlHeld() && !Hs1Settings.LegacyControls && Hs1Settings.SlowSpeed > 0.001f)
+				{
+					val2 /= Hs1Settings.SlowSpeed;
+				}
+				orbitGesture.Update(val2, moveObjectService.RotationSpeed);
+			}
+			else if (((Selectable)MoveButton).interactable && ActiveButtonName == ((Object)MoveButton).name)
 			{
 				objectDragged = true;
 				moveSelected(dragRight && !ActiveIsMove());
@@ -1568,6 +1668,10 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 		}));
 		eventTrigger.triggers.Add(NewEntry(EventTriggerType.PointerUp, delegate(BaseEventData data)
 		{
+			if (orbitGesture.Active && (Object)(object)gestureButton == (Object)(object)MoveButton && ((PointerEventData)data).button == gestureInput)
+			{
+				FinishGesture();
+			}
 			if (ActiveButtonName == ((Object)MoveButton).name && (int)((PointerEventData)data).button != 2)
 			{
 				if (objectDragged)
@@ -1576,6 +1680,7 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 				}
 				ActiveButtonName = "";
 				objectDragged = false;
+				moveRotate = false;
 				UnlockCursor();
 			}
 			liftColor(MoveButton);
@@ -2302,6 +2407,8 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 		GameObject val = Object.Instantiate<GameObject>(((Component)template).gameObject);
 		NoGameTranslation(val);
 		((Object)val).name = name;
+		// 2.2-b3: Reset XYZ, the template of many buttons, can be off the window
+		val.SetActive(true);
 		val.transform.SetParent((Transform)movePanel, false);
 		EventTrigger[] components = val.GetComponents<EventTrigger>();
 		foreach (EventTrigger eventTrigger in components)
@@ -2560,6 +2667,23 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 		{
 			TextOn = ((Graphic)text0).color;
 		}
+		// 2.2-b10: every grey text, number and icon on the light panels in the title bar's colour (the title bar's
+		// own signs and the pop-ups keep theirs)
+		Transform transformTitle = ((Transform)movePanel).Find("Panel");
+		Image imageTitle = (((Object)(object)transformTitle != (Object)null) ? ((Component)transformTitle).GetComponent<Image>() : null);
+		Color colorOld = TextOn;
+		if ((Object)(object)imageTitle != (Object)null)
+		{
+			TextOn = new Color(((Graphic)imageTitle).color.r, ((Graphic)imageTitle).color.g, ((Graphic)imageTitle).color.b, 1f);
+			// the arcs are drawn in full colour too (they were 80 %)
+			foreach (Text componentText in ((Component)movePanel).GetComponentsInChildren<Text>(true))
+			{
+				if (((Graphic)componentText).color == colorOld)
+				{
+					((Graphic)componentText).color = TextOn;
+				}
+			}
+		}
 		// ---- 2.0 layout: 4 columns x 7 rows of boxes, a row of small buttons, a line and two sliders ----
 		GrowPanel(PanelHeight - movePanel.sizeDelta.y);
 		FreeRotateButton = Clone(ResetButton, "FreeRotate");
@@ -2762,10 +2886,13 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 			SetVisible(false);
 		});
 		InfoButton = TileButton("Info", parent, UiArt.InfoGlyph, new Vector2(-28.5f, 0f), glyph);
+		// 2.2-b3: pencil = edit layout (Crp.cs)
+		BuildPencil(parent);
 		// 2.1: left-click = pick a button to have it explained (HelpPick.cs), right-click = the info window
 		((UnityEvent)InfoButton.onClick).AddListener((UnityAction)delegate
 		{
-			StartHelp();
+			// 2.2: Alt+click keeps picking, one button after another
+			StartHelp(AltHeld());
 			EventSystem.current.SetSelectedGameObject((GameObject)null);
 		});
 		TriggerOf(InfoButton).triggers.Add(NewEntry(EventTriggerType.PointerClick, delegate(BaseEventData data)
@@ -2796,12 +2923,21 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 		BuildFlyout();
 		BuildBottomRow();
 		BuildTools();
+		// 2.2-b3: C R P in Reset XYZ's place (before the colours, so it is cloned grey and tinted like Reset XYZ)
+		BuildCrp();
+		// 2.2-b7: Copy / Paste / Reset xform, Add to T/L (start in the hidden buttons tray)
+		BuildXformButtons();
 		BuildInfo();
 		BuildToast();
 		BuildOrbitMenu();
+		// 2.2-b10
+		BuildLookMenu();
 		BuildMarker();
 		// colours last, so the boxes cloned from Reset XYZ stay gray
 		Tint(ResetButton, new Color(1f, 0.85f, 0.45f, 1f));
+		Tint(CrpButton, new Color(1f, 0.85f, 0.45f, 1f));
+		Tint(ResetXfButton, new Color(1f, 0.85f, 0.45f, 1f));
+		Tint(AddTlButton, new Color(0.62f, 0.86f, 0.8f, 1f));
 		Tint(Move2CamButton, new Color(0.7f, 0.83f, 0.97f, 1f));
 		// 2.1: explanations (i button) and the horizontal layout
 		BuildHelp();
@@ -3156,17 +3292,23 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 		PlaceSmall(CounterButton, (GridLeft + 201.6f) / 2f, "counter", Translation.T("Counter"), ToggleCounter, 2);
 		PlaceSmall(SelectOppButton, SmallX(4), "selectopp", Translation.T("Select\nOpp."), delegate
 		{
+			// 2.2: Ctrl+click = mirror opposite limb (MirrorLimb.cs)
+			if (CtrlHeld())
+			{
+				MirrorOppositeLimb(SelectOppButton);
+				return;
+			}
 			OppositeSelection(false);
 			// 2.0-b21: pop-up message
 			ShowToast(Translation.T("Opposite side selected"), SelectOppButton);
 		});
-		// Ctrl+click: takes the opposite side out of the selection
+		// 2.2: Ctrl+click = mirror opposite limb, as on Select Opposite; right-click takes the opposite side out of
+		// the selection (Ctrl+click before 2.2)
 		PlaceSmall(AddOppButton, SmallX(5), "addopp", Translation.T("Add\nOpp."), delegate
 		{
 			if (CtrlHeld())
 			{
-				RemoveOpposites();
-				ShowToast(Translation.T("Opposite side removed"), AddOppButton);
+				MirrorOppositeLimb(AddOppButton);
 			}
 			else
 			{
@@ -3174,6 +3316,14 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 				ShowToast(Translation.T("Opposite side added"), AddOppButton);
 			}
 		});
+		TriggerOf(AddOppButton).triggers.Add(NewEntry(EventTriggerType.PointerClick, delegate(BaseEventData data)
+		{
+			if ((int)((PointerEventData)data).button == 1 && ((Selectable)AddOppButton).interactable)
+			{
+				RemoveOpposites();
+				ShowToast(Translation.T("Opposite side removed"), AddOppButton);
+			}
+		}));
 		counterNormal = ((Selectable)CounterButton).colors.normalColor;
 		counterHighlight = ((Selectable)CounterButton).colors.highlightedColor;
 		Image image = NewImage("Line", (Transform)movePanel, null, new Color(0.15f, 0.15f, 0.17f, 0.35f));
@@ -3571,6 +3721,7 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 			return;
 		}
 		infoLegacy = Hs1Settings.LegacyControls;
+		infoSingleClick = Hs1Settings.SingleClickType;
 		List<string> list = new List<string>();
 		if (!infoLegacy)
 		{
@@ -3590,21 +3741,36 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 		list.Add("<" + Translation.T("Middle-click") + ">\n" + Translation.T("released inside a box: resets that axis (Free Rotate and Reset XYZ: all axes)"));
 		// 2.0
 		list.Add("<" + Translation.T("Right drag") + ">\n" + Translation.T("Rotate X / Y / Z (gray boxes): all selected turn around the first one"));
-		list.Add(Key("Ctrl", "Click") + "\n" + Translation.T("on Add Opposite: takes the opposite side out of the selection"));
+		// 2.2
+		list.Add("<" + Translation.T("Right drag") + ">\n" + Translation.T("Move Y: turns the selected characters / items around the Y axis; Move XZ: around the world X axis (Alt+right-drag: Z axis)"));
+		// 2.2-b10
+		list.Add(Key("Space", "Drag") + "\n" + Translation.T("Move XZ: along the X axis only (right-drag: the Z axis only)"));
+		list.Add(Key("Ctrl", "Drag") + "\n" + Translation.T("Rotate X / Y / Z (gray boxes): all selected turn around the crosshair"));
+		list.Add(Key("Alt", "Drag") + "\n" + Translation.T("Rotate X / Y / Z (gray boxes): Orbit around the first one (or the pinned pivot) on that axis"));
+		list.Add("<" + Translation.T("Right-click") + ">\n" + Translation.T("on Add Opposite: takes the opposite side out of the selection"));
 		// 2.1
 		list.Add(Key("Ctrl", "Click") + "\n" + Translation.T("on Reset XYZ: Reset Transform (position 0, rotation 0 and scale 1 for everything selected)"));
+		// 2.2-b5
+		list.Add("<" + Translation.T("Click") + ">\n" + Translation.T("on the pencil: edit mode. Drag the buttons to rearrange them; a button takes the size of the area it is dropped in (small buttons: between two cells = double width); into the tray hides it. Pencil, Esc or Enter: done. Right-click: the hidden buttons tray"));
+		// 2.2-b3
+		list.Add("<" + Translation.T("Click") + ">\n" + Translation.T("on C R P: left-click copies the transform of the driving bone or node (or the first object), right-click pastes it onto everything selected, middle-click resets the transform"));
 		list.Add(Key("Ctrl", "Click") + "\n" + Translation.T("on Counter: mirrors the pose of the selected characters (left and right swapped, like HSPE's Swap Pose; needs HSPE)"));
+		// 2.2
+		list.Add(Key("Ctrl", "Click") + "\n" + Translation.T("on Select Opposite or Add Opposite: mirror opposite limb. The driving bone's limb is copied, mirrored, onto the other side: a hand or finger bone = the hand with its fingers (and its hand pattern); a shoulder or arm bone = shoulder, arm, elbow and wrist; a leg bone = leg, knee, ankle, foot and toes"));
 		list.Add("<" + Translation.T("Left drag") + ">\n" + Translation.T("Scale boxes: the objects parented to the selected ones scale along (right-drag: only the selected)"));
 		list.Add("<Alt+" + Translation.T("Middle-click") + ">\n" + Translation.T("Scale boxes: resets only the selected objects, not the ones parented to them"));
 		list.Add("<" + Translation.T("Orbit") + ">\n" + Translation.T("left-drag: the selected objects travel around the pivot and turn along; right-drag: they keep facing the same way"));
 		list.Add("<Ctrl+" + Translation.T("Click") + " / " + Translation.T("Middle-click") + ">\n" + Translation.T("on Orbit: pins the selected bone, node or object as the pivot (again: releases it); without a pin the first selected object is the pivot"));
 		list.Add("<" + Translation.T("Double-click") + ">\n" + Translation.T("on Orbit (left or right): menu: Local = the pivot's axes, Global = the world's, Crosshair = around the camera's focus point (X and Z follow the camera, level with the ground); X / Y / Z"));
-		list.Add("<" + Translation.T("Double-click") + ">\n" + Translation.T("on a box with a value: type a value for all selected (Enter or a click outside: apply, Esc: cancel, Tab: next line)"));
+		// 2.2: "Click" while Single-click to type a number is on
+		list.Add("<" + Translation.T(infoSingleClick ? "Click" : "Double-click") + ">\n" + Translation.T("on a box with a value: type a value for all selected (Enter or a click outside: apply, Esc: cancel, Tab: next line)"));
 		list.Add(Translation.T("Gaze point selected: the coloured Move row moves it on the world's axes"));
 		list.Add("<" + Translation.T("Wrench") + ">\n" + Translation.T("left-click: the tools menu on the left of the window, right-click: on the right (horizontal window: above / below); the same click again closes it. Drag it by its empty space; close to the window it docks. Each click remembers its own place; middle-click: back to the default places"));
 		list.Add("<" + Translation.T("Right-click") + ">\n" + Translation.T("on the gear: opens the settings under the window (again: closes them)"));
 		// 2.1
 		list.Insert(0, "<i>\n" + Translation.T("left-click, then click a button: explains that button (Esc, Enter or a click elsewhere: cancel); right-click: this window (drag it anywhere; it opens in its usual place again)"));
+		// 2.2
+		list.Insert(1, Key("Alt", "Click") + "\n" + Translation.T("on i: explains one button after another until Esc, Enter or a click elsewhere"));
 		// 2.0-b25: FK & IK tab
 		list.Add("<" + Translation.T("FK & IK") + ">\n" + Translation.T("left box: part on / off; right box: its nodes shown / hidden. Hands: < > or a click on the number (type it) pick a hand pattern; with the FK hand off it shows at once, with the FK hand on the arrow puts it into the FK hand. Animation Ref.: the animation's pose into FK (IK part: the IK handles onto it). IK Mirror / FK Mirror: the pose on screen into the IK handles / into FK. FK & IK: both on at once. Works on all selected characters."));
 		// 2.0-b23: Copy/Paste tab
@@ -3618,7 +3784,7 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 		list.Add("<" + Translation.T("Anim") + ">\n" + Translation.T("left-drag: play the animation back and forth; right-drag: animation speed (all selected characters, 0 to 3); middle-click: restart the animation; double-click: type a speed"));
 		// 2.0-b14: camera boxes
 		list.Add("<" + Translation.T("Tilt") + " / " + Translation.T("FOV") + ">\n" + Translation.T("drag: rolls the camera / widens (right) or narrows (left) the view; middle-click: level again / the game's default view angle"));
-		list.Add("<" + Translation.T("Look / Walk") + ">\n" + Translation.T("left-drag: look around from where the camera stands; right-drag: walk (up / down = forward / back, left / right = sideways); Alt+right-drag: fly where the camera looks. The focus point stays where it is (F still centres the selected object), or comes along with \"Move crosshair on look around or walk\" in the settings."));
+		list.Add("<" + Translation.T("Look / Walk") + ">\n" + Translation.T("left-drag: look around from where the camera stands; right-drag: walk (up / down = forward / back, left / right = sideways); Alt+right-drag: fly where the camera looks. The focus point stays where it is (F still centres the selected object), or comes along with \"Move crosshair\" in the box's menu (double-click)."));
 		list.Add("<" + Translation.T("Middle-click") + ">\n" + Translation.T("on Look / Walk: turns the camera, where it stands, to face its focus point again"));
 		list.Add("<" + Translation.T("Click") + ">\n" + Translation.T("near another selected node: makes it the driving node (yellow ring)"));
 		list.Add(Key("Shift", "Click") + "\n" + Translation.T("on a node: adds it to the selection or takes it out"));
@@ -3698,60 +3864,96 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 			((Graphic)component2).color = new Color(0.713f, 0.713f, 0.713f, PanelAlpha);
 		}
 		((Graphic)component2).raycastTarget = true;
-		float num = 7f;
-		// 2.0-b33: Legacy controls style first
+		// 2.2-b8: an "Options" heading (the window is dragged by its empty space), one line per option, evenly
+		// spaced; the options that depend on the one above them are indented
+		Text text = NewText("Heading", (Transform)val, Translation.T("Options"), 15, (TextAnchor)4);
+		text.fontStyle = (FontStyle)1;
+		((Graphic)text).raycastTarget = false;
+		RectTransform rectTransform = ((Graphic)text).rectTransform;
+		rectTransform.anchorMin = new Vector2(0f, 1f);
+		rectTransform.anchorMax = new Vector2(1f, 1f);
+		rectTransform.pivot = new Vector2(0.5f, 1f);
+		rectTransform.anchoredPosition = new Vector2(0f, -4f);
+		rectTransform.sizeDelta = new Vector2(0f, 20f);
+		// 2.2-b9: an X at the top right, as on the tools menu
+		flyoutCloseButton = IconButton("CloseOptions", (Transform)val, UiArt.Cross, new Vector2(0f, 1f), new Vector2(VerticalWidth - 14f, -14f), 15f);
+		SmallIconColours(flyoutCloseButton);
+		Tint(flyoutCloseButton, GizmoOff);
+		((UnityEvent)flyoutCloseButton.onClick).AddListener((UnityAction)delegate
+		{
+			SetFlyout(false);
+			EventSystem.current.SetSelectedGameObject((GameObject)null);
+		});
+		float num = 26f;
 		legacyRow = CheckBox(val, Translation.T("Legacy controls style"), num, Hs1Settings.LegacyControls, delegate(bool v)
 		{
 			Hs1Settings.LegacyControls = v;
 			Hs1Settings.Save("legacyControlsStyle", v);
-		});
-		num += 22f;
+		}, 0f);
+		num += legacyRow.height + 1f;
 		hingeRow = CheckBox(val, Translation.T("Joint hinge"), num, Hs1Settings.HingeLock, delegate(bool v)
 		{
 			Hs1Settings.HingeLock = v;
 			Hs1Settings.Save("jointHinge", v);
 			UpdateCheckEnabled();
-		});
-		num += 22f;
+		}, 0f);
+		num += hingeRow.height + 1f;
 		limitsRow = CheckBox(val, Translation.T("Joint rotation limits"), num, Hs1Settings.JointLimits, delegate(bool v)
 		{
 			Hs1Settings.JointLimits = v;
 			Hs1Settings.Save("jointRotationLimits", v);
-		});
-		// 2.0-b17: two lines high (the label is long)
-		num += 22f;
-		crosshairRow = CheckBox(val, Translation.T("Move crosshair on look around or walk"), num, Hs1Settings.MoveCrosshair, delegate(bool v)
+		}, 16f);
+		num += limitsRow.height + 1f;
+		// 2.2-b10: Move crosshair on look/walk moved to the Look / Walk box's menu (double-click)
+		driverCircleRow = CheckBox(val, Translation.T("Driving node circle"), num, Hs1Settings.DriverCircle, delegate(bool v)
 		{
-			Hs1Settings.MoveCrosshair = v;
-			Hs1Settings.Save("moveCrosshairOnLookWalk", v);
-		});
-		RectTransform component3 = ((Component)crosshairRow.button).GetComponent<RectTransform>();
-		component3.sizeDelta = new Vector2(component3.sizeDelta.x, 36f);
-		num += 14f;
-		// 2.1: the main window in two rows (Layout.cs)
-		num += 22f;
+			Hs1Settings.DriverCircle = v;
+			Hs1Settings.Save("drivingNodeCircle", v);
+		}, 0f);
+		num += driverCircleRow.height + 1f;
+		singleClickRow = CheckBox(val, Translation.T("Single-click to type"), num, Hs1Settings.SingleClickType, delegate(bool v)
+		{
+			Hs1Settings.SingleClickType = v;
+			Hs1Settings.Save("singleClickToType", v);
+		}, 0f);
+		num += singleClickRow.height + 1f;
 		horizontalRow = CheckBox(val, Translation.T("Horizontal window"), num, Hs1Settings.Horizontal, delegate(bool v)
 		{
 			Hs1Settings.Horizontal = v;
 			Hs1Settings.Save("horizontalWindow", v);
+			UpdateCheckEnabled();
 			SetHorizontal(v);
-		});
-		// 2.0: the Size and Speed sliders moved to the bottom of the window
-		num += 22f + 5f;
+		}, 0f);
+		num += horizontalRow.height + 1f;
+		// 2.2-b10: Compact window, for both layouts
+		compactRow = CheckBox(val, Translation.T("Compact window"), num, Hs1Settings.Compact, delegate(bool v)
+		{
+			SetCompact(v);
+		}, 0f);
+		num += compactRow.height + 1f + 4f;
 		flyoutHeight = num;
 		UpdateCheckEnabled();
 		SetFlyout(false);
 	}
 
-	private CheckRow CheckBox(RectTransform parent, string text, float top, bool value, Action<bool> changed)
+	// 2.2-b8: indent >= 0: a settings row (narrower margins, one line; indent = how far an option that depends on
+	// the one above it is moved in); -1: the tools menu's rows as before
+	private CheckRow CheckBox(RectTransform parent, string text, float top, bool value, Action<bool> changed, float indent = -1f)
 	{
+		bool flag = indent >= 0f;
+		float num = (flag ? (10f + indent) : 9f);
 		CheckRow row = new CheckRow();
+		// 2.2-b9: settings rows can have several lines (a "\n" in the label); the box stays level with the first
+		int num2 = (flag ? text.Split('\n').Length : 1);
+		row.height = 21f + 16f * (float)(num2 - 1);
+		Vector2 anchor = (flag ? new Vector2(0f, 1f) : new Vector2(0f, 0.5f));
+		Vector2 pos = (flag ? new Vector2(num, -10.5f) : new Vector2(num, 0f));
 		RectTransform val = NewRect("Check", (Transform)parent, typeof(CanvasRenderer), typeof(Image), typeof(Button));
 		val.anchorMin = new Vector2(0f, 1f);
 		val.anchorMax = new Vector2(1f, 1f);
 		val.pivot = new Vector2(0.5f, 1f);
 		val.anchoredPosition = new Vector2(0f, 0f - top);
-		val.sizeDelta = new Vector2(-14f, 21f);
+		val.sizeDelta = new Vector2(flag ? (-6f) : (-14f), row.height);
 		Image component = ((Component)val).GetComponent<Image>();
 		((Graphic)component).color = new Color(1f, 1f, 1f, 0f);
 		((Graphic)component).raycastTarget = true;
@@ -3761,15 +3963,21 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 		navigation.mode = (Navigation.Mode)0;
 		((Selectable)row.button).navigation = navigation;
 		row.box = NewImage("Box", (Transform)val, UiArt.Box, Color.white);
-		SetRect(((Graphic)row.box).rectTransform, new Vector2(0f, 0.5f), new Vector2(9f, 0f), new Vector2(16f, 16f));
-		row.tick = NewImage("Tick", (Transform)val, UiArt.Tick, new Color(0.18f, 0.18f, 0.2f, 1f));
-		SetRect(((Graphic)row.tick).rectTransform, new Vector2(0f, 0.5f), new Vector2(9f, 0f), new Vector2(14f, 14f));
-		row.label = NewText("Label", (Transform)val, text, 14, (TextAnchor)3);
+		SetRect(((Graphic)row.box).rectTransform, anchor, pos, new Vector2(16f, 16f));
+		row.tick = NewImage("Tick", (Transform)val, UiArt.Tick, TextOn);
+		SetRect(((Graphic)row.tick).rectTransform, anchor, pos, new Vector2(14f, 14f));
+		row.label = NewText("Label", (Transform)val, text, 14, (TextAnchor)(flag ? 0 : 3));
 		RectTransform rectTransform = ((Graphic)row.label).rectTransform;
 		rectTransform.anchorMin = new Vector2(0f, 0f);
 		rectTransform.anchorMax = new Vector2(1f, 1f);
-		rectTransform.offsetMin = new Vector2(24f, 0f);
-		rectTransform.offsetMax = new Vector2(0f, 0f);
+		rectTransform.offsetMin = new Vector2(flag ? (23f + indent) : 24f, 0f);
+		rectTransform.offsetMax = new Vector2(0f, flag ? (-2.5f) : 0f);
+		// lines as written: a label a little longer than the row may reach into the margin
+		if (flag)
+		{
+			row.label.horizontalOverflow = (HorizontalWrapMode)1;
+			row.label.resizeTextForBestFit = false;
+		}
 		row.value = value;
 		((Behaviour)row.tick).enabled = value;
 		((UnityEvent)row.button.onClick).AddListener((UnityAction)delegate
@@ -3788,15 +3996,19 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 	// Joint rotation limits only works while Joint hinge is on.
 	private void UpdateCheckEnabled()
 	{
-		if (limitsRow != null)
+		EnableRow(limitsRow, Hs1Settings.HingeLock);
+
+	}
+
+	private void EnableRow(CheckRow row, bool on)
+	{
+		if (row != null)
 		{
-			bool hingeLock = Hs1Settings.HingeLock;
-			limitsRow.enabled = hingeLock;
-			((Selectable)limitsRow.button).interactable = hingeLock;
-			((Graphic)limitsRow.label).color = (hingeLock ? TextOn : TextOff);
-			Color color = (hingeLock ? Color.white : new Color(1f, 1f, 1f, 0.45f));
-			((Graphic)limitsRow.box).color = color;
-			((Graphic)limitsRow.tick).color = new Color(0.18f, 0.18f, 0.2f, hingeLock ? 1f : 0.45f);
+			row.enabled = on;
+			((Selectable)row.button).interactable = on;
+			((Graphic)row.label).color = (on ? TextOn : TextOff);
+			((Graphic)row.box).color = (on ? Color.white : new Color(1f, 1f, 1f, 0.45f));
+			((Graphic)row.tick).color = new Color(TextOn.r, TextOn.g, TextOn.b, on ? 1f : 0.45f);
 		}
 	}
 
@@ -3823,6 +4035,8 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 			if ((Object)(object)val3 != (Object)null)
 			{
 				val3.sizeDelta = new Vector2(10f, 0f);
+				// 2.2-b7: back from the compact window's upright slider
+				CrossAxis(val3, false);
 			}
 		}
 		RectTransform val4 = (RectTransform)transform.Find("Handle Slide Area");
@@ -3836,6 +4050,7 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 			if ((Object)(object)val5 != (Object)null)
 			{
 				val5.sizeDelta = new Vector2(20f, 0f);
+				CrossAxis(val5, false);
 			}
 		}
 	}
@@ -3878,7 +4093,7 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 		MakeHorizontal(slider);
 		Button button = IconButton("ResetSlider", (Transform)parent, Icons.Get("reset") ?? UiArt.Reset, new Vector2(1f, 1f), new Vector2(-17f, 0f - top - 11f), 17f);
 		ColorBlock colors = ((Selectable)button).colors;
-		colors.normalColor = new Color(0.3f, 0.3f, 0.32f, 1f);
+		colors.normalColor = TextOn;
 		colors.highlightedColor = new Color(0.12f, 0.12f, 0.14f, 1f);
 		colors.pressedColor = new Color(0.55f, 0.55f, 0.58f, 1f);
 		((Selectable)button).colors = colors;
@@ -3887,11 +4102,29 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 			slider.value = defaultValue();
 			EventSystem.current.SetSelectedGameObject((GameObject)null);
 		});
+		// 2.2-b3: middle-click on the slider resets it too (the compact window has no reset buttons)
+		EventTrigger sliderTrigger = ((Component)slider).gameObject.GetComponent<EventTrigger>() ?? ((Component)slider).gameObject.AddComponent<EventTrigger>();
+		if (sliderTrigger.triggers == null)
+		{
+			sliderTrigger.triggers = new List<EventTrigger.Entry>();
+		}
+		sliderTrigger.triggers.Add(NewEntry(EventTriggerType.PointerDown, delegate(BaseEventData data)
+		{
+			if ((int)((PointerEventData)data).button == 2)
+			{
+				slider.value = defaultValue();
+			}
+		}));
 		return new RectTransform[3] { rectTransform0, val2, (RectTransform)((Component)button).transform };
 	}
 
 	private void SetFlyout(bool open)
 	{
+		// 2.2-b6: opens in its usual place again
+		if (open)
+		{
+			flyoutMoved = false;
+		}
 		flyoutOpen = open;
 		if ((Object)(object)flyout != (Object)null)
 		{
@@ -3913,6 +4146,11 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 	private void PlaceFlyout()
 	{
 		if ((Object)(object)flyout == (Object)null)
+		{
+			return;
+		}
+		// 2.2-b6: dragged somewhere by the user
+		if (PlaceMovedFlyout())
 		{
 			return;
 		}
@@ -3956,7 +4194,7 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 		if ((Object)(object)deco != (Object)null)
 		{
 			Color color = ((Graphic)val).color;
-			Image image = NewImage("Arcs", ((Component)b).transform, deco, new Color(color.r, color.g, color.b, color.a * 0.8f));
+			Image image = NewImage("Arcs", ((Component)b).transform, deco, new Color(color.r, color.g, color.b, color.a));
 			// 2.0-b13: the scale arrows reach into the corners of the box
 			bool flag = (Object)(object)deco != (Object)(object)UiArt.Arcs;
 			image.preserveAspect = flag;
@@ -3981,7 +4219,7 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 		((Graphic)text).color = ((Graphic)val).color;
 		SetRect(((Graphic)text).rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0f, -9f), new Vector2(20f, 18f));
 		Color color = ((Graphic)val).color;
-		Image image = NewImage("Arcs", ((Component)b).transform, UiArt.Arcs, new Color(color.r, color.g, color.b, color.a * 0.8f));
+		Image image = NewImage("Arcs", ((Component)b).transform, UiArt.Arcs, new Color(color.r, color.g, color.b, color.a));
 		SetRect(((Graphic)image).rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0f, -9f), new Vector2(36f, 20f));
 		AddExtra(b, (Graphic)(object)image);
 		// 2.0-b7: the pinned pivot's name shows here (the dot and arcs are hidden then)
@@ -4032,11 +4270,13 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 		rectTransform.anchorMin = new Vector2(0f, 1f);
 		rectTransform.anchorMax = new Vector2(1f, 1f);
 		rectTransform.pivot = new Vector2(0.5f, 0.5f);
-		rectTransform.anchoredPosition = new Vector2(0f, -27.5f);
+		rectTransform.anchoredPosition = new Vector2(0f, -26.5f);
 		rectTransform.sizeDelta = new Vector2(-12f, 1f);
 		// 2.0-b23: clipboard slots, Bones, Character, Object, Global Alignment, Reset Transform
 		BuildClipboard(clipPage);
 		BuildFkIk(fkPage);
+		// 2.2-b3: handle buttons and close X at the bottom, on both tabs
+		BuildToolsBottomRow(val);
 		// 2.1: dragged by its empty space, docks to the window
 		InitToolsDrag();
 		// 2.1: the settings are drawn over the tools menu (the info window, pop-ups and input boxes come later still)
@@ -4088,11 +4328,16 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 		((Component)toast).gameObject.SetActive(false);
 	}
 
-	private void ShowToast(string message, Button near)
+	private void ShowToast(string message, Button near, float seconds = 1.35f)
 	{
 		if ((Object)(object)toast == (Object)null || (Object)(object)toastText == (Object)null)
 		{
 			return;
+		}
+		// 2.2-b8: back from the help layer (StartHelp puts its hint over the blue outlines)
+		if ((Object)(object)((Transform)toast).parent != (Object)(object)movePanel)
+		{
+			((Transform)toast).SetParent((Transform)movePanel, false);
 		}
 		toastText.text = message;
 		((Component)toast).gameObject.SetActive(true);
@@ -4134,7 +4379,7 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 		// 2.1: one more line, 16 units taller
 		float num4 = 22f + 16f * (float)(message.Split('\n').Length - 1);
 		toast.sizeDelta = new Vector2(num, num4);
-		toastUntil = Time.unscaledTime + 1.35f;
+		toastUntil = Time.unscaledTime + seconds;
 		// 2.1: at the top of the screen (a button in the title bar or the horizontal window's upper row): under the button
 		Vector3[] array2 = new Vector3[4];
 		toast.GetWorldCorners(array2);
@@ -4158,6 +4403,10 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 		if ((Object)(object)toast != (Object)null)
 		{
 			((Component)toast).gameObject.SetActive(false);
+			if ((Object)(object)((Transform)toast).parent != (Object)(object)movePanel)
+			{
+				((Transform)toast).SetParent((Transform)movePanel, false);
+			}
 		}
 	}
 
@@ -4669,9 +4918,9 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 	}
 
 	// A clickable area in the menu (top-left corner at pos, measured from the menu's top-left).
-	private RectTransform MenuButton(Vector2 pos, Vector2 size, Action onClick)
+	private RectTransform MenuButton(Vector2 pos, Vector2 size, Action onClick, RectTransform menu = null)
 	{
-		RectTransform rectTransform = NewRect("Option", (Transform)orbitMenu, typeof(CanvasRenderer), typeof(Image), typeof(Button));
+		RectTransform rectTransform = NewRect("Option", (Transform)(menu ?? orbitMenu), typeof(CanvasRenderer), typeof(Image), typeof(Button));
 		rectTransform.anchorMin = new Vector2(0f, 1f);
 		rectTransform.anchorMax = new Vector2(0f, 1f);
 		rectTransform.pivot = new Vector2(0f, 0.5f);
@@ -4715,6 +4964,10 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 		if ((Object)(object)orbitMenu == (Object)null)
 		{
 			return;
+		}
+		if (open)
+		{
+			SetLookMenu(false);
 		}
 		if (!open)
 		{
@@ -4772,6 +5025,7 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 		}
 		else if (Input.GetKeyDown(KeyCode.Escape))
 		{
+			inputGuardUntil = Time.frameCount + 10;
 			CloseOrbitMenu(false);
 		}
 		else if (Input.GetMouseButtonDown(0) || Input.GetMouseButtonDown(1) || Input.GetMouseButtonDown(2))
@@ -4918,7 +5172,8 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 			}
 			return;
 		}
-		GuideObject guideObject = (IsVisible ? Driver() : null);
+		// 2.2-b10: Options > Driving node circle off hides it
+		GuideObject guideObject = ((IsVisible && Hs1Settings.DriverCircle) ? Driver() : null);
 		Camera main = SceneCamera();
 		bool flag = (Object)(object)guideObject != (Object)null && (Object)(object)guideObject.transformTarget != (Object)null && (Object)(object)main != (Object)null && GuideShown(guideObject);
 		// 2.0-b21: why the ring stays hidden while there is a driving node (Unity 6 / StudioNeoModern), once each
@@ -5168,7 +5423,8 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 		value = 0f;
 		try
 		{
-			return ModPrefs.HasKey(Hs1Settings.Section, key) && float.TryParse(ModPrefs.GetString(Hs1Settings.Section, key, "", false), NumberStyles.Float, CultureInfo.InvariantCulture, out value);
+			// 2.2-b8: window.ini (UiStore)
+			return UiStore.Has(key) && float.TryParse(UiStore.Get(key), NumberStyles.Float, CultureInfo.InvariantCulture, out value);
 		}
 		catch (Exception)
 		{
@@ -5196,8 +5452,8 @@ internal partial class MoveCtrlWindow : MonoBehaviour
 		try
 		{
 			// 2.1: the horizontal window has its own place
-			ModPrefs.SetString(Hs1Settings.Section, LayoutKey("windowLeft"), InvText(screenPlace.x));
-			ModPrefs.SetString(Hs1Settings.Section, LayoutKey("windowTop"), InvText(screenPlace.y));
+			UiStore.Set(LayoutKey("windowLeft"), InvText(screenPlace.x));
+			UiStore.Set(LayoutKey("windowTop"), InvText(screenPlace.y));
 		}
 		catch (Exception ex)
 		{

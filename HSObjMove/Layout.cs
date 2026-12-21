@@ -58,6 +58,9 @@ internal partial class MoveCtrlWindow
 
 	private Text titleText;
 
+	// 2.2-b3: the vertical window's title (the horizontal one shows "Move")
+	private string titleFull = "Move Controller";
+
 	private readonly Button[] mainGizmoButtons = new Button[3];
 
 	private bool shrunk;
@@ -121,6 +124,9 @@ internal partial class MoveCtrlWindow
 		if ((Object)(object)titleText != (Object)null)
 		{
 			titleSize = titleText.fontSize;
+			// 2.2-b4: "Move" in both layouts, centred
+			titleText.text = "Move";
+			titleFull = titleText.text;
 		}
 		foreach (Button button in new Button[28]
 		{
@@ -136,6 +142,9 @@ internal partial class MoveCtrlWindow
 		Note((RectTransform)((Component)ToolsButton).transform);
 		Note((RectTransform)((Component)InfoButton).transform);
 		Note((RectTransform)((Component)CloseButton).transform);
+		// 2.2-b3
+		Note((RectTransform)((Component)CrpButton).transform);
+		Note((RectTransform)((Component)PencilButton).transform);
 		Note(titleBar);
 		Note(((Object)(object)titleText != (Object)null) ? ((Graphic)titleText).rectTransform : null);
 		Note(orbitMenu);
@@ -148,9 +157,15 @@ internal partial class MoveCtrlWindow
 			Note(item2);
 		}
 		LoadToolsPlaces();
+		// 2.2-b5: customizable layouts (EditLayout.cs), set up while the window is still in its built vertical state
+		InitEditLayout();
 		if (Hs1Settings.Horizontal)
 		{
 			ApplyLayout(true);
+		}
+		else
+		{
+			PlaceAll();
 		}
 	}
 
@@ -211,6 +226,7 @@ internal partial class MoveCtrlWindow
 			if ((Object)(object)titleText != (Object)null)
 			{
 				titleText.fontSize = titleSize;
+				titleText.text = titleFull;
 			}
 			foreach (Button button in mainGizmoButtons)
 			{
@@ -220,11 +236,13 @@ internal partial class MoveCtrlWindow
 				}
 			}
 			SetPanelSize(VerticalWidth, PanelHeight);
+			// 2.2-b5: the user's layout
+			PlaceAll();
 			return;
 		}
 		// upper row, then lower row
 		HBox(Move2CamButton, 0, 0);
-		HBox(ResetButton, 0, 1);
+		HBox(CrpButton, 0, 1);
 		HBox(TiltButton, 1, 0);
 		HBox(AnimControlButton, 1, 1);
 		HBox(FovButton, 2, 0);
@@ -252,7 +270,7 @@ internal partial class MoveCtrlWindow
 		HSmall(AddOppButton, 1, 1);
 		HSmall(CopyCamButton, 0, 2);
 		HSmall(PasteCamButton, 1, 2);
-		// title bar: X, i, title, wrench, gear
+		// title bar: X, i, title, pencil, wrench, gear
 		float num = HLeftWidth - 4f;
 		if ((Object)(object)titleBar != (Object)null)
 		{
@@ -261,12 +279,15 @@ internal partial class MoveCtrlWindow
 		if ((Object)(object)titleText != (Object)null)
 		{
 			titleText.fontSize = 13;
+			// 2.2-b3: the pencil leaves room for a short title only
+			titleText.text = "Move";
 			SetRect(((Graphic)titleText).rectTransform, new Vector2(0f, 1f), new Vector2(GridLeft + num / 2f, -19.9f), new Vector2(num, 30f));
 		}
 		TitleButton(CloseButton, 0f, 10f);
 		TitleButton(InfoButton, 0f, 27f);
 		TitleButton(ToolsButton, 1f, -27f);
 		TitleButton(GearButton, 1f, -10f);
+		TitleButton(PencilButton, 1f, -44f);
 		// sliders and, centred under them, the game's handle buttons
 		HSlider(speedRow, 34.5f);
 		HSlider(sizeRow, 56.5f);
@@ -281,6 +302,8 @@ internal partial class MoveCtrlWindow
 		Vector2 anchoredPosition = ((RectTransform)((Component)OrbitButton).transform).anchoredPosition;
 		orbitMenu.anchoredPosition = new Vector2(anchoredPosition.x - 25f, 0f - HHeight / 2f);
 		SetPanelSize(HWidth, HHeight);
+		// 2.2-b5: the user's layout
+		PlaceAll();
 	}
 
 	// Built while the Reset box they are copies of is still grey (from BuildBottomRow).
@@ -288,7 +311,8 @@ internal partial class MoveCtrlWindow
 	{
 		for (int i = 0; i < 3; i++)
 		{
-			mainGizmoButtons[i] = GizmoButton((Transform)movePanel, i, HSliderCenter + 34f * (float)(i - 1), 83.5f);
+			// 2.2-b3: small icons (Crp.cs)
+			mainGizmoButtons[i] = SmallGizmo((Transform)movePanel, i, HSliderCenter + 26f * (float)(i - 1), 83f);
 			((Component)mainGizmoButtons[i]).gameObject.SetActive(false);
 		}
 	}
@@ -377,10 +401,11 @@ internal partial class MoveCtrlWindow
 		{
 			return 0f;
 		}
-		Vector3[] array = new Vector3[4];
-		((RectTransform)((Component)GearButton).transform).GetWorldCorners(array);
 		float num = Mathf.Max(0.01f, ((Transform)movePanel).lossyScale.x);
-		float num2 = (array[0].x - window[0].x) / num;
+		// 2.2-b11: where the gear's left edge is in the full horizontal window (title bar's right end - 10 = the
+		// gear's centre), 10 further right; the compact window opens it in the same place (away from the game's
+		// icons at the screen's left edge)
+		float num2 = GridLeft + HLeftWidth - 4f - 10f - ((RectTransform)((Component)GearButton).transform).rect.width / 2f + 10f;
 		float num3 = ((float)Screen.width - window[0].x) / num - VerticalWidth;
 		return Mathf.Max(0f, Mathf.Min(num2, num3));
 	}
@@ -416,7 +441,7 @@ internal partial class MoveCtrlWindow
 		{
 			return;
 		}
-		if (infoLegacy != Hs1Settings.LegacyControls)
+		if (infoLegacy != Hs1Settings.LegacyControls || infoSingleClick != Hs1Settings.SingleClickType)
 		{
 			FillInfo();
 		}
@@ -567,7 +592,7 @@ internal partial class MoveCtrlWindow
 				ToolsPlace toolsPlace = null;
 				try
 				{
-					toolsPlace = ReadToolsPlace(ModPrefs.GetString(Hs1Settings.Section, ToolsPlaceKey(i == 1, j == 1), "", false));
+					toolsPlace = ReadToolsPlace(UiStore.Get(ToolsPlaceKey(i == 1, j == 1)));
 				}
 				catch (Exception)
 				{
@@ -610,16 +635,28 @@ internal partial class MoveCtrlWindow
 
 	private void SaveToolsPlace()
 	{
-		ToolsPlace currentToolsPlace = CurrentToolsPlace;
-		string text = ((currentToolsPlace.side == SideFree) ? ("free " + InvText(currentToolsPlace.screen.x) + " " + InvText(currentToolsPlace.screen.y)) : (SideNames[currentToolsPlace.side] + " " + AlignNames[currentToolsPlace.align] + " " + InvText(currentToolsPlace.offset)));
+		string text = ToolsPlaceText(CurrentToolsPlace);
 		try
 		{
-			ModPrefs.SetString(Hs1Settings.Section, ToolsPlaceKey(horizontal, !toolsForceLeft), text);
+			// 2.2-b8: window.ini (UiStore); the default place is not written
+			if (text == ToolsPlaceText(DefaultToolsPlace(horizontal, !toolsForceLeft)))
+			{
+				UiStore.Remove(ToolsPlaceKey(horizontal, !toolsForceLeft));
+			}
+			else
+			{
+				UiStore.Set(ToolsPlaceKey(horizontal, !toolsForceLeft), text);
+			}
 		}
 		catch (Exception ex)
 		{
 			Debug.LogWarning((object)("[MoveController] could not save the tools menu's place: " + ex.Message));
 		}
+	}
+
+	private static string ToolsPlaceText(ToolsPlace p)
+	{
+		return (p.side == SideFree) ? ("free " + InvText(p.screen.x) + " " + InvText(p.screen.y)) : (SideNames[p.side] + " " + AlignNames[p.align] + " " + InvText(p.offset));
 	}
 
 	// Middle-click on the wrench: both places of this layout as they were at first, and the menu open.

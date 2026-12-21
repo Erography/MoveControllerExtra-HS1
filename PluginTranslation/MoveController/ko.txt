@@ -1,4 +1,4 @@
-﻿# Move Controller Extra - Korean translation of the window labels (plugin version 2.1)
+﻿# Move Controller Extra - Korean translation of the window labels (plugin version 2.2)
 #
 # Put this file in Plugins\PluginTranslation\MoveController and restart the game. It is used automatically
 # when Windows is set to this language, or when modprefs.ini [MoveController] has language = ko.
@@ -44,19 +44,24 @@ Opposite side removed = 반대쪽 제외됨
 Pose mirrored = 포즈를 좌우 반전함
 Mirroring the pose needs HSPE = 포즈 좌우 반전에는 HSPE가 필요함
 Select a character to mirror its pose = 좌우 반전할 캐릭터를 선택하세요
+Opposite limb mirrored = 반대쪽 팔다리에 반전 복사함
+Select an FK bone of a hand, arm or leg = 손, 팔 또는 다리의 FK 본을 선택하세요
 
 # Settings
 Legacy controls style = 기존 조작 방식
 Joint hinge = 관절 힌지
 Joint rotation limits = 관절 회전 제한
-Move crosshair on look around or walk = 둘러보기/걷기 때 주시점도 이동
+Closes the options (the gear opens them again). = 옵션을 닫음 (톱니바퀴로 다시 열림).
 Horizontal window = 가로형 창
+Single-click to type = 한 번 클릭으로 입력
+Options = 옵션
 Size = 크기
 Speed = 속도
 
 # Tools menu (wrench)
 Copy/Paste = 복사/붙여넣기
 FK & IK = FK & IK
+Kinematics = 키네마틱스
 
 # Copy/Paste tab
 Clipboard Slots = 클립보드 슬롯
@@ -116,6 +121,24 @@ Pose copied to FK = 포즈를 FK에 복사함
 Animation pose copied to FK = 애니메이션 포즈를 FK에 복사함
 IK handles moved to the animation pose = IK 핸들을 애니메이션 포즈에 맞춤
 Hand pattern copied to FK = 손 패턴을 FK에 복사함
+Transform copied = 트랜스폼 복사됨
+Transform pasted = 트랜스폼 붙여넣음
+Copy a transform first (left-click) = 먼저 트랜스폼을 복사하세요 (왼쪽 클릭)
+Hidden buttons = 숨긴 버튼
+Drag buttons here to hide them = 버튼을 여기로 끌면 숨겨짐
+Default layout = 기본 배치
+Default layout restored = 기본 배치로 되돌림
+Copy\nxform = 복사\nxform
+Paste\nxform = 붙이기\nxform
+Reset\nxform = 리셋\nxform
+Add to\nT/L = T/L에\n추가
+Drag the buttons to rearrange them. Pencil, Esc or Enter: done = 버튼을 끌어서 재배치. 연필, Esc 또는 Enter: 완료
+Right-click or wheel: upright / side by side = 오른쪽 클릭 또는 휠: 세로 / 가로
+Add to Timeline = Timeline에 추가
+Needs Timeline 2.1.0 or newer = Timeline 2.1.0 이상 필요
+Select bones, IK nodes, characters or items first = 먼저 본, IK 노드, 캐릭터 또는 아이템을 선택하세요
+Already in Timeline (or Timeline isn't ready) = 이미 Timeline에 있음 (또는 Timeline 준비 안 됨)
+Added to Timeline: {0} of {1} = Timeline에 추가: {1}개 중 {0}개
 
 # Info window: mouse buttons and names
 Drag = 드래그
@@ -140,9 +163,16 @@ FK boxes and Free Rotate: roll = FK 상자와 자유 회전: 롤
 turns Counter opposite on/off for that drag = 그 드래그 동안 「반대쪽 역방향」 켜기/끄기
 released inside a box: resets that axis (Free Rotate and Reset XYZ: all axes) = 상자 안에서 놓기: 그 축 재설정 (자유 회전과 XYZ 재설정: 모든 축)
 Rotate X / Y / Z (gray boxes): all selected turn around the first one = 회전 X / Y / Z (회색 상자): 선택한 모든 것이 첫 번째 것을 중심으로 회전
+Move Y: turns the selected characters / items around the Y axis; Move XZ: around the world X axis (Alt+right-drag: Z axis) = Y 이동: 선택한 캐릭터/아이템을 Y축 주위로 회전; XZ 이동: 월드 X축 주위 (Alt+오른쪽 드래그: Z축)
+Move XZ: along the X axis only (right-drag: the Z axis only) = XZ 이동: X축 방향으로만 (오른쪽 드래그: Z축 방향으로만)
+Rotate X / Y / Z (gray boxes): all selected turn around the crosshair = X / Y / Z 회전 (회색 상자): 선택한 모든 것이 주시점 주위로 회전
+Rotate X / Y / Z (gray boxes): Orbit around the first one (or the pinned pivot) on that axis = X / Y / Z 회전 (회색 상자): 그 축으로 첫 번째 것 (또는 고정한 중심) 주위를 공전
 on Add Opposite: takes the opposite side out of the selection = 「반대쪽 추가」 위: 반대쪽을 선택에서 제외
 on Reset XYZ: Reset Transform (position 0, rotation 0 and scale 1 for everything selected) = 「XYZ 리셋」 위: 트랜스폼 초기화 (선택한 모든 것의 위치 0, 회전 0, 스케일 1)
 on Counter: mirrors the pose of the selected characters (left and right swapped, like HSPE's Swap Pose; needs HSPE) = 「역방향」 위: 선택한 캐릭터의 포즈를 좌우 반전 (HSPE의 Swap Pose와 같음; HSPE 필요)
+on the pencil: edit mode. Drag the buttons to rearrange them; a button takes the size of the area it is dropped in (small buttons: between two cells = double width); into the tray hides it. Pencil, Esc or Enter: done. Right-click: the hidden buttons tray = 연필 위: 편집 모드. 버튼을 끌어서 재배치; 버튼은 놓은 영역의 크기가 됨 (작은 버튼: 두 칸 사이 = 두 배 너비); 트레이에 넣으면 숨겨짐. 연필, Esc 또는 Enter: 완료. 오른쪽 클릭: 숨긴 버튼 트레이
+on C R P: left-click copies the transform of the driving bone or node (or the first object), right-click pastes it onto everything selected, middle-click resets the transform = C R P 위: 왼쪽 클릭은 주도 본이나 노드 (또는 첫 오브젝트)의 트랜스폼 복사, 오른쪽 클릭은 선택한 모든 것에 붙여넣기, 가운데 클릭은 트랜스폼 초기화
+on Select Opposite or Add Opposite: mirror opposite limb. The driving bone's limb is copied, mirrored, onto the other side: a hand or finger bone = the hand with its fingers (and its hand pattern); a shoulder or arm bone = shoulder, arm, elbow and wrist; a leg bone = leg, knee, ankle, foot and toes = 「반대쪽 선택」 또는 「반대쪽 추가」 위: 반대쪽 팔다리 좌우 반전. 주도 본의 팔다리를 반전해 반대쪽에 복사: 손이나 손가락 본 = 손과 손가락 (와 손 패턴); 어깨나 팔 본 = 어깨, 팔, 팔꿈치, 손목; 다리 본 = 다리, 무릎, 발목, 발, 발가락
 Scale boxes: the objects parented to the selected ones scale along (right-drag: only the selected) = 스케일 상자: 선택한 것의 자식 오브젝트도 함께 크기 조절 (오른쪽 드래그: 선택한 것만)
 Scale boxes: resets only the selected objects, not the ones parented to them = 스케일 상자: 선택한 오브젝트만 초기화하고 자식 오브젝트는 그대로
 left-drag: the selected objects travel around the pivot and turn along; right-drag: they keep facing the same way = 왼쪽 드래그: 선택한 것이 중심 주위를 돌며 방향도 함께 바뀜; 오른쪽 드래그: 같은 방향을 유지
@@ -152,6 +182,7 @@ on a box with a value: type a value for all selected (Enter or a click outside: 
 Gaze point selected: the coloured Move row moves it on the world's axes = 시선 목표 선택 시: 색이 있는 이동 줄이 월드 축으로 움직임
 left-click: the tools menu on the left of the window, right-click: on the right (horizontal window: above / below); the same click again closes it. Drag it by its empty space; close to the window it docks. Each click remembers its own place; middle-click: back to the default places = 왼쪽 클릭: 창 왼쪽에 도구 메뉴, 오른쪽 클릭: 오른쪽에 (가로형 창: 위 / 아래); 같은 클릭을 다시 하면 닫힘. 빈 곳을 드래그해 옮기고, 창 가까이에서는 붙음. 클릭마다 자기 위치를 기억함; 가운데 클릭: 기본 위치로
 left-click, then click a button: explains that button (Esc, Enter or a click elsewhere: cancel); right-click: this window (drag it anywhere; it opens in its usual place again) = 왼쪽 클릭 후 버튼 클릭: 그 버튼을 설명 (Esc, Enter 또는 다른 곳 클릭: 취소); 오른쪽 클릭: 이 창 (어디로든 드래그 가능, 다음에는 원래 자리에 열림)
+on i: explains one button after another until Esc, Enter or a click elsewhere = i 위: Esc, Enter 또는 다른 곳 클릭까지 버튼을 차례로 설명
 on the gear: opens the settings under the window (again: closes them) = 톱니바퀴 위: 창 아래에 설정 열기 (다시: 닫기)
 left box: part on / off; right box: its nodes shown / hidden. Hands: < > or a click on the number (type it) pick a hand pattern; with the FK hand off it shows at once, with the FK hand on the arrow puts it into the FK hand. Animation Ref.: the animation's pose into FK (IK part: the IK handles onto it). IK Mirror / FK Mirror: the pose on screen into the IK handles / into FK. FK & IK: both on at once. Works on all selected characters. = 왼쪽 상자: 파츠 켜기/끄기; 오른쪽 상자: 그 노드 표시/숨김. 손: < > 또는 숫자 클릭(입력)으로 손 패턴 선택; FK 손이 꺼져 있으면 바로 보이고, 켜져 있으면 화살표로 FK 손에 넣음. 애니 참조: 애니메이션 포즈를 FK로 (IK 부분: IK 핸들을 그 포즈로). IK에 반영 / FK에 반영: 화면의 포즈를 IK 핸들로 / FK로. FK & IK: 둘 다 동시에 켬. 선택한 모든 캐릭터에 적용.
 click: picks the slot that the copy and paste buttons use (yellow frame); right-click: picks a filled slot and pastes it at once; middle-click: empties it. B = bones / IK nodes, C = character, O = object, G = global. Copy takes everything; paste sets only the checked parts, on everything selected, as one undo step. = 클릭: 복사·붙여넣기 버튼이 쓰는 슬롯 선택 (노란 테두리); 오른쪽 클릭: 채워진 슬롯을 선택하고 바로 붙여넣기; 가운데 클릭: 비우기. B = 본 / IK 노드, C = 캐릭터, O = 오브젝트, G = 글로벌. 복사는 모든 것을 가져오고, 붙여넣기는 체크한 부분만 선택한 모든 것에 설정 (실행 취소 한 번).
@@ -161,7 +192,7 @@ like HSUS: everything selected (objects, bones, IK nodes) goes back to position 
 Counter opposite on, two or more fingers of a hand selected: FK X / Y / Z spread them (thumb and little finger turn opposite ways, the fingers between them less; selected fingers of the other hand do the same) = 「반대쪽 역방향」이 켜져 있고 한 손의 손가락을 두 개 이상 선택: FK X / Y / Z로 손가락을 벌림 (엄지와 새끼손가락은 반대로 돌고 그 사이 손가락은 덜; 다른 손의 선택한 손가락도 같음)
 left-drag: play the animation back and forth; right-drag: animation speed (all selected characters, 0 to 3); middle-click: restart the animation; double-click: type a speed = 왼쪽 드래그: 애니메이션을 앞뒤로 재생; 오른쪽 드래그: 애니메이션 속도 (선택한 모든 캐릭터, 0~3); 가운데 클릭: 애니메이션 다시 시작; 더블 클릭: 속도 입력
 drag: rolls the camera / widens (right) or narrows (left) the view; middle-click: level again / the game's default view angle = 드래그: 카메라를 기울임 / 시야를 넓힘(오른쪽)·좁힘(왼쪽); 가운데 클릭: 다시 수평 / 게임 기본 시야각
-left-drag: look around from where the camera stands; right-drag: walk (up / down = forward / back, left / right = sideways); Alt+right-drag: fly where the camera looks. The focus point stays where it is (F still centres the selected object), or comes along with "Move crosshair on look around or walk" in the settings. = 왼쪽 드래그: 카메라 위치에서 둘러보기; 오른쪽 드래그: 걷기 (위/아래 = 앞/뒤, 왼쪽/오른쪽 = 옆); Alt+오른쪽 드래그: 카메라가 보는 방향으로 날기. 주시점은 그 자리에 남거나 (F는 여전히 선택한 오브젝트를 가운데로), 설정의 「둘러보기/걷기 때 주시점도 이동」으로 함께 움직임.
+left-drag: look around from where the camera stands; right-drag: walk (up / down = forward / back, left / right = sideways); Alt+right-drag: fly where the camera looks. The focus point stays where it is (F still centres the selected object), or comes along with "Move crosshair" in the box's menu (double-click). = 왼쪽 드래그: 카메라 위치에서 둘러보기; 오른쪽 드래그: 걷기 (위/아래 = 앞/뒤, 왼쪽/오른쪽 = 옆); Alt+오른쪽 드래그: 카메라가 보는 방향으로 날기. 주시점은 그 자리에 남거나 (F는 여전히 선택한 오브젝트를 가운데로), 상자 메뉴 (더블 클릭)의 「주시점 이동」으로 함께 움직임.
 on Look / Walk: turns the camera, where it stands, to face its focus point again = 둘러보기 / 걷기 위: 카메라를 그 자리에서 다시 주시점 쪽으로 돌림
 near another selected node: makes it the driving node (yellow ring) = 선택된 다른 노드 근처: 그것을 주도 노드로 만듦 (노란 링)
 on a node: adds it to the selection or takes it out = 노드 위: 선택에 추가하거나 선택에서 제외
@@ -171,16 +202,27 @@ opens and closes this window = 이 창 열기/닫기
 
 # Explanations (left-click on i, then on a button)
 Click a button to see what it does (Esc: cancel) = 버튼을 클릭하면 설명이 나옴 (Esc: 취소)
+Click one button after another to see what they do (Esc: done) = 버튼을 차례로 클릭해 설명 보기 (Esc: 완료)
 Right-click i: the full information window = i 오른쪽 클릭: 전체 설명 창
 Close = 닫기
 Closes the window. The toolbar button or the shortcut key opens it again. = 창을 닫음. 툴바 버튼이나 단축키로 다시 열림.
 Tools menu = 도구 메뉴
-Copy/Paste and FK & IK. = 복사/붙여넣기와 FK & IK.
+Copy/Paste and Kinematics. = 복사/붙여넣기와 키네마틱스.
 Left-click / right-click: opens it left / right of the window (horizontal window: above / below). Again: closes it. = 왼쪽 / 오른쪽 클릭: 창 왼쪽 / 오른쪽에 열기 (가로형 창: 위 / 아래). 다시: 닫기.
 Drag it by its empty space; close to the window it docks. Each click remembers its own place. = 빈 곳을 드래그해 옮김; 창 가까이에서는 붙음. 클릭마다 자기 위치를 기억함.
 Middle-click: back to the default places. = 가운데 클릭: 기본 위치로.
+Edit layout = 배치 편집
+Left-click: edit mode. Drag the buttons in or out of the hidden tray to hide or show them. Esc or Enter: done. = 왼쪽 클릭: 편집 모드. 버튼을 숨김 트레이에 넣거나 빼서 숨기기/표시. Esc 또는 Enter: 완료.
+Right-click: opens or closes the hidden buttons tray; the buttons in it work as usual. = 오른쪽 클릭: 숨긴 버튼 트레이 열기/닫기; 안의 버튼은 평소처럼 작동.
+Handle buttons: also into the small buttons area (three cells). While dragging them, right-click or the wheel turns them upright or side by side. = 핸들 버튼: 작은 버튼 영역에도 놓을 수 있음 (세 칸). 끄는 동안 오른쪽 클릭 또는 휠로 세로 / 가로 전환.
+Click: puts every button of this window layout back in its first place. = 클릭: 이 창 배치의 모든 버튼을 처음 위치로 되돌림.
+Closes the hidden buttons tray (right-click on the pencil opens it again). = 숨긴 버튼 트레이를 닫음 (연필을 오른쪽 클릭하면 다시 열림).
 Settings = 설정
 Left-click: opens the settings above the window. Right-click: below it. Again: closes them. = 왼쪽 클릭: 창 위에 설정 열기. 오른쪽 클릭: 아래에. 다시: 닫기.
+Copy / Reset / Paste Transform = 트랜스폼 복사 / 초기화 / 붙여넣기
+Left-click: Copy Transform (position, rotation, scale) of the driving bone or first selected object. = 왼쪽 클릭: 주도 본이나 처음 선택한 오브젝트의 트랜스폼 (위치, 회전, 스케일) 복사.
+Middle-click: Reset Transform (position 0, rotation 0, scale 1) for everything selected. = 가운데 클릭: 선택한 모든 것의 트랜스폼 초기화 (위치 0, 회전 0, 스케일 1).
+Right-click: Paste Transform onto everything selected. = 오른쪽 클릭: 선택한 모든 것에 트랜스폼 붙여넣기.
 Move to Camera = 카메라로 이동
 Click: moves the selected characters / items to the camera's focus point (the crosshair). = 클릭: 선택한 캐릭터 / 아이템을 카메라 주시점으로 이동.
 Right-click: the same, but they keep their distances to each other. = 오른쪽 클릭: 같지만 서로의 거리는 유지.
@@ -189,14 +231,13 @@ Click: sets the rotation of what is selected (bones, IK nodes, characters or ite
 Shift+click: the child bones keep their direction. = Shift+클릭: 자식 본은 방향을 유지.
 Ctrl+click: Reset Transform (position 0, rotation 0 and scale 1 for everything selected). = Ctrl+클릭: 트랜스폼 초기화 (선택한 모든 것의 위치 0, 회전 0, 스케일 1).
 Move XZ (world) = 이동 XZ (월드)
-Drag: moves the selected characters / items along the ground. = 드래그: 선택한 캐릭터 / 아이템을 지면을 따라 이동.
-Alt+drag: along the screen. = Alt+드래그: 화면을 따라.
+Left-drag: moves the selected characters / items along the ground. = 왼쪽 드래그: 선택한 캐릭터 / 아이템을 지면을 따라 이동.
 Middle-click: X and Z to 0. = 가운데 클릭: X와 Z를 0으로.
 Double-click: type a value. = 더블 클릭: 값 입력.
+Click: type a value. = 클릭: 값 입력.
 Move Y (world) = 이동 Y (월드)
-Drag: moves the selected characters / items up and down. = 드래그: 선택한 캐릭터 / 아이템을 위아래로 이동.
+Left-drag: moves the selected characters / items up and down. = 왼쪽 드래그: 선택한 캐릭터 / 아이템을 위아래로 이동.
 Middle-click: Y to 0 (the floor). = 가운데 클릭: Y를 0으로 (바닥).
-Left-drag: the selected objects circle the pivot and turn along. Right-drag: they keep facing the same way. = 왼쪽 드래그: 선택한 것이 중심 주위를 돌며 방향도 바뀜. 오른쪽 드래그: 같은 방향 유지.
 Middle-click: pins the selected bone, node or object as the pivot, or releases it. = 가운데 클릭: 선택한 본, 노드 또는 오브젝트를 중심으로 고정하거나 해제.
 Double-click: opens the menu. = 더블 클릭: 메뉴 열기.
 Rotate {0} (world) = 회전 {0} (월드)
@@ -249,11 +290,14 @@ With several fingers of a hand selected, they spread. = 한 손의 손가락을 
 Ctrl+click: mirrors the pose of the selected characters, left and right swapped (HSPE's Swap Pose; needs HSPE). = Ctrl+클릭: 선택한 캐릭터의 포즈를 좌우 반전 (HSPE의 Swap Pose; HSPE 필요).
 Select Opposite = 반대쪽 선택
 Click: selects the same bones or IK nodes on the other side instead. = 클릭: 대신 반대쪽의 같은 본이나 IK 노드를 선택.
+Ctrl+click: mirror opposite limb (the driving bone's hand with its fingers, arm or leg). = Ctrl+클릭: 반대쪽 팔다리 좌우 반전 (주도 본의 손과 손가락, 팔 또는 다리).
+Right-click: takes them out again. = 오른쪽 클릭: 다시 제외.
 Add Opposite = 반대쪽 추가
 Click: adds the same bones or IK nodes on the other side. = 클릭: 반대쪽의 같은 본이나 IK 노드를 추가.
-Ctrl+click: takes them out again. = Ctrl+클릭: 다시 제외.
 How fast all boxes react to dragging. = 모든 상자가 드래그에 반응하는 속도.
 Ctrl+drag on a box: slower. Shift+drag: faster. = 상자에서 Ctrl+드래그: 느리게. Shift+드래그: 빠르게.
+Middle-click: back to the default. = 가운데 클릭: 기본값으로.
+Closes the tools menu. = 도구 메뉴를 닫음.
 Node size = 노드 크기
 Size of the FK nodes of all characters and items. = 모든 캐릭터와 아이템의 FK 노드 크기.
 Reset slider = 슬라이더 초기화
@@ -264,8 +308,8 @@ Click: the game's scale handles. = 클릭: 게임의 스케일 핸들.
 Mouse and key combinations as in the original Move Controller and ExtraMoveAxis. = 마우스와 키 조합을 원래 Move Controller와 ExtraMoveAxis와 같게.
 Knees, elbows and finger joints turn on one axis only. = 무릎, 팔꿈치, 손가락 관절은 한 축으로만 회전.
 Those joints also stay in their natural range. Needs Joint hinge. = 그 관절은 자연스러운 범위 안에 머무름. 관절 힌지 필요.
-The camera's focus point comes along with Look / Walk. = 둘러보기 / 걷기 때 카메라 주시점도 함께 움직임.
 Shows the main window in two rows. = 메인 창을 두 줄로 표시.
+One click (instead of a double-click) on a box with a value opens the input box. = 값이 있는 상자를 (더블 클릭 대신) 한 번 클릭하면 입력란이 열림.
 Copies selections, characters, objects and world positions through six slots. = 선택, 캐릭터, 오브젝트, 월드 위치를 여섯 슬롯으로 복사.
 FK, IK and DragDoll switches, node visibility, hand patterns. = FK, IK, DragDoll 전환, 노드 표시, 손 패턴.
 Click: picks the slot that Copy and Paste use. = 클릭: 복사와 붙여넣기가 쓰는 슬롯 선택.
@@ -296,7 +340,7 @@ Click: position 0, rotation 0 and scale 1 for everything selected. = 클릭: 선
 Click: FK on / off for the selected characters. = 클릭: 선택한 캐릭터의 FK 켜기 / 끄기.
 Click: IK on / off for the selected characters. = 클릭: 선택한 캐릭터의 IK 켜기 / 끄기.
 Click: FK and IK on at the same time. = 클릭: FK와 IK를 동시에 켬.
-Click: DragDoll on / off for the selected characters. = 클릭: 선택한 캐릭터의 DragDoll 켜기 / 끄기.
+Click: DragDoll on / off for the selected characters. Requires the DragDoll plugin. = 클릭: 선택한 캐릭터의 DragDoll 켜기/끄기. DragDoll 플러그인 필요.
 Click: copies the animation's pose into FK. = 클릭: 애니메이션 포즈를 FK에 복사.
 Click: moves the IK handles onto the pose on screen. = 클릭: IK 핸들을 화면의 포즈에 맞춤.
 Click: moves the IK handles onto the animation's pose. = 클릭: IK 핸들을 애니메이션 포즈에 맞춤.
@@ -310,3 +354,28 @@ Click: puts the picked pattern into the FK hand. = 클릭: 선택한 패턴을 F
 Click: picks the previous pattern. = 클릭: 이전 패턴 선택.
 Click: picks the next pattern. = 클릭: 다음 패턴 선택.
 Click: type the pattern's number. = 클릭: 패턴 번호 입력.
+Click: adds Timeline tracks for everything selected: rotation for FK bones, position (and rotation for hands and feet) for IK nodes, position and rotation for characters and items. = 클릭: 선택한 모든 것의 Timeline 트랙 추가: FK 본은 회전, IK 노드는 위치 (손과 발은 회전도), 캐릭터와 아이템은 위치와 회전.
+Shift+click: scale tracks too (characters and items). = Shift+클릭: 스케일 트랙도 (캐릭터와 아이템).
+All of it is one undo step in Timeline. Needs Timeline 2.1.0 or newer. = 모두 Timeline에서 실행 취소 한 번으로 되돌아감. Timeline 2.1.0 이상 필요.
+Click: resets all transforms (position 0, rotation 0, scale 1) for everything selected. = 클릭: 선택한 모든 것의 트랜스폼 초기화 (위치 0, 회전 0, 스케일 1).
+Space+drag: along the X axis only. = Space+드래그: X축 방향으로만.
+Space+right-drag: along the Z axis only. = Space+오른쪽 드래그: Z축 방향으로만.
+Alt+drag: moves them along the screen. = Alt+드래그: 화면을 따라 이동.
+Right-drag: rotates around the world X axis. = 오른쪽 드래그: 월드 X축 주위로 회전.
+Alt+right-drag: rotates around the world Z axis. = Alt+오른쪽 드래그: 월드 Z축 주위로 회전.
+Right-drag: rotates them around the Y axis. = 오른쪽 드래그: Y축 주위로 회전.
+Left-drag: the selected objects circle the pivot and turn along. = 왼쪽 드래그: 선택한 오브젝트가 중심 주위를 돌며 방향도 함께 바뀜.
+Right-drag: they keep facing the same way. = 오른쪽 드래그: 방향은 그대로 유지.
+Ctrl+drag: all selected turn around the crosshair. = Ctrl+드래그: 선택한 모든 것이 주시점 주위로 회전.
+Alt+drag: Orbit around the first one. = Alt+드래그: 첫 번째 것 주위를 공전.
+Double-click: opens the menu (Move crosshair). = 더블 클릭: 메뉴 열기 (주시점 이동).
+Move crosshair = 주시점 이동
+Click: the camera's focus point (the crosshair) comes along with Look / Walk, or stays. = 클릭: 카메라 주시점이 둘러보기/걷기와 함께 움직일지, 그 자리에 남을지 전환.
+Driving node circle = 주도 노드 원
+A circle around the driving node: the bone, node or object the boxes act on first. = 주도 노드 주위의 원: 상자가 가장 먼저 작용하는 본, 노드 또는 오브젝트.
+Compact window = 컴팩트 창
+Copy Transform = 트랜스폼 복사
+Paste Transform = 트랜스폼 붙여넣기
+Click: copies the transform (position, rotation, scale) of the first selected object (the same clipboard as C R P). = 클릭: 처음 선택한 오브젝트의 트랜스폼 (위치, 회전, 스케일) 복사 (C R P와 같은 클립보드).
+Click: pastes the transform onto everything selected. = 클릭: 선택한 모든 것에 트랜스폼 붙여넣기.
+A smaller main window, horizontal or vertical: short sliders with their icon on the knob (middle-click resets them). = 더 작은 메인 창 (가로형·세로형 모두): 아이콘이 손잡이에 있는 짧은 슬라이더 (가운데 클릭으로 초기화).

@@ -1,9 +1,9 @@
-Move Controller Extra 2.1  by EroGraphy
+Move Controller Extra 2.2  by EroGraphy
 =======================================
 
 A posing window for Honey Select StudioNEO. It moves, turns and scales the selected FK bones, IK nodes,
 characters and items with drag boxes, works on many bones at once, and adds camera controls, copy and paste of
-poses and characters, and an FK & IK panel. It continues Move Controller (1.4.2, and the HS1 fix builds
+poses and characters, a Kinematics panel and layouts you can arrange yourself. It continues Move Controller (1.4.2, and the HS1 fix builds
 1.4.2-hs1.x). The DLL keeps its old name, MoveController.dll, and the settings of older builds carry over.
 
 Words used here
@@ -21,9 +21,10 @@ REQUIREMENTS
 - Optional, used when installed:
     HSPE                 moving parts of items; Dynamics, Breasts and Blendshapes on the Copy/Paste tab;
                          Ctrl+click on Counter (mirror the pose)
-    DragDoll             the window works with DragDoll's posing; DragDoll on / off on the FK & IK tab
+    DragDoll             the window works with DragDoll's posing; DragDoll on / off on the Kinematics tab
     Animation Retarget   (Tanko) a pose pasted onto the other sex follows the copied character's animation
     NeoUIManager         the window follows its UI scale
+    Timeline             (mucski, 2.1.0 or newer) Add to Timeline adds tracks for everything selected
 
 INSTALL
 -------
@@ -35,38 +36,65 @@ INSTALL
 4. Start StudioNEO and press M (or the toolbar button).
 
 UNINSTALL: delete Plugins\MoveController.dll and Plugins\PluginTranslation\MoveController.
-The [MoveController] section in UserData\modprefs.ini can be deleted too.
+The [MoveController] section in UserData\modprefs.ini and the folder UserData\MoveController can be deleted
+too.
 
 THE WINDOW
 ----------
 Opens with the toolbar button or the M key. It opens again at game start if it was open when the game was
 closed, and keeps its place on the screen (also when NeoUIManager changes the UI scale).
-Title bar: wrench = tools menu, gear = settings, i = explanations and the info window (see below), X = close.
-Drag the window by its background or the title bar.
+Title bar: gear = options, wrench = tools menu, pencil = edit layout (see EDIT LAYOUT), i = explanations and
+the info window (see below), X = close. Drag the window by its background or the title bar.
 
   [Move to Cam ] [      Move XZ       ] [Move Y ]
-  [Reset XYZ   ] [                    ] [       ]
+  [C R P       ] [                    ] [       ]
   [Orbit       ] [Rotate X] [Rotate Y] [Rotate Z]     grey: the world's axes
   [Anim        ] [Tilt    ] [FOV     ] [Look/Walk]    animation and camera
   [Move XZ     ] [X       ] [Y       ] [Z       ]     coloured Move row (own axes)
   [Free Rotate ] [FK X    ] [FK Y    ] [FK Z    ]     coloured Rotate row (own axes)
   [Scale XYZ   ] [Scale X ] [Scale Y ] [Scale Z ]
   [Copy Cam] [Paste Cam] [   Counter   ] [Select Opp.] [Add Opp.]
-  Speed slider, Size slider (the arrow on the right puts a slider back to its default)
+  Speed slider, Size slider (the arrow on the right, or a middle-click on the slider, puts it back to its
+  default)
 
 Boxes that have nothing to work on are greyed. Most boxes show a value line (position, rotation, scale,
-animation speed, camera tilt, view angle) of the first selected bone, node or object.
-Double-click a box with a value to type one: Enter or a click outside applies it to everything selected,
-Esc cancels, Tab goes to the next line. One undo step.
+animation speed, camera tilt, view angle) of the first selected bone, node or object; angles with a degree sign
+when it fits.
+Double-click a box with a value to type one (one click with "Single-click to type" in the options): Enter or
+a click outside applies it to everything selected, Esc cancels, Tab goes to the next line. One undo step.
 
-Horizontal window (settings): the same boxes in two rows. The title bar is on the top left (X, i, wrench,
-gear), the sliders under it and the game's move / rotate / scale handle buttons under the sliders. Each layout
-keeps its own place on the screen.
+Horizontal window (options): the same boxes in two rows. The title bar is on the top left (X, i, pencil,
+wrench, gear), the sliders under it and the game's move / rotate / scale handle buttons under the sliders.
+Each layout keeps its own place on the screen.
+Compact window (options): a smaller window in either layout. The sliders are short, with their icon on the
+knob (middle-click resets them). Horizontal: a narrow left column with a two-row title block ("Move", then X,
+i, pencil, wrench, gear), the sliders and the handle buttons, and a thin strip at the right end for dragging.
+Vertical: both sliders in one row.
+
+EDIT LAYOUT (pencil)
+--------------------
+Left-click on the pencil: edit mode. Dashed outlines show the places; drag any button to another place. The
+window has an area for large boxes, one for small buttons and (horizontal) a column for the title bar, sliders
+and handle buttons. A button takes the size of the area it is dropped in (small buttons: between two cells =
+double width); the move / rotate / scale boxes keep their size and only go to the large area or the tray.
+Buttons in the way swap or are pushed aside; empty rows and columns close up, so the window shrinks.
+Horizontal window: the title bar, the sliders and the handle buttons can be moved up and down in their column.
+The handle buttons can also go into the small buttons area, over three cells: side by side or upright. While
+you drag them, right-click or turn the mouse wheel to switch between the two.
+Drag a button into the hidden buttons tray to hide it, out of it to show it again. "Default layout" (in the
+tray) puts every button of this layout back. Pencil, Esc or Enter: done (holding Esc a little longer does not
+open the game's "exit?" dialog). Each layout keeps its own arrangement.
+Right-click on the pencil opens or closes the HIDDEN BUTTONS TRAY. Its buttons work as usual outside edit mode.
+It starts with Reset XYZ, Copy xform, Paste xform, Reset xform, Add to T/L (Timeline) and (vertical window)
+the handle buttons. Drag it by its title; it snaps to the screen edges and to the window or the tools menu
+(and then moves with them). It stays open or closed, and keeps its place, after a restart.
 
 i BUTTON
 --------
-Left-click on i, then on any button or box of the window, the tools menu or the settings: a pop-up explains
+Left-click on i, then on any button or box of the window, the tools menu or the options: a pop-up explains
 it. Esc, Enter or a click elsewhere cancels.
+Alt+click on i: the same, but it keeps going: click one button after another to read each explanation. Esc,
+Enter or a click elsewhere ends it.
 Right-click on i: the info window (keys and mouse buttons, and the version). It can be dragged anywhere; after
 closing it (or the game) it opens in its usual place again.
 
@@ -77,16 +105,23 @@ The Speed slider sets the drag speed of all boxes.
 
 MOVE / RESET / GREY ROTATE (characters and items)
 -------------------------------------------------
-Move XZ          drag = move on the ground plane; Alt+drag = move in the screen plane
-Move Y           drag = up / down
+Move XZ          drag = move on the ground plane; Alt+drag = move in the screen plane;
+                 Space+drag = along the world X axis only; Space+right-drag = along Z only;
+                 right-drag = turn around the world X axis; Alt+right-drag = around the world Z axis
+Move Y           drag = up / down; right-drag = turn around the Y axis
 Move to Camera   moves the selected ones to the camera's focus point (the crosshair)
-Reset XYZ        FK node selected: its rotation to 0 (Shift+click: the child bones keep their direction;
+C R P            left-click = Copy Transform (position, rotation and scale of the driving bone or node, or the
+                 first object), right-click = Paste Transform onto everything selected, middle-click = Reset
+                 Transform (like the HSUS buttons). Copy xform / Paste xform / Reset xform in the tray do the
+                 same one at a time.
+Reset XYZ        (in the hidden buttons tray) FK node selected: its rotation to 0 (Shift+click: the child bones keep their direction;
                  on the hips the spine and legs stay where they are). On a part of an item its position goes
                  back too. Rotatable IK node: its rotation to 0. No node selected: the rotation of the selected
                  characters / items to 0.
                  Ctrl+click: Reset Transform (see the tools menu).
 Rotate X / Y / Z (grey)   turn around the world's axes (also objects parented to a bone).
-                 Right-drag: all selected turn around the first one.
+                 Right-drag: all selected turn around the first one. Ctrl+drag: around the crosshair.
+                 Alt+drag: Orbit (around the first one, or the pinned pivot) on that axis.
 Middle-click     (released inside the box) Move XZ = world X and Z back to 0, Move Y = world Y back to 0 (the
                  floor), Rotate X / Y / Z = that angle of the world rotation back to 0. One undo step.
 
@@ -109,7 +144,8 @@ FOV         drag right = wider view, left = narrower; middle-click = the game's 
 Look / Walk left-drag = look around from where the camera stands; right-drag = walk (up / down = forward /
             back, left / right = sideways); Alt+right-drag = fly where the camera looks.
             Middle-click (or F) turns the camera, where it stands, to face its focus point again.
-            The focus point stays where it is, unless "Move crosshair on look around or walk" is on.
+            The focus point stays where it is, unless "Move crosshair" is on in the box's menu
+            (double-click).
 Copy Cam / Paste Cam   keep a camera view and go back to it. The game keeps no undo for the camera.
 
 COLOURED ROTATE ROW (FK node selected, or an IK node that can be rotated)
@@ -162,7 +198,11 @@ Pose; needs HSPE). One undo step in HSPE.
 SELECT OPP. / ADD OPP.
 ----------------------
 Select Opp.     each selected bone (or IK node) is swapped for its left/right partner; centre bones stay.
-Add Opp.        the partners are added (1 hand selected -> both hands). Ctrl+click: takes them out.
+                Ctrl+click: mirror opposite limb. The driving bone's limb is copied, mirrored, onto the other
+                side: a hand or finger bone = the hand with its fingers (and its hand pattern); a shoulder or
+                arm bone = shoulder, arm, elbow and wrist; a leg bone = leg, knee, ankle, foot and toes.
+Add Opp.        the partners are added (1 hand selected -> both hands). Right-click: takes them out.
+                Ctrl+click: mirror opposite limb, the same as on Select Opp.
 
 SELECTING NODES (window open)
 -----------------------------
@@ -178,8 +218,9 @@ Alt+scroll over the window      every chain becomes one bone, moved one bone alo
 TOOLS MENU (wrench)
 -------------------
 Left-click on the wrench opens it on the left of the window, right-click on the right (horizontal window:
-top right and bottom right). The same click again closes it. Two tabs: Copy/Paste and FK & IK (the menu
-remembers the open tab).
+top right and bottom right). The same click again closes it, and so does the X at its bottom right. Two tabs:
+Copy/Paste and Kinematics (the menu remembers the open tab). Both have the game's move / rotate / scale handle
+buttons at the bottom.
 Drag the menu by its empty space. Let go of it close to the main window and it docks there (it then moves with
 the window); anywhere else it stays where you put it. The left-click and the right-click each remember their
 own place, in each layout, also after a restart. Middle-click on the wrench puts both back to the defaults.
@@ -211,7 +252,7 @@ Copy/Paste tab
                     position 0, rotation 0 and scale 1, where it has them.
   "All" in a group's title checks the whole group. Every paste and the reset are one undo step.
 
-FK & IK tab (works on all selected characters; the boxes show the first one)
+Kinematics tab (works on all selected characters; the boxes show the first one)
   FK bar            FK on / off. Animation Ref. = the animation's pose into FK; IK Mirror = the IK handles
                     onto the pose on screen.
   FK parts          Hair, Neck, Chest, Body, Right hand, Left hand, Skirt: left box = part on / off, right box =
@@ -222,11 +263,12 @@ FK & IK tab (works on all selected characters; the boxes show the first one)
                     on screen into FK. Parts: Collective, Body, hands, feet.
   FK & IK bar       FK and IK on at the same time.
   DragDoll bar      DragDoll on / off (when DragDoll is installed).
-  Bottom            the game's move / rotate / scale handle buttons.
+  Add to Timeline   (Timeline 2.1.0 or newer) adds Timeline tracks for everything selected: rotation for FK
+                    bones, position (and rotation for hands and feet) for IK nodes, position and rotation for
+                    characters and items (Shift+click: scale too). One undo step in Timeline.
 
-SETTINGS (gear; right-click opens them under the window)
---------------------------------------------------------
-Horizontal window       the main window in two rows (see THE WINDOW).
+OPTIONS (gear; right-click opens them under the window; drag them by their empty space)
+---------------------------------------------------------------------------------------
 Legacy controls style   the original Move Controller key and mouse combinations (off by default):
                         FK boxes: right-drag = free turn with the children keeping their direction,
                         Shift+right-drag = roll; Free Rotate: left = free turn, right = the same with the
@@ -236,8 +278,10 @@ Joint hinge             knees, elbows, thumb tips and finger joints turn on one 
                         and on the game's rings; rings that can't be used are hidden). On by default.
 Joint rotation limits   those joints also stay in their natural range. On by default.
                         Only works while Joint hinge is on.
-Move crosshair on look around or walk   the camera's focus point comes along with Look / Walk (off by
-                        default).
+Driving node circle     the yellow ring around the driving node. On by default.
+Single-click to type    one click (instead of a double-click) on a box with a value opens the input box.
+Horizontal window       the main window in two rows (see THE WINDOW).
+Compact window          the smaller window, in either layout (see THE WINDOW).
 
 UNDO
 ----
@@ -250,8 +294,9 @@ windowShortcut=M                    key for the window, e.g. M, Ctrl+M, Alt+F8, 
 ctrlSpeedMultiplier=0.5             speed while Ctrl is held during a drag
 shiftSpeedMultiplier=1.5            speed while Shift is held during a drag
 language=auto                       auto = Windows language, en = English, or a file name (ja, ru, ko, ...)
-jointHinge / jointRotationLimits / legacyControlsStyle / moveCrosshairOnLookWalk
-                                    the settings checkboxes (saved when you click them)
+jointHinge / jointRotationLimits / legacyControlsStyle / drivingNodeCircle / singleClickToType /
+horizontalWindow / compactWindow    the options checkboxes (saved when you click them)
+moveCrosshairOnLookWalk             Move crosshair in the Look / Walk box's menu
 hideObjectHandleWhenFkActive=True   hide the object's handle while an FK node is selected
 handFingersKeepDirection=0.5        how far the fingers turn back when a hand is turned with its children
                                     keeping their direction: 0 = they turn with the hand, 0.5 = half way
@@ -271,13 +316,13 @@ reverseDragAxes=default             FK bones that turn the other way in Move Con
                                     The game's rings are not changed. Ignored in the legacy style.
 counterOppositeAxes=default         with Counter on: axes on which the second bone of a pair turns
                                     the other way (either bone of a pair may be listed). Same format.
-horizontalWindow=False              the Horizontal window setting
-windowLeft / windowTop              where the window is (part of the screen; written when you move it);
-                                    windowLeftHorizontal / windowTopHorizontal for the horizontal window
-toolsPlaceLeftClick, toolsPlaceRightClick (and ...Horizontal)
-                                    where the tools menu opens: "left start 0" (docked: side, alignment,
-                                    offset) or "free 0.25 0.9" (part of the screen). Empty = the default.
 clipCharPose, clipCharState, ...    the Copy/Paste tab's check boxes
+
+WINDOW.INI  (UserData\MoveController\window.ini)
+----------
+Where the windows are, where the tools menu opens, the hidden buttons tray and the edited layouts are kept in
+this file, not in modprefs.ini (older builds' entries are moved over the first time). Only what differs from
+the default is written. Delete the file (with the game closed) to put all of it back to the defaults.
 
 TRANSLATIONS
 ------------
@@ -288,7 +333,7 @@ Unity 6 port) has its own UserData\modprefs.ini. See TRANSLATION.md (GitHub page
 
 TROUBLESHOOTING
 ---------------
-output_log.txt (or the Unity 6 port's log) should say "[MoveController] Move Controller Extra 2.1 loaded".
+output_log.txt (or the Unity 6 port's log) should say "[MoveController] Move Controller Extra 2.2 loaded".
 The line "[MoveController] language ..." says which translation was used and which modprefs.ini was read.
 
 CREDITS
@@ -296,7 +341,7 @@ CREDITS
 Move Controller Extra by EroGraphy, written with Claude (Anthropic).
 Original Move Controller by Mikke, ExtraMoveAxis by ManlyMarco, ExtraMoveAxisPlus by Freelancer604,
 HSPE by Joan6694 and Mucski. UILib window dragging from Joan6694's UILib. NeoUIManager-DeveloperKit
-window repositioning by Gru8ster.
+window repositioning by Gru8ster. Timeline update by Mucski.
 Ideas from ExtraMoveAxis Plus, ExtraMoveAxis Pro by asdf (Cerezita's workshop), VNGE SceneSaveState by
 Keitaro and CountD360.
 

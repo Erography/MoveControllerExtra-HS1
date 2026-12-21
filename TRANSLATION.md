@@ -32,7 +32,8 @@ A second game folder (for example the Unity 6 port, HoneySelect StudioNEOModern)
 2. Copy `en.txt` and name the copy after your language code: `de.txt`, `fr.txt`, `es.txt`, `pt-BR.txt`, ...
 3. Each line is `English = translation`. Change only the text **after** the `=` sign.
 4. Keep `\n` where a label is split over two lines (the boxes have two short lines).
-5. Keep labels short: the boxes are small, and text that is too long is shown smaller.
+5. Keep labels short: the boxes are small, and text that is too long is shown smaller. The options (gear) show each
+   label on one line; add `\n` to split a long one over two lines (the row grows to fit).
 6. Lines starting with `#` are notes. A label you leave out stays in English. Some labels contain ` = `
    themselves (the long info window texts): there too, change only the text after the last ` = ` of the English part.
 7. Save as **UTF-8** text. Put your name after `# Translated by:`.

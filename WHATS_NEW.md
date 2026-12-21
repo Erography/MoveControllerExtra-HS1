@@ -3,6 +3,175 @@
 Move Controller Extra continues the HS1 fix build of Move Controller (1.4.2-hs1.9, below). The DLL keeps its
 name, `MoveController.dll`, and all settings carry over.
 
+## 2.2 (release)
+Move Controller Extra 2.2 by EroGraphy: the test builds 2.2-b1 to 2.2-b11 below, released.
+- **Edit layout** (pencil in the title bar): drag the buttons to new places in either layout. The window has an
+  area for large boxes, one for small buttons and (horizontal) a column for the title bar, sliders and handle
+  buttons; a button takes the size of the area it is dropped in, buttons in the way swap or are pushed aside, and
+  empty rows and columns close up so the window shrinks. The handle buttons can also take three cells of the
+  small buttons area, side by side or upright (right-click or the mouse wheel while dragging them switches).
+  Enter, Esc or the pencil: done.
+- **Hidden buttons tray** (right-click on the pencil): hidden buttons live here and still work. It snaps to the
+  screen edges and docks to the window or the tools menu. Default layout puts every button back.
+- **Compact window** (options), in both layouts: short sliders with their icon on the knob; horizontal with a
+  narrow two-row title block (X, i, pencil, wrench, gear, as the full title bar reads).
+- **New buttons:** C R P (Copy / Reset / Paste Transform with the left / middle / right mouse button, like the
+  HSUS buttons) in Reset XYZ's place; in the tray Reset XYZ, Copy xform, Paste xform, Reset xform and Add to T/L.
+- **Add to Timeline** (Kinematics tab, or the tray): Timeline tracks for everything selected in one go, one undo
+  step in Timeline. Needs mucski's Timeline 2.1.0 or newer.
+- **Ctrl+click on Select Opposite or Add Opposite** mirrors the driving bone's limb (hand with fingers, arm or
+  leg) onto the other side. Taking the opposite side out of the selection (Ctrl+click on Add Opposite before)
+  is now a right-click on Add Opposite.
+- **Alt+click on i** keeps explaining: click one button after another; Esc, Enter or a click elsewhere ends it.
+- **Move XZ / Move Y:** right-drag turns the selected characters / items (Move Y around Y, Move XZ around X,
+  Alt+right-drag around Z); Space+drag on Move XZ moves along X only, Space+right-drag along Z only.
+- **Grey Rotate X / Y / Z:** Ctrl+drag turns everything selected around the crosshair; Alt+drag is Orbit on that
+  axis.
+- **Options:** an "Options" heading and an X; Single-click to type, Driving node circle and Compact window are
+  new. Move crosshair moved to a menu on the Look / Walk box (double-click).
+- **Tools menu:** the FK & IK tab is now Kinematics; small handle buttons and an X at the bottom of both tabs.
+- Middle-click on a slider resets it; angles show a degree sign; all grey text and icons in one colour.
+- Window places, tools menu places, the tray and edited layouts are kept in UserData\MoveController\window.ini
+  instead of modprefs.ini (moved over by themselves).
+- Fix: pressing another box while an input box was open could leave the mouse cursor hidden.
+- Fix: Esc that closes an input box, edit mode, a menu or the explanations no longer opens the game's "exit?"
+  dialog when it is held a little longer.
+- Translations (Japanese, Korean, Chinese Simplified and Traditional, Russian) for everything new.
+
+## 2.2-b11 (test build)
+- Horizontal window: the Options window opens 10 units further right; the compact window opens it in the same
+  place (clear of the game's icons when the window is at the screen's left edge).
+- Compact horizontal: the title block is 2 units taller, with 2 more between "Move" and its icons; the sliders
+  sit 1-2 units lower and 1 closer together; the handle buttons stay where they were.
+
+## 2.2-b10 (test build)
+- **Compact window** (Options; was "Compact horizontal") for both layouts. Horizontal: a narrow
+  left column with a two-row title block ("Move", then gear, wrench, pencil, i, X equally spaced), short
+  sliders with their icon on the knob and the handle buttons; in edit mode these three move up and down as in
+  the full horizontal window; a thin dark strip at the right end for dragging. Vertical: the two short sliders
+  side by side in one row. modprefs compactWindow (replaces compactHorizontalWindow, which is deleted).
+- Move XZ: Space+drag along the world X axis only, Space+right-drag along Z only; Alt+right-drag rotates around
+  the world Z axis (was Space+right-drag).
+- Rotate X / Y / Z (grey boxes): Ctrl+drag = all selected turn around the crosshair; Alt+drag = Orbit (around
+  the first one, or the pinned pivot) on that world axis. Ctrl doesn't slow these drags down.
+- Options: "Driving node circle" (on by default; modprefs drivingNodeCircle). "Move crosshair on look/walk"
+  moved to a menu on the Look / Walk box (double-click); the box's drag now starts when the mouse moves.
+- Angles show a degree sign when it fits.
+- All grey text, numbers and icons on the light panels in the title bar's colour (the arcs at full strength,
+  checkbox ticks, X buttons, slot letters too); the title bar's own signs and the pop-ups are unchanged.
+- Button explanations reworded.
+
+## 2.2-b9 (test build)
+- Fix: with Single-click to type on, pressing another box while an input box was open (e.g. two scale boxes) left
+  the mouse cursor hidden. The open input box is now applied before the new drag starts, and a hidden cursor
+  without a drag in progress is always given back.
+- Compact horizontal: all title buttons on the right strip (gear, wrench, pencil, i, X); the left strip is a third
+  as wide, only for dragging the window. The window is about 14 units shorter.
+- Options window: an X at the top right (as on the tools menu); options can take two lines with the checkbox
+  level with the first ("Move crosshair on / look/walk").
+- Hidden buttons tray: X as on the tools menu, away from the edge; default order Reset XYZ, Copy xform, Paste
+  xform, Reset xform, Add to T/L, handle buttons. A tray docked to the window no longer ends up over it when its
+  side has no room (it goes to the nearest free side).
+- Kinematics tab: "nodes" 4 units to the left.
+
+## 2.2-b8 (test build)
+- Window places, tools menu places, the hidden buttons tray and edited layouts are saved in their own file,
+  `UserData\MoveController\window.ini`, no longer in modprefs.ini. The old entries move over by themselves the
+  first time (and are deleted from modprefs.ini). Defaults aren't written: a layout put back to its default
+  disappears from the file. Deleting the file resets all of it.
+- Compact horizontal is switched only in the settings (no button under the tray any more); Default layout keeps
+  the compact form and only puts the buttons back.
+- The tray is as wide as the vertical window.
+- Edit mode: its hint stays as long as the i button's (3 s); Enter ends edit mode too; the tools menu stays open.
+- The i button's hint is drawn over the blue outlines.
+- Settings: an "Options" heading; one evenly spaced line per option, in this order: Legacy controls style, Joint
+  hinge, Joint rotation limits (indented), Move crosshair on look/walk, Single-click to type, Horizontal window,
+  Compact horizontal (indented, greyed while the window is vertical).
+
+## 2.2-b7 (test build)
+- Four new buttons, in the hidden buttons tray to start with: **Copy xform**, **Paste xform**, **Reset xform**
+  (as the HSUS buttons; the same clipboard as C R P) and **Add to T/L** (Add to Timeline). Drag them into the
+  window like any other button. Saved layouts from b5/b6 get them in the tray.
+- **Compact horizontal window** (settings, or the button under the tray in edit mode of the horizontal window):
+  the title bar becomes two dark strips at the ends (left: i and X at the bottom; right: gear, wrench and pencil
+  at the top), the handle buttons stand in a column and the Speed / Size sliders stand upright with their icon
+  on the knob (middle-click: back to the default). The buttons keep the horizontal window's arrangement.
+  modprefs compactHorizontalWindow. Default layout in the horizontal window returns to the full form.
+
+## 2.2-b6 (test build)
+- Edit mode fixes: buttons created later (C R P) or brought back from the tray lay over the edit-mode layer, so they
+  acted instead of being dragged (also in the tray). The layer now covers every button; buttons coming back from
+  the tray go back under the menus.
+- Drop onto buttons: one button that fits the old place swaps as before; otherwise the buttons in the way are
+  pushed aside (horizontal window: to the right; vertical window: down), so the big Move XZ / Move Y boxes can go
+  over filled columns too.
+- The blue drop box no longer blinks.
+- The tray keeps its own order: a button dropped on another goes before or after it (left / right half).
+- Horizontal window: handle buttons moved to the tray leave a gap in the left column; the title bar or the sliders
+  can be moved into it, and the handle buttons come back into it.
+- Tray: snaps to the screen edges and docks to the sides of the main window or the tools menu (tops and ends
+  level), and then moves with it. In edit mode it
+  moves out of the way of the larger window. Close X a little further from the edge.
+- Settings: dragged by their empty space; they open in their usual place again.
+
+## 2.2-b5 (test build)
+- **Edit layout** (left-click on the pencil; pencil again or Esc: done). Each window layout (vertical,
+  horizontal) has its own arrangement (saved in window.ini since b8).
+  - Three areas that stay where they are: large buttons, small buttons, and the sliders / title bar / handle
+    buttons. Empty cells show dashed, with one extra row (vertical) or column (horizontal) to drop into. A row or
+    column without any button is removed, so the window shrinks; a partly empty one keeps its gap.
+  - Drag a button onto a cell: it takes that area's size. In the small area, dropped near the line between two
+    cells it becomes double width (like Counter). Onto another button: the two swap places (if the other fits in
+    the old place).
+  - Move / rotate / scale boxes (and Orbit) keep their size and go only into the large area or the tray. Move to
+    Camera, C R P, Reset XYZ, Anim, Tilt, FOV, Look / Walk and the small buttons can go into either area or the tray.
+  - Vertical window: the title bar and sliders are fixed (dimmed, with a padlock); the handle buttons can be
+    dragged to a slot under the sliders. Horizontal window: the title bar, the sliders and the handle buttons can
+    be reordered up and down in the left column.
+- **Hidden buttons tray:** hidden buttons go here (by default: Reset XYZ, and in the vertical window the handle
+  buttons). It opens with edit mode; outside edit mode right-click on the pencil opens or closes it, and its
+  buttons work as usual. Dragged by its empty space; remembers its place and whether it is open. **Default layout** (in the tray during edit mode) puts the current layout back.
+
+## 2.2-b4 (test build)
+- Vertical window: title "Move", centred; the pencil moved to the right side, next to i (gear, wrench | Move |
+  pencil, i, X).
+- Tools menu: tabs 1 px and their contents 2 px higher; the handle buttons and close X 3 px higher.
+- C R P: a shorter, wider mouse icon.
+
+## 2.2-b3 (test build)
+- **C R P box** in Reset XYZ's place (Copy / Reset / Paste Transform, like HSUS's buttons): left-click copies the
+  position, rotation and scale of the driving bone or node, or the first selected object; right-click pastes them
+  onto everything selected, as far as each can take it (FK bones: rotation), one undo step; middle-click = Reset
+  Transform. Reset XYZ is off the window for now; the hidden buttons tray (next build) brings it back.
+- **Pencil** in the title bar (vertical: gear, wrench, pencil | title | i, X; horizontal: X, i | Move | pencil,
+  wrench, gear). Edit layout itself comes in the next test build. The horizontal title is now "Move".
+- **Small move / rotate / scale handle buttons**, the size of the title bar icons: under the sliders in the
+  horizontal window, and in a new bottom row of the tools menu on both tabs, with a close X at its right end.
+- **Tools menu:** the FK & IK tab is now **Kinematics**; Add to Timeline is a full-width teal button at its bottom;
+  Reset Transform on the Copy/Paste tab moved up to make room for the bottom row.
+- **Middle-click on a slider** resets it (speed and node size, every layout).
+
+## 2.2-b2 (test build)
+- **Add to Timeline** (tools menu, FK & IK tab, right of the IK checkboxes): adds Timeline tracks for everything
+  selected in one go, as one undo step in Timeline: rotation for FK bones; position (and rotation for hands and feet)
+  for IK nodes; position and rotation for characters and items (Shift+click: scale too). Bones that already have the
+  track are skipped. Needs mucski's Timeline 2.1.0 or newer (its new AddInterpolable call); without Timeline the
+  button only says so. Temporary place until the customizable window.
+- English only in the test builds; the translations came with the release.
+
+## 2.2-b1 (test build)
+- **Move XZ / Move Y (grey world boxes), right-drag rotates:** right-drag on Move Y turns the selected characters /
+  items like Rotate Y; right-drag on Move XZ like Rotate X, and Space+right-drag on Move XZ like Rotate Z. Left-drag
+  still moves them. One undo step per drag.
+- **Single-click to type a number** (settings): one click instead of a double-click on a box with a value opens the
+  input box. New modprefs key singleClickToType (off by default).
+- **Ctrl+click on Select Opposite = mirror opposite limb:** the limb of the driving bone is copied, mirrored, onto the
+  other side of the character. A hand or finger bone: the hand with all its fingers (and the hand pattern of that
+  side); a shoulder or arm bone: shoulder, upper arm, elbow and wrist; a leg bone: upper leg, knee, ankle / foot and
+  toes. Each bone's own bend is mirrored, so a hand keeps its shape on a differently posed arm. One undo step. FK
+  only (the FK part has to be on to see it).
+- Button explanations, the info window and the translations (ja, ko, ru, zh-CN, zh-TW) cover all of the above.
+
 ## 2.1 (release)
 Move Controller Extra 2.1 by EroGraphy: the test builds 2.1-b1 to 2.1-b3 below, released.
 - **Horizontal window** (settings): the main window in two rows with the same boxes; the game's move / rotate /

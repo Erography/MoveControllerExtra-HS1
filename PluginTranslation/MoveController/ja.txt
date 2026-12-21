@@ -1,4 +1,4 @@
-﻿# Move Controller Extra - Japanese translation of the window labels (plugin version 2.1)
+﻿# Move Controller Extra - Japanese translation of the window labels (plugin version 2.2)
 #
 # Put this file in Plugins\PluginTranslation\MoveController and restart the game. It is used automatically
 # when Windows is set to this language, or when modprefs.ini [MoveController] has language = ja.
@@ -44,19 +44,24 @@ Opposite side removed = 反対側を外しました
 Pose mirrored = ポーズを左右反転しました
 Mirroring the pose needs HSPE = ポーズの左右反転には HSPE が必要です
 Select a character to mirror its pose = 左右反転するキャラを選択してください
+Opposite limb mirrored = 反対側の手足に反転コピーしました
+Select an FK bone of a hand, arm or leg = 手・腕・脚の FK ボーンを選択してください
 
 # Settings
 Legacy controls style = 従来の操作方式
 Joint hinge = 関節ヒンジ
 Joint rotation limits = 関節の回転制限
-Move crosshair on look around or walk = 見回し・歩行で注視点も移動
+Closes the options (the gear opens them again). = オプションを閉じる（歯車でまた開く）。
 Horizontal window = 横長のウィンドウ
+Single-click to type = シングルクリックで入力
+Options = オプション
 Size = サイズ
 Speed = 速度
 
 # Tools menu (wrench)
 Copy/Paste = コピー/貼付
 FK & IK = FK & IK
+Kinematics = キネマティクス
 
 # Copy/Paste tab
 Clipboard Slots = クリップボードスロット
@@ -116,6 +121,24 @@ Pose copied to FK = ポーズを FK にコピーしました
 Animation pose copied to FK = アニメのポーズを FK にコピーしました
 IK handles moved to the animation pose = IK ハンドルをアニメのポーズに合わせました
 Hand pattern copied to FK = 手のパターンを FK にコピーしました
+Transform copied = トランスフォームをコピーしました
+Transform pasted = トランスフォームを貼り付けました
+Copy a transform first (left-click) = 先にトランスフォームをコピー（左クリック）
+Hidden buttons = 隠したボタン
+Drag buttons here to hide them = ボタンをここへドラッグすると隠れます
+Default layout = 初期配置
+Default layout restored = 初期配置に戻しました
+Copy\nxform = コピー\nxform
+Paste\nxform = 貼付\nxform
+Reset\nxform = リセット\nxform
+Add to\nT/L = T/L に\n追加
+Drag the buttons to rearrange them. Pencil, Esc or Enter: done = ボタンをドラッグして並べ替え。鉛筆、Esc か Enter：終了
+Right-click or wheel: upright / side by side = 右クリックかホイール：縦 / 横
+Add to Timeline = Timeline に追加
+Needs Timeline 2.1.0 or newer = Timeline 2.1.0 以降が必要
+Select bones, IK nodes, characters or items first = 先にボーン、IK ノード、キャラかアイテムを選択
+Already in Timeline (or Timeline isn't ready) = すでに Timeline にあります（または Timeline の準備ができていません）
+Added to Timeline: {0} of {1} = Timeline に追加：{1} 個中 {0} 個
 
 # Info window: mouse buttons and names
 Drag = ドラッグ
@@ -140,9 +163,16 @@ FK boxes and Free Rotate: roll = FK ボックスと自由回転：ロール
 turns Counter opposite on/off for that drag = そのドラッグの間だけ「反対側を逆方向」をオン/オフ
 released inside a box: resets that axis (Free Rotate and Reset XYZ: all axes) = ボックス内で離す：その軸をリセット（自由回転と XYZ リセット：全軸）
 Rotate X / Y / Z (gray boxes): all selected turn around the first one = 回転 X / Y / Z（灰色のボックス）：選択したものすべてが最初のものを中心に回る
+Move Y: turns the selected characters / items around the Y axis; Move XZ: around the world X axis (Alt+right-drag: Z axis) = Y 移動：選択したキャラ/アイテムを Y 軸の周りに回す；XZ 移動：ワールドの X 軸の周り（Alt+右ドラッグ：Z 軸）
+Move XZ: along the X axis only (right-drag: the Z axis only) = XZ 移動：X 軸方向のみ（右ドラッグ：Z 軸方向のみ）
+Rotate X / Y / Z (gray boxes): all selected turn around the crosshair = X / Y / Z 回転（灰色のボックス）：選択したものすべてが注視点の周りを回る
+Rotate X / Y / Z (gray boxes): Orbit around the first one (or the pinned pivot) on that axis = X / Y / Z 回転（灰色のボックス）：その軸で最初のもの（または固定した中心）の周りを周回
 on Add Opposite: takes the opposite side out of the selection = 「反対側を追加」の上：反対側を選択から外す
 on Reset XYZ: Reset Transform (position 0, rotation 0 and scale 1 for everything selected) = 「XYZ リセット」の上：トランスフォームをリセット（選択したものすべての位置 0、回転 0、スケール 1）
 on Counter: mirrors the pose of the selected characters (left and right swapped, like HSPE's Swap Pose; needs HSPE) = 「逆方向」の上：選択したキャラのポーズを左右反転（HSPE の Swap Pose と同じ；HSPE が必要）
+on the pencil: edit mode. Drag the buttons to rearrange them; a button takes the size of the area it is dropped in (small buttons: between two cells = double width); into the tray hides it. Pencil, Esc or Enter: done. Right-click: the hidden buttons tray = 鉛筆の上：編集モード。ボタンをドラッグして並べ替え。ボタンは置いたエリアの大きさになる（小さいボタン：2 マスの間 = 2 倍の幅）。トレイに入れると隠れる。鉛筆、Esc か Enter：終了。右クリック：隠したボタンのトレイ
+on C R P: left-click copies the transform of the driving bone or node (or the first object), right-click pastes it onto everything selected, middle-click resets the transform = C R P の上：左クリックで主導ボーンかノード（または最初のオブジェクト）のトランスフォームをコピー、右クリックで選択したものすべてに貼り付け、中クリックでトランスフォームをリセット
+on Select Opposite or Add Opposite: mirror opposite limb. The driving bone's limb is copied, mirrored, onto the other side: a hand or finger bone = the hand with its fingers (and its hand pattern); a shoulder or arm bone = shoulder, arm, elbow and wrist; a leg bone = leg, knee, ankle, foot and toes = 「反対側選択」か「反対側を追加」の上：反対側の手足を左右反転。主導ボーンの手足を反転して反対側へコピー：手か指のボーン = 手と指（と手のパターン）；肩か腕のボーン = 肩、腕、肘、手首；脚のボーン = 脚、膝、足首、足、つま先
 Scale boxes: the objects parented to the selected ones scale along (right-drag: only the selected) = 拡縮ボックス：選択したものの子オブジェクトも一緒に拡縮（右ドラッグ：選択したものだけ）
 Scale boxes: resets only the selected objects, not the ones parented to them = 拡縮ボックス：選択したものだけをリセットし、その子オブジェクトはそのまま
 left-drag: the selected objects travel around the pivot and turn along; right-drag: they keep facing the same way = 左ドラッグ：選択したものが中心の周りを回り、向きも変わる；右ドラッグ：向きはそのまま
@@ -152,6 +182,7 @@ on a box with a value: type a value for all selected (Enter or a click outside: 
 Gaze point selected: the coloured Move row moves it on the world's axes = 視線の目標を選択中：色付きの移動の行でワールドの軸に沿って動かせる
 left-click: the tools menu on the left of the window, right-click: on the right (horizontal window: above / below); the same click again closes it. Drag it by its empty space; close to the window it docks. Each click remembers its own place; middle-click: back to the default places = 左クリック：ウィンドウの左にツールメニュー、右クリック：右に（横長のウィンドウ：上 / 下）；同じクリックをもう一度で閉じる。何もない所をドラッグして動かせ、ウィンドウの近くではくっつく。クリックごとに場所を覚える；中クリック：初めの場所に戻す
 left-click, then click a button: explains that button (Esc, Enter or a click elsewhere: cancel); right-click: this window (drag it anywhere; it opens in its usual place again) = 左クリックしてからボタンをクリック：そのボタンを説明（Esc、Enter または他の場所をクリック：キャンセル）；右クリック：このウィンドウ（どこへでもドラッグでき、次はいつもの場所に開く）
+on i: explains one button after another until Esc, Enter or a click elsewhere = i の上：Esc、Enter か他の場所のクリックまでボタンを次々に説明
 on the gear: opens the settings under the window (again: closes them) = 歯車の上：ウィンドウの下に設定を開く（もう一度：閉じる）
 left box: part on / off; right box: its nodes shown / hidden. Hands: < > or a click on the number (type it) pick a hand pattern; with the FK hand off it shows at once, with the FK hand on the arrow puts it into the FK hand. Animation Ref.: the animation's pose into FK (IK part: the IK handles onto it). IK Mirror / FK Mirror: the pose on screen into the IK handles / into FK. FK & IK: both on at once. Works on all selected characters. = 左のボックス：パーツのオン/オフ；右のボックス：そのノードの表示/非表示。手：< > または数字をクリック（入力）で手のパターンを選ぶ；FK の手がオフならすぐに表示され、オンなら矢印で FK の手に入れる。アニメ参照：アニメのポーズを FK へ（IK 部分：IK ハンドルをそのポーズへ）。IKへ反映 / FKへ反映：画面のポーズを IK ハンドルへ / FK へ。FK & IK：両方を同時にオン。選択したすべてのキャラに効く。
 click: picks the slot that the copy and paste buttons use (yellow frame); right-click: picks a filled slot and pastes it at once; middle-click: empties it. B = bones / IK nodes, C = character, O = object, G = global. Copy takes everything; paste sets only the checked parts, on everything selected, as one undo step. = クリック：コピーと貼り付けのボタンが使うスロットを選ぶ（黄色の枠）；右クリック：中身のあるスロットを選んですぐに貼り付ける；中クリック：空にする。B = ボーン / IK ノード、C = キャラ、O = オブジェクト、G = グローバル。コピーはすべてを取り込み、貼り付けはチェックした部分だけを選択したものすべてに設定する（取り消しは 1 回）。
@@ -161,7 +192,7 @@ like HSUS: everything selected (objects, bones, IK nodes) goes back to position 
 Counter opposite on, two or more fingers of a hand selected: FK X / Y / Z spread them (thumb and little finger turn opposite ways, the fingers between them less; selected fingers of the other hand do the same) = 「反対側を逆方向」がオンで片手の指を 2 本以上選択：FK X / Y / Z で指を開く（親指と小指は逆向きに回り、間の指は少なめ；もう片方の手の選択した指も同じ）
 left-drag: play the animation back and forth; right-drag: animation speed (all selected characters, 0 to 3); middle-click: restart the animation; double-click: type a speed = 左ドラッグ：アニメを前後に再生；右ドラッグ：アニメ速度（選択したキャラすべて、0〜3）；中クリック：アニメを最初から；ダブルクリック：速度を入力
 drag: rolls the camera / widens (right) or narrows (left) the view; middle-click: level again / the game's default view angle = ドラッグ：カメラを傾ける / 視野を広げる（右）・狭める（左）；中クリック：水平に戻す / ゲームの標準の画角
-left-drag: look around from where the camera stands; right-drag: walk (up / down = forward / back, left / right = sideways); Alt+right-drag: fly where the camera looks. The focus point stays where it is (F still centres the selected object), or comes along with "Move crosshair on look around or walk" in the settings. = 左ドラッグ：カメラの位置から見回す；右ドラッグ：歩く（上下 = 前後、左右 = 横）；Alt+右ドラッグ：カメラの向く方へ飛ぶ。注視点はその場に残る（F で選択したオブジェクトを中央に）か、設定の「見回し・歩行で注視点も移動」で一緒に動く。
+left-drag: look around from where the camera stands; right-drag: walk (up / down = forward / back, left / right = sideways); Alt+right-drag: fly where the camera looks. The focus point stays where it is (F still centres the selected object), or comes along with "Move crosshair" in the box's menu (double-click). = 左ドラッグ：カメラの位置から見回す；右ドラッグ：歩く（上下 = 前後、左右 = 横）；Alt+右ドラッグ：カメラの向く方へ飛ぶ。注視点はその場に残る（F で選択したオブジェクトを中央に）か、ボックスのメニュー（ダブルクリック）の「注視点を動かす」で一緒に動く。
 on Look / Walk: turns the camera, where it stands, to face its focus point again = 見回す / 歩くの上：カメラをその場で注視点の方へ向け直す
 near another selected node: makes it the driving node (yellow ring) = 選択中の別のノードの近く：それを主導ノードにする（黄色のリング）
 on a node: adds it to the selection or takes it out = ノード上：選択に追加、または選択から外す
@@ -171,16 +202,27 @@ opens and closes this window = このウィンドウを開く/閉じる
 
 # Explanations (left-click on i, then on a button)
 Click a button to see what it does (Esc: cancel) = ボタンをクリックすると説明が出ます（Esc：キャンセル）
+Click one button after another to see what they do (Esc: done) = ボタンを次々にクリックして説明を表示（Esc：終了）
 Right-click i: the full information window = i を右クリック：説明のウィンドウ全体
 Close = 閉じる
 Closes the window. The toolbar button or the shortcut key opens it again. = ウィンドウを閉じる。ツールバーのボタンかショートカットキーでまた開く。
 Tools menu = ツールメニュー
-Copy/Paste and FK & IK. = コピー/貼付と FK & IK。
+Copy/Paste and Kinematics. = コピー/貼付とキネマティクス。
 Left-click / right-click: opens it left / right of the window (horizontal window: above / below). Again: closes it. = 左 / 右クリック：ウィンドウの左 / 右に開く（横長のウィンドウ：上 / 下）。もう一度：閉じる。
 Drag it by its empty space; close to the window it docks. Each click remembers its own place. = 何もない所をドラッグして動かす；ウィンドウの近くではくっつく。クリックごとに場所を覚える。
 Middle-click: back to the default places. = 中クリック：初めの場所に戻す。
+Edit layout = 配置の編集
+Left-click: edit mode. Drag the buttons in or out of the hidden tray to hide or show them. Esc or Enter: done. = 左クリック：編集モード。ボタンを隠しトレイに出し入れして隠す/表示する。Esc か Enter：終了。
+Right-click: opens or closes the hidden buttons tray; the buttons in it work as usual. = 右クリック：隠したボタンのトレイを開く/閉じる。中のボタンは普段どおり使える。
+Handle buttons: also into the small buttons area (three cells). While dragging them, right-click or the wheel turns them upright or side by side. = ハンドルボタン：小さいボタンのエリアにも置ける（3 マス）。ドラッグ中に右クリックかホイールで縦 / 横を切り替え。
+Click: puts every button of this window layout back in its first place. = クリック：このウィンドウ配置のボタンをすべて最初の位置に戻す。
+Closes the hidden buttons tray (right-click on the pencil opens it again). = 隠したボタンのトレイを閉じる（鉛筆を右クリックでまた開く）。
 Settings = 設定
 Left-click: opens the settings above the window. Right-click: below it. Again: closes them. = 左クリック：ウィンドウの上に設定を開く。右クリック：下に。もう一度：閉じる。
+Copy / Reset / Paste Transform = トランスフォームのコピー / リセット / 貼り付け
+Left-click: Copy Transform (position, rotation, scale) of the driving bone or first selected object. = 左クリック：主導ボーンか最初に選択したオブジェクトのトランスフォーム（位置、回転、拡縮）をコピー。
+Middle-click: Reset Transform (position 0, rotation 0, scale 1) for everything selected. = 中クリック：選択したものすべてのトランスフォームをリセット（位置 0、回転 0、拡縮 1）。
+Right-click: Paste Transform onto everything selected. = 右クリック：選択したものすべてにトランスフォームを貼り付け。
 Move to Camera = カメラへ移動
 Click: moves the selected characters / items to the camera's focus point (the crosshair). = クリック：選択したキャラ / アイテムをカメラの注視点に移動。
 Right-click: the same, but they keep their distances to each other. = 右クリック：同じだが、互いの距離は保つ。
@@ -189,14 +231,13 @@ Click: sets the rotation of what is selected (bones, IK nodes, characters or ite
 Shift+click: the child bones keep their direction. = Shift+クリック：子ボーンは向きを保つ。
 Ctrl+click: Reset Transform (position 0, rotation 0 and scale 1 for everything selected). = Ctrl+クリック：トランスフォームをリセット（選択したものすべての位置 0、回転 0、スケール 1）。
 Move XZ (world) = 移動 XZ（ワールド）
-Drag: moves the selected characters / items along the ground. = ドラッグ：選択したキャラ / アイテムを地面に沿って移動。
-Alt+drag: along the screen. = Alt+ドラッグ：画面に沿って。
+Left-drag: moves the selected characters / items along the ground. = 左ドラッグ：選択したキャラ / アイテムを地面に沿って移動。
 Middle-click: X and Z to 0. = 中クリック：X と Z を 0 に。
 Double-click: type a value. = ダブルクリック：値を入力。
+Click: type a value. = クリック：値を入力。
 Move Y (world) = 移動 Y（ワールド）
-Drag: moves the selected characters / items up and down. = ドラッグ：選択したキャラ / アイテムを上下に移動。
+Left-drag: moves the selected characters / items up and down. = 左ドラッグ：選択したキャラ / アイテムを上下に移動。
 Middle-click: Y to 0 (the floor). = 中クリック：Y を 0 に（床）。
-Left-drag: the selected objects circle the pivot and turn along. Right-drag: they keep facing the same way. = 左ドラッグ：選択したものが中心の周りを回り、向きも変わる。右ドラッグ：向きはそのまま。
 Middle-click: pins the selected bone, node or object as the pivot, or releases it. = 中クリック：選択したボーン・ノード・オブジェクトを中心に固定、または解除。
 Double-click: opens the menu. = ダブルクリック：メニューを開く。
 Rotate {0} (world) = 回転 {0}（ワールド）
@@ -249,11 +290,14 @@ With several fingers of a hand selected, they spread. = 片手の指を複数選
 Ctrl+click: mirrors the pose of the selected characters, left and right swapped (HSPE's Swap Pose; needs HSPE). = Ctrl+クリック：選択したキャラのポーズを左右反転（HSPE の Swap Pose；HSPE が必要）。
 Select Opposite = 反対側を選択
 Click: selects the same bones or IK nodes on the other side instead. = クリック：代わりに反対側の同じボーンか IK ノードを選択。
+Ctrl+click: mirror opposite limb (the driving bone's hand with its fingers, arm or leg). = Ctrl+クリック：反対側の手足を左右反転（主導ボーンの手と指、腕、または脚）。
+Right-click: takes them out again. = 右クリック：また外す。
 Add Opposite = 反対側を追加
 Click: adds the same bones or IK nodes on the other side. = クリック：反対側の同じボーンか IK ノードを追加。
-Ctrl+click: takes them out again. = Ctrl+クリック：また外す。
 How fast all boxes react to dragging. = すべてのボックスのドラッグへの反応の速さ。
 Ctrl+drag on a box: slower. Shift+drag: faster. = ボックスで Ctrl+ドラッグ：遅く。Shift+ドラッグ：速く。
+Middle-click: back to the default. = 中クリック：初期値に戻す。
+Closes the tools menu. = ツールメニューを閉じる。
 Node size = ノードのサイズ
 Size of the FK nodes of all characters and items. = すべてのキャラとアイテムの FK ノードの大きさ。
 Reset slider = スライダーをリセット
@@ -264,8 +308,8 @@ Click: the game's scale handles. = クリック：ゲームの拡縮ハンドル
 Mouse and key combinations as in the original Move Controller and ExtraMoveAxis. = マウスとキーの組み合わせを元の Move Controller と ExtraMoveAxis と同じにする。
 Knees, elbows and finger joints turn on one axis only. = 膝、肘、指の関節は 1 つの軸だけで回る。
 Those joints also stay in their natural range. Needs Joint hinge. = それらの関節は自然な範囲にとどまる。関節ヒンジが必要。
-The camera's focus point comes along with Look / Walk. = 見回す / 歩くでカメラの注視点も一緒に動く。
 Shows the main window in two rows. = メインウィンドウを 2 段で表示。
+One click (instead of a double-click) on a box with a value opens the input box. = 値のあるボックスを（ダブルクリックではなく）1 回クリックすると入力欄が開く。
 Copies selections, characters, objects and world positions through six slots. = 選択、キャラ、オブジェクト、ワールド位置を 6 つのスロットでコピー。
 FK, IK and DragDoll switches, node visibility, hand patterns. = FK、IK、DragDoll の切り替え、ノードの表示、手のパターン。
 Click: picks the slot that Copy and Paste use. = クリック：コピーと貼り付けが使うスロットを選ぶ。
@@ -296,7 +340,7 @@ Click: position 0, rotation 0 and scale 1 for everything selected. = クリッ�
 Click: FK on / off for the selected characters. = クリック：選択したキャラの FK オン / オフ。
 Click: IK on / off for the selected characters. = クリック：選択したキャラの IK オン / オフ。
 Click: FK and IK on at the same time. = クリック：FK と IK を同時にオン。
-Click: DragDoll on / off for the selected characters. = クリック：選択したキャラの DragDoll オン / オフ。
+Click: DragDoll on / off for the selected characters. Requires the DragDoll plugin. = クリック：選択したキャラの DragDoll をオン/オフ。DragDoll プラグインが必要。
 Click: copies the animation's pose into FK. = クリック：アニメのポーズを FK にコピー。
 Click: moves the IK handles onto the pose on screen. = クリック：IK ハンドルを画面のポーズに合わせる。
 Click: moves the IK handles onto the animation's pose. = クリック：IK ハンドルをアニメのポーズに合わせる。
@@ -310,3 +354,28 @@ Click: puts the picked pattern into the FK hand. = クリック：選んだパ�
 Click: picks the previous pattern. = クリック：前のパターンを選ぶ。
 Click: picks the next pattern. = クリック：次のパターンを選ぶ。
 Click: type the pattern's number. = クリック：パターンの番号を入力。
+Click: adds Timeline tracks for everything selected: rotation for FK bones, position (and rotation for hands and feet) for IK nodes, position and rotation for characters and items. = クリック：選択したものすべての Timeline トラックを追加：FK ボーンは回転、IK ノードは位置（手と足は回転も）、キャラとアイテムは位置と回転。
+Shift+click: scale tracks too (characters and items). = Shift+クリック：拡縮トラックも（キャラとアイテム）。
+All of it is one undo step in Timeline. Needs Timeline 2.1.0 or newer. = すべて Timeline の 1 回の元に戻すで戻る。Timeline 2.1.0 以降が必要。
+Click: resets all transforms (position 0, rotation 0, scale 1) for everything selected. = クリック：選択したものすべてのトランスフォームをリセット（位置 0、回転 0、拡縮 1）。
+Space+drag: along the X axis only. = Space+ドラッグ：X 軸方向のみ。
+Space+right-drag: along the Z axis only. = Space+右ドラッグ：Z 軸方向のみ。
+Alt+drag: moves them along the screen. = Alt+ドラッグ：画面に沿って動かす。
+Right-drag: rotates around the world X axis. = 右ドラッグ：ワールドの X 軸の周りに回す。
+Alt+right-drag: rotates around the world Z axis. = Alt+右ドラッグ：ワールドの Z 軸の周りに回す。
+Right-drag: rotates them around the Y axis. = 右ドラッグ：Y 軸の周りに回す。
+Left-drag: the selected objects circle the pivot and turn along. = 左ドラッグ：選択したオブジェクトが中心の周りを回り、向きも一緒に変わる。
+Right-drag: they keep facing the same way. = 右ドラッグ：向きは変わらない。
+Ctrl+drag: all selected turn around the crosshair. = Ctrl+ドラッグ：選択したものすべてが注視点の周りを回る。
+Alt+drag: Orbit around the first one. = Alt+ドラッグ：最初のものの周りを周回。
+Double-click: opens the menu (Move crosshair). = ダブルクリック：メニューを開く（注視点を動かす）。
+Move crosshair = 注視点を動かす
+Click: the camera's focus point (the crosshair) comes along with Look / Walk, or stays. = クリック：カメラの注視点が見回す/歩くと一緒に動くか、その場に残るかを切り替え。
+Driving node circle = 主導ノードの円
+A circle around the driving node: the bone, node or object the boxes act on first. = 主導ノードの周りの円：ボックスが最初に作用するボーン、ノード、またはオブジェクト。
+Compact window = コンパクトなウィンドウ
+Copy Transform = トランスフォームをコピー
+Paste Transform = トランスフォームを貼り付け
+Click: copies the transform (position, rotation, scale) of the first selected object (the same clipboard as C R P). = クリック：最初に選択したオブジェクトのトランスフォーム（位置、回転、拡縮）をコピー（C R P と同じクリップボード）。
+Click: pastes the transform onto everything selected. = クリック：選択したものすべてにトランスフォームを貼り付け。
+A smaller main window, horizontal or vertical: short sliders with their icon on the knob (middle-click resets them). = より小さいメインウィンドウ（横長・縦長とも）：アイコンがつまみに付いた短いスライダー（中クリックでリセット）。

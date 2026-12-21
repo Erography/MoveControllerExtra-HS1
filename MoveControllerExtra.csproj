@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!--
-    Move Controller Extra 2.1 (based on Move Controller 1.4.2). License: MIT (see LICENSE).
+    Move Controller Extra 2.2 (based on Move Controller 1.4.2). License: MIT (see LICENSE).
     The DLL keeps the name MoveController.dll so it replaces the old one.
 
     The game DLLs this project needs are looked for in this order:

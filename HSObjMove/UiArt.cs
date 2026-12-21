@@ -79,6 +79,77 @@ internal static class UiArt
 
 	internal static Sprite Wrench => wrench ?? (wrench = Mask(64, 64, InWrench));
 
+	// 2.2: pencil (title bar, edit layout) and a mouse with three buttons (C R P box)
+	private static Sprite pencil;
+
+	internal static Sprite Pencil => pencil ?? (pencil = Mask(64, 64, InPencil));
+
+	// 2.2-b5: padlock for the fixed parts in edit mode
+	private static Sprite lockIcon;
+
+	internal static Sprite Lock => lockIcon ?? (lockIcon = Mask(64, 64, InLock));
+
+	private static bool InLock(float x, float y)
+	{
+		if (x >= 14f && x <= 50f && y >= 6f && y <= 34f)
+		{
+			return true;
+		}
+		float num = x - 32f;
+		float num2 = y - 38f;
+		float num3 = Mathf.Sqrt(num * num + num2 * num2);
+		if (y >= 34f && num3 <= 14f && num3 >= 8f)
+		{
+			return true;
+		}
+		return y >= 30f && y <= 38f && (Mathf.Abs(x - 21f) <= 3f || Mathf.Abs(x - 43f) <= 3f);
+	}
+
+	private static Sprite mouse;
+
+	internal static Sprite Mouse => mouse ?? (mouse = Mask(64, 64, InMouse));
+
+	// Diagonal pencil, tip at the bottom left; a thin cut marks the ferrule near the top end.
+	private static bool InPencil(float x, float y)
+	{
+		float num = (x + y) / 2f;
+		float num2 = Mathf.Abs(x - y) * 0.70710677f;
+		if (num >= 20f && num <= 53f)
+		{
+			if (num >= 44f && num <= 46.5f)
+			{
+				return false;
+			}
+			return num2 <= 7f;
+		}
+		if (num >= 7f && num < 20f)
+		{
+			return num2 <= 7f * (num - 7f) / 13f;
+		}
+		return false;
+	}
+
+	// Outline of a mouse body with a line under the buttons and two lines between them (2.2-b4: wider, shorter).
+	private static bool InMouse(float x, float y)
+	{
+		float num = Mathf.Max(Mathf.Abs(x - 32f) - 5f, 0f);
+		float num2 = Mathf.Max(Mathf.Abs(y - 32f) - 10f, 0f);
+		float num3 = Mathf.Sqrt(num * num + num2 * num2) - 13f;
+		if (num3 > 0f)
+		{
+			return false;
+		}
+		if (num3 > -3.6f)
+		{
+			return true;
+		}
+		if (Mathf.Abs(y - 34f) <= 1.8f)
+		{
+			return true;
+		}
+		return y > 34f && (Mathf.Abs(x - 26f) <= 1.8f || Mathf.Abs(x - 38f) <= 1.8f);
+	}
+
 	// 2.0-b7: ring for the driving-node marker
 	private static Sprite ring;
 

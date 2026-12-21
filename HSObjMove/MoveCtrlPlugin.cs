@@ -17,9 +17,9 @@ public class MoveCtrlPlugin : IEnhancedPlugin, IPlugin
 {
 	public const string PLUGIN_NAME = "Move Controller Extra";
 
-	// Release 2.1 (test builds 2.1-b1 to 2.1-b3). Before: release 2.0 (test builds 2.0-b1 to 2.0-b34) and the HS1 fix
-	// builds of Move Controller 1.4.2 (1.4.2-hs1.1 to hs1.9).
-	public const string PLUGIN_VERSION = "2.1";
+	// Release 2.2 (test builds 2.2-b1 to 2.2-b11). Before: release 2.1 (test builds 2.1-b1 to 2.1-b3), release 2.0
+	// (test builds 2.0-b1 to 2.0-b34) and the HS1 fix builds of Move Controller 1.4.2 (1.4.2-hs1.1 to hs1.9).
+	public const string PLUGIN_VERSION = "2.2";
 
 	public static string[] SceneFilter = new string[1] { "Studio" };
 

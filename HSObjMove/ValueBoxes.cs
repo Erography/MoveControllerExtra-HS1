@@ -100,7 +100,7 @@ internal partial class MoveCtrlWindow
 		get
 		{
 			MoveCtrlWindow moveCtrlWindow = self;
-			return (Object)(object)moveCtrlWindow != (Object)null && (moveCtrlWindow.editBox != null || moveCtrlWindow.HelpOpen || Time.frameCount <= moveCtrlWindow.inputGuardUntil);
+			return (Object)(object)moveCtrlWindow != (Object)null && (moveCtrlWindow.editBox != null || moveCtrlWindow.HelpOpen || moveCtrlWindow.editMode || Time.frameCount <= moveCtrlWindow.inputGuardUntil);
 		}
 	}
 
@@ -221,6 +221,12 @@ internal partial class MoveCtrlWindow
 		EventTrigger eventTrigger = TriggerOf(b);
 		eventTrigger.triggers.Add(NewEntry(EventTriggerType.PointerDown, delegate(BaseEventData data)
 		{
+			// 2.2-b9: an open input box on another box is applied now, before this press starts a drag (applying a
+			// typed scale used the drag's own helper and ended the new drag, which left the cursor hidden)
+			if (editBox != null && editBox != box && Time.frameCount != editOpenFrame)
+			{
+				CloseEditor(true);
+			}
 			if ((int)((PointerEventData)data).button == 0)
 			{
 				pressBox = box;
@@ -293,7 +299,18 @@ internal partial class MoveCtrlWindow
 			inputNowReleaseFrame = -1;
 			SetInputNow(false);
 		}
+		// 2.2 release: an Esc that closed something here (input box, edit mode, a menu, the explanations) keeps the
+		// game's "exit?" dialog away for as long as it is held, not only for 10 frames
+		if (Time.frameCount <= inputGuardUntil && Input.GetKey(KeyCode.Escape))
+		{
+			inputGuardUntil = Time.frameCount + 10;
+		}
 		UpdateEditor();
+		// 2.2-b9: never a hidden cursor without a drag in progress and a mouse button held
+		if (cursorLocked && !gesture.Active && !nodeGesture.Active && !objGesture.Active && !orbitGesture.Active && !gazeGesture.Active && !cameraGesture.Active && !Input.GetMouseButton(0) && !Input.GetMouseButton(1) && !Input.GetMouseButton(2))
+		{
+			FinishGesture();
+		}
 		if (!IsVisible)
 		{
 			return;
@@ -337,6 +354,11 @@ internal partial class MoveCtrlWindow
 					break;
 				}
 				s = TrimZeros(Format(b.kind, v, b.axes[i], num));
+			}
+			// 2.2-b10: angles with a degree sign, when it still fits
+			if ((b.kind == ValueKind.WorldRot || b.kind == ValueKind.LocalRot) && s != "" && ((Object)(object)t == (Object)null || Fits(t, s + "°")))
+			{
+				s += "°";
 			}
 			Show(b, i, s);
 		}
@@ -582,7 +604,7 @@ internal partial class MoveCtrlWindow
 		}
 	}
 
-	// ---- double-click: input box ----
+	// ---- double-click (2.2: or a single click, see the settings): input box ----
 
 	private void OnValueBoxRelease(ValueBox box)
 	{
@@ -596,7 +618,8 @@ internal partial class MoveCtrlWindow
 			lastClickBox = null;
 			return;
 		}
-		if (lastClickBox == box && Time.unscaledTime - lastClickTime < DoubleClickTime)
+		// 2.2: "Single-click to type a number" in the settings
+		if (Hs1Settings.SingleClickType || (lastClickBox == box && Time.unscaledTime - lastClickTime < DoubleClickTime))
 		{
 			lastClickBox = null;
 			OpenEditor(box);
